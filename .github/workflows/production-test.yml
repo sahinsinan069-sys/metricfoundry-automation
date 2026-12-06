@@ -5,15 +5,18 @@ permissions:
   contents: read
 jobs:
   audio:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install speech dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng ffmpeg
-          python3 -m venv /tmp/metric-venv
+          python -m venv /tmp/metric-venv
           /tmp/metric-venv/bin/pip install 'kokoro-onnx==0.4.9' soundfile
       - name: Generate narration
         run: |
