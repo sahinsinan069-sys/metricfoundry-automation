@@ -1,0 +1,36 @@
+name: Engineering Audio Production Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install speech dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          python3 -m venv /tmp/metric-venv
+          /tmp/metric-venv/bin/pip install 'kokoro-onnx==0.4.9' soundfile
+      - name: Generate narration
+        run: |
+          mkdir -p output
+          curl --fail --location --retry 3 -o /tmp/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl --fail --location --retry 3 -o /tmp/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          /tmp/metric-venv/bin/python - <<'PY'
+          from kokoro_onnx import Kokoro
+          import soundfile as sf
+          from pathlib import Path
+          model = Kokoro('/tmp/kokoro.onnx', '/tmp/voices.bin')
+          audio, rate = model.create(Path('production/bearings.txt').read_text().strip(), voice='am_michael', speed=1.0, lang='en-us')
+          sf.write('output/bearings.wav', audio, rate)
+          PY
+          ffprobe -v error -show_entries format=duration -of default=nw=1 output/bearings.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bearings-narration
+          path: output/bearings.wav
+          retention-days: 3
