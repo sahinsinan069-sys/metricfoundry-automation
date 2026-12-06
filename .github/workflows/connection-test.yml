@@ -1,0 +1,32 @@
+name: YouTube Cloud Connection Test
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  connection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify OAuth refresh and channel
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          try:
+              config = json.loads(os.environ["YOUTUBE_OAUTH_JSON"])
+              client = config["client"]["installed"]
+              token = config["token"]
+              data = urllib.parse.urlencode({"client_id":client["client_id"],"client_secret":client["client_secret"],"refresh_token":token["refresh_token"],"grant_type":"refresh_token"}).encode()
+              with urllib.request.urlopen("https://oauth2.googleapis.com/token", data=data, timeout=30) as r:
+                  access = json.load(r)["access_token"]
+              req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=id&mine=true", headers={"Authorization":"Bearer "+access})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  channels = json.load(r)["items"]
+              if not any(c["id"] == "UCu-UoTsGAN3X_ynxf1I6BrA" for c in channels):
+                  raise ValueError("Unexpected channel")
+              print("METRICFOUNDRY: OAuth refresh and channel verification successful.")
+          except Exception as e:
+              print("Connection test failed:", type(e).__name__, getattr(e,"code",""))
+              raise SystemExit(1) from None
+          PY
