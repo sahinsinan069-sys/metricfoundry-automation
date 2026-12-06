@@ -17,7 +17,7 @@ scenes=[
 parts=[]; ends=[]; cues=[]; total=0
 for title, sentence in scenes:
     words=sentence.split()
-    chunks=[words[i:i+6] for i in range(0,len(words),6)]
+    chunks=[words]
     for chunk in chunks:
         phrase=" ".join(chunk)
         audio,rate=model.create(phrase,voice="am_michael",speed=1.0,lang="en-us")
@@ -54,30 +54,77 @@ for k in range(math.ceil(total*30)):
     center(d,40,"METRICFOUNDRY",26,cyan)
     center(d,100,"JET ENGINE BEARINGS",32,"white")
     center(d,165,scenes[idx][0],24,cyan)
-    cx,cy=270,440
-    for r,col in [(185,steel),(169,"#536b80"),(151,dark),(100,steel),(84,"#536b80"),(70,"#243c50")]:
-        d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=col,outline="#d3e0e8",width=2)
-    for j in range(9):
-        a=j*2*math.pi/9+t*.8
-        x=cx+125*math.cos(a);y=cy+125*math.sin(a)
-        d.ellipse((x-21,y-21,x+21,y+21),fill=steel,outline="white",width=2)
-        d.ellipse((x-13,y-15,x-3,y-5),fill="#f2f8ff")
-    a=t*2.2
-    d.line((cx,cy,cx+65*math.cos(a),cy+65*math.sin(a)),fill=cyan,width=5)
-    if idx in (1,2,3):
-        for j in range(12):
-            a=j*math.pi/6+t*1.5
-            x=cx+149*math.cos(a);y=cy+149*math.sin(a)
+    cx,cy=250,410
+    def label(x,y,txt):
+        d.text((x,y),txt,font=fonts[16],fill="white",anchor="mm")
+    def metal(x0,y0,x1,y1):
+        for y in range(y0,y1):
+            q=(y-y0)/max(1,y1-y0)
+            v=int(90+130*math.sin(math.pi*q))
+            d.line((x0,y,x1,y),fill=(v,min(255,v+12),min(255,v+23)))
+    if idx in (0,5):
+        # Longitudinal shaft section, two bearing stations.
+        metal(42,385,458,435)
+        for x in (130,370):
+            for y in (350,470):
+                d.rounded_rectangle((x-35,y-28,x+35,y+28),radius=6,fill="#536b80",outline=steel,width=3)
+                for j in range(3):
+                    d.ellipse((x-28+j*20,y-10,x-8+j*20,y+10),fill=steel,outline="white")
+            d.line((x,300,x,320),fill=cyan,width=2)
+            label(x,285,"BEARING")
+        for j in range(6):
+            x=55+(j*70+t*100)%390
+            d.line((x,393,x+12,426),fill="#40576b",width=3)
+        label(250,510,"ROTATING SHAFT")
+        d.arc((200,345,300,475),30,300,fill=cyan,width=4)
+    elif idx==3:
+        nodes=[(250,270,"OIL TANK"),(105,400,"PUMP"),(250,400,"FILTER"),(395,400,"COOLER"),(395,550,"BEARING"),(105,550,"SCAVENGE")]
+        route=[(250,270),(105,270),(105,400),(250,400),(395,400),(395,550),(105,550),(105,270),(250,270)]
+        d.line(route,fill=cyan,width=5)
+        for j,(x,y) in enumerate(route[:-1]):
+            X,Y=route[j+1];q=(t*.8+j*.23)%1
+            u=x+(X-x)*q;v=y+(Y-y)*q
+            d.ellipse((u-5,v-5,u+5,v+5),fill="white")
+        for x,y,name in nodes:
+            d.rounded_rectangle((x-61,y-24,x+61,y+24),radius=8,fill="#243c50",outline=steel,width=2)
+            label(x,y,name)
+    elif idx==2:
+        metal(55,395,445,445)
+        for x in (135,365):
+            d.rectangle((x-18,280,x+18,395),fill=steel)
+            d.rectangle((x-18,445,x+18,560),fill=steel)
+            for j in range(3):
+                d.rectangle((x-25+j*17,377,x-16+j*17,391),fill="#d9a45a")
+                d.rectangle((x-25+j*17,449,x-16+j*17,463),fill="#d9a45a")
+            label(x,260,"SEAL")
+        for j in range(14):
+            x=165+(j*29+t*45)%170;y=320+(j*19)%65
             d.ellipse((x-4,y-4,x+4,y+4),fill=cyan)
-    if idx==3:
-        d.line((90,650,90,695,450,695,450,650),fill=cyan,width=4)
-        for x,label in [(150,"PUMP"),(270,"FILTER"),(390,"COOLER")]:
-            d.rounded_rectangle((x-47,675,x+47,715),radius=5,fill="#243c50",outline=cyan)
-            d.text((x,695),label,font=fonts[16],fill="white",anchor="mm")
+        label(250,590,"BEARING CHAMBER")
+    else:
+        # Radial view and close-up of rolling contact.
+        for r,col in [(180,steel),(163,"#536b80"),(148,dark),(100,steel),(82,"#536b80"),(70,"#243c50")]:
+            d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=col,outline="#d3e0e8",width=2)
+        for j in range(9):
+            ang=j*2*math.pi/9+t*.8
+            x=cx+124*math.cos(ang);y=cy+124*math.sin(ang)
+            for rr in range(22,0,-2):
+                v=int(110+125*(1-rr/22))
+                d.ellipse((x-rr,y-rr,x+rr,y+rr),fill=(v,min(255,v+10),min(255,v+20)))
+        if idx==4:
+            d.line((250,230,250,260),fill=cyan,width=3)
+            label(250,210,"RACEWAY / CLEARANCE")
+        elif idx==1:
+            for j in range(12):
+                ang=j*math.pi/6+t*1.5
+                x=cx+149*math.cos(ang);y=cy+149*math.sin(ang)
+                d.ellipse((x-4,y-4,x+4,y+4),fill=cyan)
+        else:
+            label(250,610,"ROLLING ELEMENTS")
     center(d,635,"SCHEMATIC • NOT TO SCALE",16,steel)
     caption=next((s for a,b,s in cues if a<=t<b),"")
-    d.rounded_rectangle((24,750,516,875),radius=12,fill="#08121c")
-    for j,line in enumerate(wrap(d,caption,26,465)): center(d,765+j*32,line,26,"white")
+    d.rounded_rectangle((24,740,476,895),radius=12,fill="#08121c")
+    for j,line in enumerate(wrap(d,caption,24,430)): center(d,755+j*28,line,24,"white")
     d.rectangle((25,905,515,910),fill="#34495b");d.rectangle((25,905,25+490*min(1,t/total),910),fill=cyan)
     center(d,925,"ENGINEERING BEHIND EVERYTHING",16,steel)
     p.stdin.write(im.tobytes())
