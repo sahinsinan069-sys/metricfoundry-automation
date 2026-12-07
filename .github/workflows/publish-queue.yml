@@ -1,0 +1,64 @@
+name: Scheduled publishing
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 * * * *'
+  push:
+    paths:
+      - '.github/workflows/publish-queue.yml'
+concurrency:
+  group: metricfoundry-publish
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify channel and queue
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+        run: python3 production/publish_queue.py
+      - name: Select reviewed artifact
+        id: select
+        run: |
+          python3 - <<'PY'
+          import json,os
+          q=json.load(open("production/editorial-queue.json"))
+          items=[i for i in q["items"] if i["status"]=="audiovisual_review_pass" and not i.get("youtube_id") and i.get("artifact_id") and i.get("run_id")]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("ready="+str(bool(items)).lower(),file=f)
+              if items:
+                  i=items[0]
+                  print("topic="+i["id"],file=f)
+                  print("artifact="+str(int(i["artifact_id"])),file=f)
+                  print("run="+str(int(i["run_id"])),file=f)
+          PY
+      - uses: actions/download-artifact@v4
+        if: steps.select.outputs.ready == 'true'
+        with:
+          artifact-ids: ${{ steps.select.outputs.artifact }}
+          run-id: ${{ steps.select.outputs.run }}
+          github-token: ${{ github.token }}
+          path: output
+      - name: Schedule reviewed video
+        if: steps.select.outputs.ready == 'true'
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+          TOPIC_ID: ${{ steps.select.outputs.topic }}
+          UPLOAD_ENABLED: 'true'
+        run: |
+          export VIDEO_FILE="$(find output -type f -name '*.mp4' -print -quit)"
+          test -n "$VIDEO_FILE"
+          test "$(find output -type f -name '*.mp4' | wc -l)" -eq 1
+          export PUBLISH_AT="$(python3 -c 'import sys;sys.path.insert(0,"production");from publish_slots import next_slots;print(next_slots()[0])')"
+          python3 production/publish_queue.py
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.select.outputs.ready == 'true'
+        with:
+          name: publication-result
+          path: publication-result.json
+          if-no-files-found: warn
