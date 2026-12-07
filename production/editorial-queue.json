@@ -1,0 +1,65 @@
+{
+  "timezone": "Europe/Istanbul",
+  "slots": [
+    "14:00",
+    "19:00",
+    "23:00"
+  ],
+  "weekly_long": {
+    "day": "Sunday",
+    "minutes": [
+      5,
+      8
+    ]
+  },
+  "items": [
+    {
+      "id": "bearings",
+      "title": "How Jet Engine Bearings Survive",
+      "youtube_id": "at8Da9_mMVs",
+      "status": "private_review"
+    },
+    {
+      "id": "turbocharger",
+      "title": "How a Turbocharger Works",
+      "status": "planned",
+      "scenes": [
+        "Exhaust drives turbine",
+        "Shared shaft",
+        "Compressor raises intake pressure",
+        "Intercooler removes heat",
+        "Boost control"
+      ]
+    },
+    {
+      "id": "microchips",
+      "title": "How Microchips Are Made",
+      "status": "planned",
+      "scenes": [
+        "Silicon wafer",
+        "Photoresist",
+        "Lithography",
+        "Etching and deposition",
+        "Testing and packaging"
+      ]
+    },
+    {
+      "id": "electric-motors",
+      "title": "How Electric Motors Work",
+      "status": "planned",
+      "scenes": [
+        "Stator field",
+        "Rotor torque",
+        "Commutation",
+        "Speed control"
+      ]
+    },
+    {
+      "id": "jet-engine-long",
+      "title": "Inside a Modern Jet Engine",
+      "status": "planned",
+      "format": "long"
+    }
+  ],
+  "publish_gate": "Require audiovisual review and unique content before public release"
+}
