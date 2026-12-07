@@ -42,8 +42,14 @@ if os.environ.get("UPLOAD_ENABLED")!="true":
     print("READ ONLY TEST PASS");sys.exit(0)
 ident=os.environ["TOPIC_ID"]
 item=next(x for x in eligible if x["id"]==ident)
-assert item["title"] not in existing,"Duplicate title"
-slot=os.environ["PUBLISH_AT"]
+if item["title"] in existing:
+    vid=existing[item["title"]]
+    status=read(base+"videos?"+p.urlencode(dict(part="status",id=vid)),headers=headers)["items"][0]["status"]
+    Path("publication-result.json").write_text(json.dumps({"topic":ident,"youtube_id":vid,"requested_slot":status.get("publishAt"),"status":status},indent=2))
+    print("Existing upload reconciled",vid)
+    sys.exit(0)
+slot=next((x for x in next_slots() if x not in occupied),None)
+assert slot,"No free publication slot"
 assert slot in next_slots(),"Invalid or stale slot"
 assert slot not in occupied,"Slot occupied"
 file=Path(os.environ["VIDEO_FILE"])
