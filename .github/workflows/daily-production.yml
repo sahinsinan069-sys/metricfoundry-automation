@@ -7,17 +7,21 @@ on:
 permissions:
   contents: read
 jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.queue.outputs.matrix }}
+      count: ${{ steps.queue.outputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: queue
+        run: python3 production/select_batch.py
   render:
+    needs: select
+    if: needs.select.outputs.count != '0'
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - topic: turbocharger
-            script: render_turbo.py
-          - topic: microchips
-            script: render_chips.py
-          - topic: motors
-            script: render_motors.py
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
