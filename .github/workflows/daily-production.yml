@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - '.github/workflows/daily-production.yml'
+concurrency:
+  group: daily-production
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -41,9 +44,47 @@ jobs:
           curl --fail --location --retry 3 -o /tmp/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           curl --fail --location --retry 3 -o /tmp/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
           /tmp/metric-venv/bin/python production/${{ matrix.script }}
-      - uses: actions/upload-artifact@v4
+      - id: video_artifact
+        uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.topic }}-video
           path: output/
           if-no-files-found: error
           retention-days: 3
+      - name: Record result
+        if: always()
+        env:
+          TOPIC: ${{ matrix.topic }}
+          OUTCOME: ${{ steps.video_artifact.outcome }}
+        run: |
+          mkdir -p result
+          python3 -c 'import json,os; print(json.dumps(dict(id=os.environ["TOPIC"],outcome=os.environ["OUTCOME"],run_id=int(os.environ["GITHUB_RUN_ID"]))))' > result/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.topic }}
+          path: result/result.json
+  record:
+    needs: [select, render]
+    if: always() && needs.select.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: batch-results
+      - run: python3 production/record_batch.py
+      - name: Save queue
+        run: |
+          git config user.name "metricfoundry-production"
+          git config user.email "metricfoundry-production@users.noreply.github.com"
+          git add production/editorial-queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record production outcomes"
+            git push origin HEAD:main
+          fi
