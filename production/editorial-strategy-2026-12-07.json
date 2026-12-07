@@ -1,0 +1,44 @@
+{
+  "strategy_date": "2026-12-07",
+  "experiment": {
+    "short_duration_seconds": [
+      15,
+      25
+    ],
+    "standard_duration_seconds": [
+      30,
+      45
+    ],
+    "compare": "same topic category, format and age",
+    "minimum_engaged_views_for_provisional_decision": 100
+  },
+  "next_topics": [
+    {
+      "id": "five-axis-cnc",
+      "title": "How 5-Axis CNC Machines Cut Complex Parts",
+      "hook": "How can a cutting tool reach five sides of a part without moving it by hand?"
+    },
+    {
+      "id": "aircraft-tires",
+      "title": "Why Airplane Tires Survive Landing",
+      "hook": "How can a tire survive the landing of a passenger jet?"
+    },
+    {
+      "id": "jet-engine-long",
+      "title": "Inside a Modern Jet Engine: From Air to Thrust",
+      "format": "long",
+      "duration_minutes": [
+        5,
+        8
+      ]
+    }
+  ],
+  "rules": [
+    "Do not duplicate published topics",
+    "Use original diagrams and licensed footage",
+    "Compare engaged views and subscriber conversion",
+    "Do not infer stayed-to-watch from engaged views divided by views",
+    "Require audiovisual review before publication"
+  ],
+  "status": "editorial_plan_not_rendered"
+}
