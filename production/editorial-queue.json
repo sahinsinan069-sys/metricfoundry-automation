@@ -22,7 +22,7 @@
     {
       "id": "turbocharger",
       "title": "How a Turbocharger Works",
-      "status": "rendered_technical_qc_pass",
+      "status": "public_verified",
       "scenes": [
         "Exhaust drives turbine",
         "Shared shaft",
@@ -31,7 +31,8 @@
         "Boost control"
       ],
       "run_id": 47792420327,
-      "artifact_id": 16046954142
+      "artifact_id": 16046954142,
+      "youtube_id": "5nq8KiGBdug"
     },
     {
       "id": "microchips",
