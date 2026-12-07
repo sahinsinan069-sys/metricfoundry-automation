@@ -1,0 +1,52 @@
+import os,json,sys,urllib.request as u,urllib.parse as p
+from pathlib import Path
+def request(url,data=None,headers=None,method=None):
+    return u.urlopen(u.Request(url,data=data,headers=headers or {},method=method),timeout=120)
+def read(url,data=None,headers=None):
+    with request(url,data,headers) as r: return json.load(r)
+cfg=json.loads(os.environ["YOUTUBE_OAUTH_JSON"])
+client=cfg["client"].get("installed") or cfg["client"]["web"]
+token=cfg["token"]
+auth=read("https://oauth2.googleapis.com/token",p.urlencode(dict(client_id=client["client_id"],client_secret=client["client_secret"],refresh_token=token["refresh_token"],grant_type="refresh_token")).encode())
+headers={"Authorization":"Bearer "+auth["access_token"]}
+base="https://www.googleapis.com/youtube/v3/"
+channel=read(base+"channels?part=contentDetails&mine=true",headers=headers)["items"]
+assert len(channel)==1 and channel[0]["id"]=="UCu-UoTsGAN3X_ynxf1I6BrA","Wrong channel"
+print("CHANNEL VERIFIED")
+# General publisher; only explicitly reviewed queue items are eligible.
+from datetime import datetime, timezone
+from publish_slots import next_slots
+q=json.loads(Path("production/editorial-queue.json").read_text())
+eligible=[x for x in q["items"] if x["status"]=="audiovisual_review_pass" and not x.get("youtube_id")]
+playlist=channel[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+page=""
+existing={}
+while True:
+    args=dict(part="snippet",playlistId=playlist,maxResults=50)
+    if page: args["pageToken"]=page
+    result=read(base+"playlistItems?"+p.urlencode(args),headers=headers)
+    for x in result["items"]:
+        existing[x["snippet"]["title"]]=x["snippet"]["resourceId"]["videoId"]
+    page=result.get("nextPageToken")
+    if not page: break
+print("Eligible reviewed items:",len(eligible))
+print("Next candidate slots:",next_slots())
+# Fail closed until a reviewed artifact and an unoccupied slot are supplied.
+if os.environ.get("UPLOAD_ENABLED")!="true":
+    print("READ ONLY TEST PASS");sys.exit(0)
+ident=os.environ["TOPIC_ID"]
+item=next(x for x in eligible if x["id"]==ident)
+assert item["title"] not in existing,"Duplicate title"
+slot=os.environ["PUBLISH_AT"]
+assert slot in next_slots(),"Invalid or stale slot"
+file=Path(os.environ["VIDEO_FILE"])
+assert file.is_file() and file.suffix==".mp4"
+meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts"),"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"private","publishAt":slot,"selfDeclaredMadeForKids":False}}
+with request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(meta).encode(),{**headers,"Content-Type":"application/json","X-Upload-Content-Type":"video/mp4","X-Upload-Content-Length":str(file.stat().st_size)},"POST") as r:
+    location=r.headers["Location"]
+with request(location,file.read_bytes(),{**headers,"Content-Type":"video/mp4"},"PUT") as r:
+    result=json.load(r)
+verified=read(base+"videos?"+p.urlencode(dict(part="status",id=result["id"])),headers=headers)["items"][0]
+Path("publication-result.json").write_text(json.dumps({"topic":ident,"youtube_id":result["id"],"requested_slot":slot,"status":verified["status"]},indent=2))
+assert verified["status"].get("publishAt"),"Scheduling not confirmed"
+print("SCHEDULE VERIFIED",result["id"],verified["status"]["publishAt"])
