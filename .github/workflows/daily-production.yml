@@ -1,6 +1,8 @@
 name: Daily Production Batch
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
   push:
     paths:
       - '.github/workflows/daily-production.yml'
@@ -52,15 +54,16 @@ jobs:
           name: ${{ matrix.topic }}-video
           path: output/
           if-no-files-found: error
-          retention-days: 3
+          retention-days: 30
       - name: Record result
         if: always()
         env:
           TOPIC: ${{ matrix.topic }}
+          ARTIFACT_ID: ${{ steps.video_artifact.outputs.artifact-id }}
           OUTCOME: ${{ steps.video_artifact.outcome }}
         run: |
           mkdir -p result
-          python3 -c 'import json,os; print(json.dumps(dict(id=os.environ["TOPIC"],outcome=os.environ["OUTCOME"],run_id=int(os.environ["GITHUB_RUN_ID"]))))' > result/result.json
+          python3 -c 'import json,os; print(json.dumps(dict(id=os.environ["TOPIC"],outcome=os.environ["OUTCOME"],run_id=int(os.environ["GITHUB_RUN_ID"]),artifact_id=int(os.environ["ARTIFACT_ID"]) if os.environ["ARTIFACT_ID"] else None)))' > result/result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
