@@ -37,7 +37,7 @@
     {
       "id": "microchips",
       "title": "How Microchips Are Made",
-      "status": "rendered_technical_qc_pass",
+      "status": "scheduled_verified",
       "scenes": [
         "Silicon wafer",
         "Photoresist",
@@ -46,7 +46,9 @@
         "Testing and packaging"
       ],
       "run_id": 47792798679,
-      "artifact_id": 16047816901
+      "artifact_id": 16047816901,
+      "youtube_id": "dBmkyTR66Z8",
+      "publish_at": "2026-12-08T11:00:00Z"
     },
     {
       "id": "electric-motors",
