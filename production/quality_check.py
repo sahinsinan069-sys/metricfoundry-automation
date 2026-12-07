@@ -1,7 +1,7 @@
 import pathlib, subprocess, json, re
 def run(args):
     return subprocess.run(args,check=True,capture_output=True,text=True)
-videos=list(pathlib.Path("output").glob("*.mp4"))
+videos=list(pathlib.Path("output").rglob("*.mp4"))
 assert len(videos)==1, "Expected exactly one MP4"
 p=str(videos[0])
 meta=json.loads(run(["ffprobe","-v","error","-show_streams","-show_format","-of","json",p]).stdout)
