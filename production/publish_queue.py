@@ -29,12 +29,22 @@ while True:
         existing[x["snippet"]["title"]]=x["snippet"]["resourceId"]["videoId"]
     page=result.get("nextPageToken")
     if not page: break
+statuses={}
 occupied=set()
 for start in range(0,len(existing),50):
     ids=list(existing.values())[start:start+50]
     for v in read(base+"videos?"+p.urlencode(dict(part="status",id=",".join(ids))),headers=headers)["items"]:
+        statuses[v["id"]]=v["status"]
         if v["status"].get("publishAt"):
             occupied.add(v["status"]["publishAt"])
+for item in q["items"]:
+    if item.get("status")!="scheduled_verified": continue
+    st=statuses.get(item.get("youtube_id"))
+    if st and st.get("privacyStatus")=="public":
+        item["status"]="public_verified"
+    elif st and not st.get("publishAt"):
+        item["status"]="private_upload_needs_review"
+Path("production/editorial-queue.json").write_text(json.dumps(q,indent=2)+"\n")
 print("Eligible reviewed items:",len(eligible))
 print("Next candidate slots:",next_slots())
 # Fail closed until a reviewed artifact and an unoccupied slot are supplied.
