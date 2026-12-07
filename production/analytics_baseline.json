@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-07",
+  "source": "vidIQ connected channel",
+  "channel_id": "UCu-UoTsGAN3X_ynxf1I6BrA",
+  "subscribers": 1,
+  "lifetime_views": 1020,
+  "public_videos": 8,
+  "engaged_views": null,
+  "average_view_percentage": null,
+  "stayed_to_watch": null,
+  "subscriber_conversion": null,
+  "review_windows_hours": [
+    24,
+    72,
+    168,
+    720
+  ],
+  "weights": {
+    "retention": 30,
+    "stayed_to_watch": 25,
+    "subscriber_conversion": 20,
+    "engaged_views": 15,
+    "engagement": 10
+  },
+  "notes": "Weights are editorial hypotheses. Missing metrics must not be treated as zero. Compare same format and age. No automatic publication or paid analytics authorized."
+}
