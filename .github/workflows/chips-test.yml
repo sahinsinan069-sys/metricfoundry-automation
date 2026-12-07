@@ -1,0 +1,36 @@
+name: Microchip Production Test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/chips-test.yml'
+      - 'production/render_chips.py'
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install speech dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m venv /tmp/metric-venv
+          /tmp/metric-venv/bin/pip install 'kokoro-onnx==0.4.9' soundfile pillow
+      - name: Generate narration
+        run: |
+          mkdir -p output
+          curl --fail --location --retry 3 -o /tmp/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl --fail --location --retry 3 -o /tmp/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          /tmp/metric-venv/bin/python production/render_chips.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: microchips-video
+          path: output/
+          if-no-files-found: error
+          retention-days: 3
