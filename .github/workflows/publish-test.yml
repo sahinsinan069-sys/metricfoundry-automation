@@ -1,0 +1,23 @@
+name: YouTube Publishing Readiness
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/publish-test.yml'
+      - 'production/publish.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify channel authorization
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+          UPLOAD_ENABLED: 'false'
+        run: python production/publish.py
