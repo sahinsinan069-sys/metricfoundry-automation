@@ -65,6 +65,20 @@
       "title": "Inside a Modern Jet Engine",
       "status": "planned",
       "format": "long"
+    },
+    {
+      "id": "five-axis-cnc",
+      "title": "How 5-Axis CNC Machines Cut Complex Parts",
+      "status": "rendered_technical_qc_pass",
+      "renderer": "render_five_axis.py",
+      "run_id": 47799328151,
+      "artifact_id": 16051105195
+    },
+    {
+      "id": "aircraft-tires",
+      "title": "Why Airplane Tires Survive Landing",
+      "status": "planned",
+      "format": "short"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
