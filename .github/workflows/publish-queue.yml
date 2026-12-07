@@ -66,19 +66,19 @@ jobs:
           path: publication-result.json
           if-no-files-found: warn
       - name: Persist verified publication result
-        if: always() && steps.select.outputs.ready == 'true'
+        if: always()
         run: |
-          if test ! -f publication-result.json; then exit 0; fi
           python3 - <<'PY'
           import json
           from pathlib import Path
           p=Path("production/editorial-queue.json")
           q=json.loads(p.read_text())
-          r=json.load(open("publication-result.json"))
-          i=next(i for i in q["items"] if i["id"]==r["topic"])
-          i["youtube_id"]=r["youtube_id"]
-          i["publish_at"]=r["status"].get("publishAt")
-          i["status"]="public_verified" if r["status"].get("privacyStatus")=="public" else "scheduled_verified" if i["publish_at"] else "private_upload_needs_review"
+          if Path("publication-result.json").exists():
+              r=json.load(open("publication-result.json"))
+              i=next(i for i in q["items"] if i["id"]==r["topic"])
+              i["youtube_id"]=r["youtube_id"]
+              i["publish_at"]=r["status"].get("publishAt")
+              i["status"]="public_verified" if r["status"].get("privacyStatus")=="public" else "scheduled_verified" if i["publish_at"] else "private_upload_needs_review"
           p.write_text(json.dumps(q,indent=2)+"\n")
           PY
           git config user.name metricfoundry-publisher
