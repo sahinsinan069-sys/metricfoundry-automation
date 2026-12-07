@@ -29,6 +29,12 @@ while True:
         existing[x["snippet"]["title"]]=x["snippet"]["resourceId"]["videoId"]
     page=result.get("nextPageToken")
     if not page: break
+occupied=set()
+for start in range(0,len(existing),50):
+    ids=list(existing.values())[start:start+50]
+    for v in read(base+"videos?"+p.urlencode(dict(part="status",id=",".join(ids))),headers=headers)["items"]:
+        if v["status"].get("publishAt"):
+            occupied.add(v["status"]["publishAt"])
 print("Eligible reviewed items:",len(eligible))
 print("Next candidate slots:",next_slots())
 # Fail closed until a reviewed artifact and an unoccupied slot are supplied.
@@ -39,6 +45,7 @@ item=next(x for x in eligible if x["id"]==ident)
 assert item["title"] not in existing,"Duplicate title"
 slot=os.environ["PUBLISH_AT"]
 assert slot in next_slots(),"Invalid or stale slot"
+assert slot not in occupied,"Slot occupied"
 file=Path(os.environ["VIDEO_FILE"])
 assert file.is_file() and file.suffix==".mp4"
 meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts"),"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"private","publishAt":slot,"selfDeclaredMadeForKids":False}}
@@ -48,5 +55,5 @@ with request(location,file.read_bytes(),{**headers,"Content-Type":"video/mp4"},"
     result=json.load(r)
 verified=read(base+"videos?"+p.urlencode(dict(part="status",id=result["id"])),headers=headers)["items"][0]
 Path("publication-result.json").write_text(json.dumps({"topic":ident,"youtube_id":result["id"],"requested_slot":slot,"status":verified["status"]},indent=2))
-assert verified["status"].get("publishAt"),"Scheduling not confirmed"
+assert verified["status"].get("publishAt")==slot,"Scheduling not confirmed"
 print("SCHEDULE VERIFIED",result["id"],verified["status"]["publishAt"])
