@@ -11,6 +11,7 @@ for item in q["items"]:
     if r and item["status"]=="planned":
         item["status"]="rendered_technical_qc_pass" if r["outcome"]=="success" else "render_failed"
         item["run_id"]=r["run_id"]
+        item["artifact_id"]=r.get("artifact_id")
         item["updated_at"]=datetime.now(timezone.utc).isoformat()
 p.write_text(json.dumps(q,indent=2)+"\n")
 print("Recorded",len(results),"production outcomes")
