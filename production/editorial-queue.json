@@ -17,42 +17,48 @@
       "id": "bearings",
       "title": "How Jet Engine Bearings Survive",
       "youtube_id": "at8Da9_mMVs",
-      "status": "private_review"
+      "status": "public_user_confirmed"
     },
     {
       "id": "turbocharger",
       "title": "How a Turbocharger Works",
-      "status": "planned",
+      "status": "rendered_technical_qc_pass",
       "scenes": [
         "Exhaust drives turbine",
         "Shared shaft",
         "Compressor raises intake pressure",
         "Intercooler removes heat",
         "Boost control"
-      ]
+      ],
+      "run_id": 47792420327,
+      "artifact_id": 16046954142
     },
     {
       "id": "microchips",
       "title": "How Microchips Are Made",
-      "status": "planned",
+      "status": "rendered_technical_qc_pass",
       "scenes": [
         "Silicon wafer",
         "Photoresist",
         "Lithography",
         "Etching and deposition",
         "Testing and packaging"
-      ]
+      ],
+      "run_id": 47792798679,
+      "artifact_id": 16047816901
     },
     {
       "id": "electric-motors",
       "title": "How Electric Motors Work",
-      "status": "planned",
+      "status": "rendered_technical_qc_pass",
       "scenes": [
         "Stator field",
         "Rotor torque",
         "Commutation",
         "Speed control"
-      ]
+      ],
+      "run_id": 47793029528,
+      "artifact_id": 16047962302
     },
     {
       "id": "jet-engine-long",
