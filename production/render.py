@@ -23,7 +23,13 @@ for title, sentence in scenes:
         audio,rate=model.create(phrase,voice="am_michael",speed=1.0,lang="en-us")
         audio=np.concatenate([audio,np.zeros(int(rate*.08),dtype=np.float32)])
         start=total; total+=len(audio)/rate
-        cues.append((start,total,phrase))
+        # Keep sentence-level speech natural; distribute short caption phrases by word weight.
+        groups=[chunk[i:i+5] for i in range(0,len(chunk),5)]
+        cursor=start
+        for group in groups:
+            end=cursor+(total-start)*len(group)/len(chunk)
+            cues.append((cursor,end," ".join(group)))
+            cursor=end
         parts.append(audio)
     ends.append(total)
 sf.write(out/"bearings.wav",np.concatenate(parts),rate)
@@ -123,10 +129,10 @@ for k in range(math.ceil(total*30)):
             label(250,610,"ROLLING ELEMENTS")
     center(d,635,"SCHEMATIC • NOT TO SCALE",16,steel)
     caption=next((s for a,b,s in cues if a<=t<b),"")
-    d.rounded_rectangle((24,740,476,895),radius=12,fill="#08121c")
-    for j,line in enumerate(wrap(d,caption,24,430)): center(d,755+j*28,line,24,"white")
+    d.rounded_rectangle((24,710,476,835),radius=12,fill="#08121c")
+    for j,line in enumerate(wrap(d,caption,24,430)): center(d,725+j*28,line,24,"white")
     d.rectangle((25,905,515,910),fill="#34495b");d.rectangle((25,905,25+490*min(1,t/total),910),fill=cyan)
-    center(d,925,"ENGINEERING BEHIND EVERYTHING",16,steel)
+    center(d,695,"ENGINEERING BEHIND EVERYTHING",16,steel)
     p.stdin.write(im.tobytes())
 p.stdin.close()
 if p.wait(): raise RuntimeError("FFmpeg failed")
