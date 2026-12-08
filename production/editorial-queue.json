@@ -37,7 +37,7 @@
     {
       "id": "microchips",
       "title": "How Microchips Are Made",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "scenes": [
         "Silicon wafer",
         "Photoresist",
@@ -53,7 +53,7 @@
     {
       "id": "electric-motors",
       "title": "How Electric Motors Work",
-      "status": "rendered_technical_qc_pass",
+      "status": "scheduled_verified",
       "scenes": [
         "Stator field",
         "Rotor torque",
@@ -61,7 +61,9 @@
         "Speed control"
       ],
       "run_id": 47793029528,
-      "artifact_id": 16047962302
+      "artifact_id": 16047962302,
+      "youtube_id": "yr7ed21i1Ys",
+      "publish_at": "2026-12-08T16:00:00Z"
     },
     {
       "id": "jet-engine-long",
