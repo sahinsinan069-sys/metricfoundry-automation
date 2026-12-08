@@ -6,6 +6,8 @@ on:
   push:
     paths:
       - '.github/workflows/publish-queue.yml'
+      - 'production/publish_queue.py'
+      - 'production/quality_check.py'
 concurrency:
   group: metricfoundry-publish
   cancel-in-progress: false
