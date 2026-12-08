@@ -53,7 +53,7 @@
     {
       "id": "electric-motors",
       "title": "How Electric Motors Work",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "scenes": [
         "Stator field",
         "Rotor torque",
@@ -74,10 +74,12 @@
     {
       "id": "five-axis-cnc",
       "title": "How 5-Axis CNC Machines Cut Complex Parts",
-      "status": "rendered_technical_qc_pass",
+      "status": "scheduled_verified",
       "renderer": "render_five_axis.py",
       "run_id": 47799328151,
-      "artifact_id": 16051105195
+      "artifact_id": 16051105195,
+      "youtube_id": "rSi0eHKRr90",
+      "publish_at": "2026-12-09T11:00:00Z"
     },
     {
       "id": "aircraft-tires",
