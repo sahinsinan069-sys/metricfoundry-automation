@@ -67,6 +67,12 @@ assert file.is_file() and file.suffix==".mp4"
 import subprocess
 subprocess.run([sys.executable,"production/quality_check.py"],check=True)
 report=json.loads(Path("output/quality-report.json").read_text())
+if report["warnings"]==["Near full-scale peak"]:
+    corrected=file.with_name(file.stem+".corrected.tmp")
+    subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",str(file),"-map","0:v:0","-map","0:a:0","-c:v","copy","-af","volume=-2dB","-c:a","aac","-b:a","192k","-movflags","+faststart","-f","mp4",str(corrected)],check=True)
+    corrected.replace(file)
+    subprocess.run([sys.executable,"production/quality_check.py"],check=True)
+    report=json.loads(Path("output/quality-report.json").read_text())
 assert not report["warnings"],"Automatic quality gate rejected video"
 meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts"),"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"private","publishAt":slot,"selfDeclaredMadeForKids":False}}
 with request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(meta).encode(),{**headers,"Content-Type":"application/json","X-Upload-Content-Type":"video/mp4","X-Upload-Content-Length":str(file.stat().st_size)},"POST") as r:
