@@ -1,0 +1,31 @@
+name: Character animation prototype
+on:
+  push:
+    paths:
+      - 'production/render_character.py'
+      - '.github/workflows/character-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender ffmpeg
+      - run: python3 production/provider_router.py local_ffmpeg
+      - run: blender -b --factory-startup --python-exit-code 1 --python production/render_character.py
+      - run: |
+          test "$(find output -name 'frame_*.png' | wc -l)" -eq 48
+          ffmpeg -v error -framerate 24 -i output/frame_%04d.png -c:v libx264 -pix_fmt yuv420p output/character.mp4
+          ffmpeg -v error -i output/character.mp4 -f null -
+          ffprobe -v error -show_format -show_streams output/character.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: character-prototype
+          path: |
+            output/character.mp4
+            output/character.blend
+            output/frame_0001.png
+          if-no-files-found: error
