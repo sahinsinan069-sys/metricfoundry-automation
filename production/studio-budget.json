@@ -1,0 +1,29 @@
+{
+  "version": "4.0",
+  "currency": "TRY",
+  "monthly_budget_minor": 0,
+  "allow_paid": false,
+  "allow_unknown_cost": false,
+  "allow_auto_upgrade": false,
+  "shorts_per_day": 3,
+  "long_per_week": 3,
+  "long_enabled": false,
+  "providers": [
+    {
+      "id": "local_ffmpeg",
+      "enabled": true,
+      "cost_minor": 0
+    },
+    {
+      "id": "local_kokoro",
+      "enabled": true,
+      "cost_minor": 0
+    },
+    {
+      "id": "external_video",
+      "enabled": false,
+      "cost_minor": null
+    }
+  ],
+  "on_quota_exhaustion": "stop_or_verified_free_fallback"
+}
