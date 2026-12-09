@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - '.github/workflows/daily-production.yml'
+      - 'production/render_aircraft_tires.py'
 concurrency:
   group: daily-production
   cancel-in-progress: false
