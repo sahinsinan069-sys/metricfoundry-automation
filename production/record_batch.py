@@ -8,8 +8,10 @@ for f in pathlib.Path("batch-results").glob("*/result.json"):
     results[r["id"]]=r
 for item in q["items"]:
     r=results.get(item["id"])
-    if r and item["status"]=="planned":
-        item["status"]="rendered_technical_qc_pass" if r["outcome"]=="success" else "render_failed"
+    if r and not item.get("youtube_id") and item["status"] in ("planned","render_failed"):
+        if item.get("run_id")==r["run_id"]: continue
+        item["render_attempts"]=item.get("render_attempts",1 if item["status"]=="render_failed" else 0)+1
+        item["status"]="rendered_technical_qc_pass" if r["outcome"]=="success" and r.get("artifact_id") else "render_failed"
         item["run_id"]=r["run_id"]
         item["artifact_id"]=r.get("artifact_id")
         item["updated_at"]=datetime.now(timezone.utc).isoformat()
