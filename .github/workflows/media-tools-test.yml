@@ -1,0 +1,45 @@
+name: Free media tools
+on:
+  push:
+    paths:
+      - '.github/workflows/media-tools-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  blender:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y blender ffmpeg
+      - run: |
+          mkdir -p output
+          blender --version
+          blender -b --factory-startup --python-expr "import bpy; s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=4; s.render.resolution_x=320; s.render.resolution_y=320; s.render.resolution_percentage=100; s.render.filepath='//output/test.png'; bpy.ops.render.render(write_still=True)"
+          test -s output/test.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-smoke
+          path: output/
+          if-no-files-found: error
+  whisper:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg espeak-ng
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install openai-whisper
+      - run: |
+          mkdir -p output
+          espeak-ng -v en-us -w output/test.wav "The electric motor converts electrical energy into mechanical motion."
+          whisper output/test.wav --model tiny.en --device cpu --fp16 False --language en --output_dir output --output_format json
+          python -c "import json; t=json.load(open('output/test.json'))['text'].lower(); assert 'motor' in t, t; print(t)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: whisper-smoke
+          path: output/
+          if-no-files-found: error
