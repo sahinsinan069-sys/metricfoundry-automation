@@ -15,7 +15,7 @@ jobs:
       - run: |
           mkdir -p output
           blender --version
-          blender -b --factory-startup --python-expr "import bpy; s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=4; s.render.resolution_x=320; s.render.resolution_y=320; s.render.resolution_percentage=100; s.render.filepath='//output/test.png'; bpy.ops.render.render(write_still=True)"
+          blender -b --factory-startup --python-exit-code 1 --python-expr "import bpy; s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.device='CPU'; s.cycles.samples=32; s.cycles.use_denoising=False; s.render.resolution_x=320; s.render.resolution_y=320; s.render.resolution_percentage=100; s.render.filepath='//output/test.png'; bpy.ops.render.render(write_still=True)"
           test -s output/test.png
       - uses: actions/upload-artifact@v4
         with:
