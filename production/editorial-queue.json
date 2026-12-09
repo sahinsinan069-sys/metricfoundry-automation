@@ -85,7 +85,8 @@
       "id": "aircraft-tires",
       "title": "Why Airplane Tires Survive Landing",
       "status": "planned",
-      "format": "short"
+      "format": "short",
+      "renderer": "render_aircraft_tires.py"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
