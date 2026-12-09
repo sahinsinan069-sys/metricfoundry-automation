@@ -57,13 +57,13 @@ def render(out):
             beat=next((j for j,c in enumerate(cues) if c[0]<=t<c[1]),len(cues)-1)
             _,_,line,heading=cues[beat]
             im=Image.new("RGB",(width,height),"#102433");d=ImageDraw.Draw(im)
-            d.text((36,75),"METRICFOUNDRY / ENGINEERING",font=f3,fill="#8ed8ed")
+            d.text((36,75),"METRICFOUNDRY / SCHEMATIC",font=f3,fill="#8ed8ed")
             d.text((270,172),heading,font=f1,fill="white",anchor="mm")
             angle=t*2.4
-            gear(d,155,420,72,12,angle,"#f6b94f")
-            gear(d,355,420,144,24,-angle/2+math.pi/24,"#3f9fc2")
-            d.text((155,600),"12 teeth",font=f3,fill="#f6b94f",anchor="mm")
-            d.text((355,600),"24 teeth",font=f3,fill="#8ed8ed",anchor="mm")
+            gear(d,132,420,70,12,angle,"#f6b94f")
+            gear(d,342,420,140,24,-angle/2+math.pi/24,"#3f9fc2")
+            d.text((132,600),"12 teeth",font=f3,fill="#f6b94f",anchor="mm")
+            d.text((342,600),"24 teeth",font=f3,fill="#8ed8ed",anchor="mm")
             words=line.split();rows=[];buf=""
             for w in words:
                 cand=(buf+" "+w).strip()
@@ -78,7 +78,7 @@ def render(out):
         if p.wait(timeout=180)!=0: raise RuntimeError("render failed")
     except BaseException:
         p.kill();p.wait();raise
-    report=inspect_video(video)
+    report=inspect_video(video,srt)
     report.update({"sha256":file_hash(video),"release_state":release_gate(report,None),
                    "format":"2D original schematic prototype","narration":"synthetic eSpeak; not natural voice",
                    "cost":{"external_provider_cents":0,"compute_cost":None},

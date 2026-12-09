@@ -4,12 +4,12 @@ on:
     branches: [feat/tiktok-studio-v4]
     paths:
       - 'studio_v4/**'
-      - 'tests/test_studio_v4.py'
+      - 'tests/test_studio_v4*.py'
       - '.github/workflows/tiktok-studio-v4-ci.yml'
   pull_request:
     paths:
       - 'studio_v4/**'
-      - 'tests/test_studio_v4.py'
+      - 'tests/test_studio_v4*.py'
       - '.github/workflows/tiktok-studio-v4-ci.yml'
   workflow_dispatch:
 permissions:
@@ -33,8 +33,24 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
           python -m pip install 'Pillow==11.3.0'
+      - name: Runtime integration tests
+        run: python -m unittest discover -s tests -p test_studio_v4_runtime.py -v
       - name: Real isolated video production
         run: python -m studio_v4.demo studio-output
+      - name: Generate 30 original stylized cast references and motion study
+        run: python -m studio_v4.characters studio-output/characters
+      - name: Verify cast and release remain gated
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("studio-output/characters")
+          c=json.loads((p/"cast.json").read_text())
+          assert len(c)==len({x["reference_sha256"] for x in c})==30
+          assert len(list(p.glob("*.png")))==30
+          assert (p/"motion-preview.mp4").stat().st_size>1000
+          assert all(x["voice_asset"] is None for x in c)
+          PY
       - name: Verify release remains blocked pending review
         run: |
           python - <<'PY'

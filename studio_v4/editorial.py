@@ -6,7 +6,12 @@ def slots(now,occupied=()):
     if now.tzinfo is None: raise ValueError("timezone required")
     tz=ZoneInfo("Europe/Istanbul")
     local=now.astimezone(tz)
-    occupied=set(occupied)
+    normalized=set()
+    for value in occupied:
+        dt=datetime.fromisoformat(value.replace("Z","+00:00"))
+        if dt.tzinfo is None:raise ValueError("occupied slot timezone required")
+        normalized.add(dt.astimezone(tz).isoformat())
+    occupied=normalized
     result=[]
     for offset in range(4):
         d=local.date()+timedelta(days=offset)
