@@ -1,0 +1,452 @@
+[
+  {
+    "id": "mf-1",
+    "name": "Ada",
+    "adult_age": 25,
+    "role": "science presenter",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4200,
+    "wardrobe": "navy",
+    "voice_profile": {
+      "pace": 0.9,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-2",
+    "name": "Leon",
+    "adult_age": 26,
+    "role": "engineer",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4201,
+    "wardrobe": "teal",
+    "voice_profile": {
+      "pace": 0.9500000000000001,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-3",
+    "name": "Mira",
+    "adult_age": 27,
+    "role": "historian",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4202,
+    "wardrobe": "ochre",
+    "voice_profile": {
+      "pace": 1,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-4",
+    "name": "Elias",
+    "adult_age": 28,
+    "role": "robot explorer",
+    "fictional": true,
+    "style": "stylized robot",
+    "seed": 4203,
+    "wardrobe": "gray",
+    "voice_profile": {
+      "pace": 1.05,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-5",
+    "name": "Nora",
+    "adult_age": 29,
+    "role": "documentary host",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4204,
+    "wardrobe": "burgundy",
+    "voice_profile": {
+      "pace": 1.1,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-6",
+    "name": "Kai",
+    "adult_age": 30,
+    "role": "comedy actor",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4205,
+    "wardrobe": "navy",
+    "voice_profile": {
+      "pace": 0.9,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-7",
+    "name": "Lina",
+    "adult_age": 31,
+    "role": "science presenter",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4206,
+    "wardrobe": "teal",
+    "voice_profile": {
+      "pace": 0.9500000000000001,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-8",
+    "name": "Owen",
+    "adult_age": 32,
+    "role": "engineer",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4207,
+    "wardrobe": "ochre",
+    "voice_profile": {
+      "pace": 1,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-9",
+    "name": "Vera",
+    "adult_age": 33,
+    "role": "historian",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4208,
+    "wardrobe": "gray",
+    "voice_profile": {
+      "pace": 1.05,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-10",
+    "name": "Atlas",
+    "adult_age": 34,
+    "role": "robot explorer",
+    "fictional": true,
+    "style": "stylized robot",
+    "seed": 4209,
+    "wardrobe": "burgundy",
+    "voice_profile": {
+      "pace": 1.1,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-11",
+    "name": "Iris",
+    "adult_age": 35,
+    "role": "documentary host",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4210,
+    "wardrobe": "navy",
+    "voice_profile": {
+      "pace": 0.9,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-12",
+    "name": "Theo",
+    "adult_age": 36,
+    "role": "comedy actor",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4211,
+    "wardrobe": "teal",
+    "voice_profile": {
+      "pace": 0.9500000000000001,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-13",
+    "name": "Maya",
+    "adult_age": 37,
+    "role": "science presenter",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4212,
+    "wardrobe": "ochre",
+    "voice_profile": {
+      "pace": 1,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-14",
+    "name": "Felix",
+    "adult_age": 38,
+    "role": "engineer",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4213,
+    "wardrobe": "gray",
+    "voice_profile": {
+      "pace": 1.05,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-15",
+    "name": "Zora",
+    "adult_age": 39,
+    "role": "historian",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4214,
+    "wardrobe": "burgundy",
+    "voice_profile": {
+      "pace": 1.1,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-16",
+    "name": "Hugo",
+    "adult_age": 40,
+    "role": "robot explorer",
+    "fictional": true,
+    "style": "stylized robot",
+    "seed": 4215,
+    "wardrobe": "navy",
+    "voice_profile": {
+      "pace": 0.9,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-17",
+    "name": "Lyra",
+    "adult_age": 41,
+    "role": "documentary host",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4216,
+    "wardrobe": "teal",
+    "voice_profile": {
+      "pace": 0.9500000000000001,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-18",
+    "name": "Arlo",
+    "adult_age": 42,
+    "role": "comedy actor",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4217,
+    "wardrobe": "ochre",
+    "voice_profile": {
+      "pace": 1,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-19",
+    "name": "Cora",
+    "adult_age": 43,
+    "role": "science presenter",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4218,
+    "wardrobe": "gray",
+    "voice_profile": {
+      "pace": 1.05,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-20",
+    "name": "Ezra",
+    "adult_age": 44,
+    "role": "engineer",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4219,
+    "wardrobe": "burgundy",
+    "voice_profile": {
+      "pace": 1.1,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-21",
+    "name": "Nova",
+    "adult_age": 45,
+    "role": "historian",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4220,
+    "wardrobe": "navy",
+    "voice_profile": {
+      "pace": 0.9,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-22",
+    "name": "Milo",
+    "adult_age": 46,
+    "role": "robot explorer",
+    "fictional": true,
+    "style": "stylized robot",
+    "seed": 4221,
+    "wardrobe": "teal",
+    "voice_profile": {
+      "pace": 0.9500000000000001,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-23",
+    "name": "Rhea",
+    "adult_age": 47,
+    "role": "documentary host",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4222,
+    "wardrobe": "ochre",
+    "voice_profile": {
+      "pace": 1,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-24",
+    "name": "Finn",
+    "adult_age": 48,
+    "role": "comedy actor",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4223,
+    "wardrobe": "gray",
+    "voice_profile": {
+      "pace": 1.05,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-25",
+    "name": "Sera",
+    "adult_age": 49,
+    "role": "science presenter",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4224,
+    "wardrobe": "burgundy",
+    "voice_profile": {
+      "pace": 1.1,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-26",
+    "name": "Remy",
+    "adult_age": 50,
+    "role": "engineer",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4225,
+    "wardrobe": "navy",
+    "voice_profile": {
+      "pace": 0.9,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-27",
+    "name": "Cleo",
+    "adult_age": 51,
+    "role": "historian",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4226,
+    "wardrobe": "teal",
+    "voice_profile": {
+      "pace": 0.9500000000000001,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-28",
+    "name": "Orion",
+    "adult_age": 52,
+    "role": "robot explorer",
+    "fictional": true,
+    "style": "stylized robot",
+    "seed": 4227,
+    "wardrobe": "ochre",
+    "voice_profile": {
+      "pace": 1,
+      "tone": "calm"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-29",
+    "name": "Tessa",
+    "adult_age": 53,
+    "role": "documentary host",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4228,
+    "wardrobe": "gray",
+    "voice_profile": {
+      "pace": 1.05,
+      "tone": "curious"
+    },
+    "asset_status": "not_rendered"
+  },
+  {
+    "id": "mf-30",
+    "name": "Luca",
+    "adult_age": 54,
+    "role": "comedy actor",
+    "fictional": true,
+    "style": "stylized human",
+    "seed": 4229,
+    "wardrobe": "burgundy",
+    "voice_profile": {
+      "pace": 1.1,
+      "tone": "energetic"
+    },
+    "asset_status": "not_rendered"
+  }
+]
