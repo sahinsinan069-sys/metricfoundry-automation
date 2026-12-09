@@ -74,7 +74,7 @@
     {
       "id": "five-axis-cnc",
       "title": "How 5-Axis CNC Machines Cut Complex Parts",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "renderer": "render_five_axis.py",
       "run_id": 47799328151,
       "artifact_id": 16051105195,
@@ -84,12 +84,14 @@
     {
       "id": "aircraft-tires",
       "title": "Why Airplane Tires Survive Landing",
-      "status": "rendered_technical_qc_pass",
+      "status": "scheduled_verified",
       "format": "short",
       "renderer": "render_aircraft_tires.py",
       "run_id": 48345240820,
       "artifact_id": 16305387182,
-      "updated_at": "2026-12-09T16:10:36.105543+00:00"
+      "updated_at": "2026-12-09T16:10:36.105543+00:00",
+      "youtube_id": "odS8TAEzEbI",
+      "publish_at": "2026-12-09T20:00:00Z"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
