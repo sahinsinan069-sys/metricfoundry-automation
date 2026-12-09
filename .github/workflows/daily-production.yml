@@ -6,9 +6,12 @@ on:
   push:
     paths:
       - '.github/workflows/daily-production.yml'
-      - 'production/render_aircraft_tires.py'
+      - 'production/render_*.py'
+      - 'production/select_batch.py'
+      - 'production/record_batch.py'
+      - 'production/editorial-queue.json'
 concurrency:
-  group: daily-production
+  group: metricfoundry-publish
   cancel-in-progress: false
 permissions:
   contents: read
