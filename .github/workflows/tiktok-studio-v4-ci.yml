@@ -28,6 +28,10 @@ jobs:
           python-version: '3.12'
       - name: Unit and integration tests
         run: python -m unittest discover -s tests -p test_studio_v4.py -v
+      - name: Canonical production budget regression
+        run: |
+          python -m unittest discover -s production -p test_provider_router.py -v
+          python -m unittest discover -s tests -p test_studio_v4_bridge.py -v
       - name: Local render dependencies
         run: |
           sudo apt-get update

@@ -3,6 +3,7 @@ import json, math, random, subprocess, sys
 from pathlib import Path
 from .catalog import cast_catalog
 from .control import file_hash
+from .production_bridge import require_local_render
 
 def portrait(character, t=0.0, animated=False):
     from PIL import Image, ImageDraw
@@ -65,6 +66,7 @@ def portrait(character, t=0.0, animated=False):
     return im
 
 def generate(out):
+    require_local_render()
     from PIL import Image, ImageDraw, ImageFont
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     cast=cast_catalog()

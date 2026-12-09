@@ -4,6 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from .quality import inspect_video, release_gate
 from .control import file_hash
+from .production_bridge import require_local_render
 LINES=[
  ("Two gears can change speed.", "WHY GEARS CHANGE SPEED"),
  ("A small driving gear turns a larger gear more slowly.", "SMALL DRIVER, LARGE OUTPUT"),
@@ -23,6 +24,7 @@ def gear(draw,x,y,r,teeth,angle,color):
     draw.polygon(points,fill=color,outline="#e3f2ff",width=2)
     draw.ellipse((x-r*.25,y-r*.25,x+r*.25,y+r*.25),fill="#102433",outline="#d0eaff",width=3)
 def render(out):
+    require_local_render()
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     tts=shutil.which("espeak-ng") or shutil.which("espeak")
     if not tts: raise RuntimeError("eSpeak not installed")

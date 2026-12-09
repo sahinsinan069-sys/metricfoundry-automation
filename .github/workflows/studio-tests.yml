@@ -1,0 +1,18 @@
+name: Studio V4 tests
+on:
+  push:
+    paths:
+      - 'production/provider_router.py'
+      - 'production/studio-budget.json'
+      - 'production/test_provider_router.py'
+      - '.github/workflows/studio-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s production -p 'test_provider_router.py' -v
