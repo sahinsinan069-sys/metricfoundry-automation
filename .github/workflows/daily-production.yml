@@ -2,7 +2,7 @@ name: Daily Production Batch
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '0 6,9,12,15 * * *'
   push:
     paths:
       - '.github/workflows/daily-production.yml'
@@ -34,6 +34,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Enforce zero-cost provider policy
+        run: |
+          python3 production/provider_router.py local_ffmpeg
+          python3 production/provider_router.py local_kokoro
       - name: Install speech dependencies
         run: |
           sudo apt-get update
