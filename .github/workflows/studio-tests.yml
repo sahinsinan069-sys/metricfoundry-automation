@@ -4,7 +4,8 @@ on:
     paths:
       - 'production/provider_router.py'
       - 'production/studio-budget.json'
-      - 'production/test_provider_router.py'
+      - 'production/test_*.py'
+      - 'production/studio_intelligence.py'
       - '.github/workflows/studio-tests.yml'
   workflow_dispatch:
 permissions:
@@ -15,4 +16,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest discover -s production -p 'test_provider_router.py' -v
+      - run: python3 -m unittest discover -s production -p 'test_*.py' -v
