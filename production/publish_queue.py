@@ -21,20 +21,27 @@ eligible=[x for x in q["items"] if x["status"] in ("audiovisual_review_pass","re
 playlist=channel[0]["contentDetails"]["relatedPlaylists"]["uploads"]
 page=""
 existing={}
+all_ids=set()
+by_marker={}
 while True:
     args=dict(part="snippet",playlistId=playlist,maxResults=50)
     if page: args["pageToken"]=page
     result=read(base+"playlistItems?"+p.urlencode(args),headers=headers)
     for x in result["items"]:
         existing[x["snippet"]["title"]]=x["snippet"]["resourceId"]["videoId"]
+        all_ids.add(x["snippet"]["resourceId"]["videoId"])
     page=result.get("nextPageToken")
     if not page: break
 statuses={}
 occupied=set()
-for start in range(0,len(existing),50):
-    ids=list(existing.values())[start:start+50]
-    for v in read(base+"videos?"+p.urlencode(dict(part="status",id=",".join(ids))),headers=headers)["items"]:
+all_ids=sorted(all_ids)
+for start in range(0,len(all_ids),50):
+    ids=all_ids[start:start+50]
+    for v in read(base+"videos?"+p.urlencode(dict(part="snippet,status",id=",".join(ids))),headers=headers)["items"]:
         statuses[v["id"]]=v["status"]
+        for line in v["snippet"].get("description","").splitlines():
+            if line.startswith("mf_id:"):
+                by_marker.setdefault(line[6:],set()).add(v["id"])
         if v["status"].get("publishAt"):
             occupied.add(v["status"]["publishAt"])
 for item in q["items"]:
@@ -52,8 +59,10 @@ if os.environ.get("UPLOAD_ENABLED")!="true":
     print("READ ONLY TEST PASS");sys.exit(0)
 ident=os.environ["TOPIC_ID"]
 item=next(x for x in eligible if x["id"]==ident)
-if item["title"] in existing:
-    vid=existing[item["title"]]
+matches=by_marker.get(ident,set())
+if len(matches)>1: raise RuntimeError("Multiple uploads share topic marker")
+if matches or item["title"] in existing:
+    vid=next(iter(matches)) if matches else existing[item["title"]]
     status=read(base+"videos?"+p.urlencode(dict(part="status",id=vid)),headers=headers)["items"][0]["status"]
     Path("publication-result.json").write_text(json.dumps({"topic":ident,"youtube_id":vid,"requested_slot":status.get("publishAt"),"status":status},indent=2))
     print("Existing upload reconciled",vid)
@@ -78,7 +87,7 @@ if report["warnings"]:
     item["quality_warnings"]=report["warnings"]
     Path("production/editorial-queue.json").write_text(json.dumps(q,indent=2)+"\n")
     raise RuntimeError("Automatic quality gate rejected video")
-meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts"),"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"private","publishAt":slot,"selfDeclaredMadeForKids":False}}
+meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts")+"\n\nmf_id:"+ident,"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"private","publishAt":slot,"selfDeclaredMadeForKids":False}}
 with request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(meta).encode(),{**headers,"Content-Type":"application/json","X-Upload-Content-Type":"video/mp4","X-Upload-Content-Length":str(file.stat().st_size)},"POST") as r:
     location=r.headers["Location"]
 with request(location,file.read_bytes(),{**headers,"Content-Type":"video/mp4"},"PUT") as r:
