@@ -17,9 +17,13 @@ def score_idea(idea):
     return {"eligible":True,"score":round(sum(v*w for v,w in observed.values())/coverage,2) if coverage else None,"coverage_percent":coverage,"missing":sorted(set(WEIGHTS)-set(observed))}
 def learn(rows):
     groups={}
+    seen=set()
     for r in rows:
-        if r.get("age_hours")!=72 or r.get("engaged_views",0)<100: continue
+        if not 72<=r.get("age_hours",0)<=96 or r.get("engaged_views",0)<100: continue
+        video_id=r.get("video_id")
+        if not video_id or (r["channel"],video_id) in seen: continue
         retention=r.get("average_view_percentage")
         if type(retention) not in (int,float) or not math.isfinite(retention) or retention<0: continue
+        seen.add((r["channel"],video_id))
         groups.setdefault((r["channel"],r["format"],r["niche"]),[]).append(retention)
     return [{"channel":k[0],"format":k[1],"niche":k[2],"samples":len(v),"mean_retention":round(sum(v)/len(v),2),"decision":"candidate_for_controlled_test" if len(v)>=5 else "insufficient_data"} for k,v in sorted(groups.items())]
