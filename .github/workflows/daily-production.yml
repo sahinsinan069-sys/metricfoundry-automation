@@ -8,6 +8,7 @@ on:
       - '.github/workflows/daily-production.yml'
       - 'production/render_*.py'
       - 'production/select_batch.py'
+      - 'production/queue_health.py'
       - 'production/record_batch.py'
       - 'production/editorial-queue.json'
 concurrency:
@@ -23,6 +24,10 @@ jobs:
       count: ${{ steps.queue.outputs.count }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check inventory
+        run: python3 production/queue_health.py
       - id: queue
         run: python3 production/select_batch.py
   render:
@@ -35,6 +40,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
