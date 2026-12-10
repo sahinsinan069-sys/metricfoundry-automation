@@ -96,23 +96,35 @@
     {
       "id": "hydraulic-cylinder",
       "title": "How Hydraulic Cylinders Lift Heavy Loads",
-      "status": "planned",
+      "status": "rendered_technical_qc_pass",
       "format": "short",
-      "renderer": "render_hydraulic_cylinder.py"
+      "renderer": "render_hydraulic_cylinder.py",
+      "render_attempts": 1,
+      "run_id": 48518769485,
+      "artifact_id": 16391592579,
+      "updated_at": "2026-12-10T09:52:36.806276+00:00"
     },
     {
       "id": "heat-exchanger",
       "title": "How Heat Exchangers Transfer Energy",
-      "status": "planned",
+      "status": "rendered_technical_qc_pass",
       "format": "short",
-      "renderer": "render_heat_exchanger.py"
+      "renderer": "render_heat_exchanger.py",
+      "render_attempts": 1,
+      "run_id": 48518769485,
+      "artifact_id": 16388479199,
+      "updated_at": "2026-12-10T09:52:36.806292+00:00"
     },
     {
       "id": "planetary-gears",
       "title": "How Planetary Gear Sets Work",
-      "status": "planned",
+      "status": "rendered_technical_qc_pass",
       "format": "short",
-      "renderer": "render_planetary_gears.py"
+      "renderer": "render_planetary_gears.py",
+      "render_attempts": 1,
+      "run_id": 48518769485,
+      "artifact_id": 16390442905,
+      "updated_at": "2026-12-10T09:52:36.806295+00:00"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
