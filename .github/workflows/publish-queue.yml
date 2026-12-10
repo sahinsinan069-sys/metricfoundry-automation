@@ -41,22 +41,31 @@ jobs:
                   print("artifact="+str(int(i["artifact_id"])),file=f)
                   print("run="+str(int(i["run_id"])),file=f)
           PY
+      - name: Check artifact availability
+        id: artifact
+        if: steps.select.outputs.ready == 'true' && github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.select.outputs.artifact }}
+        run: |
+          expired=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" --jq .expired)
+          echo "ok=$([ "$expired" = false ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
-        if: steps.select.outputs.ready == 'true'
+        if: steps.select.outputs.ready == 'true' && steps.artifact.outputs.ok == 'true'
         with:
           artifact-ids: ${{ steps.select.outputs.artifact }}
           run-id: ${{ steps.select.outputs.run }}
           github-token: ${{ github.token }}
           path: output
       - name: Install quality tools
-        if: steps.select.outputs.ready == 'true'
+        if: steps.select.outputs.ready == 'true' && steps.artifact.outputs.ok == 'true'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Schedule reviewed video
-        if: steps.select.outputs.ready == 'true'
+        if: steps.select.outputs.ready == 'true' && steps.artifact.outputs.ok == 'true'
         env:
           YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
           TOPIC_ID: ${{ steps.select.outputs.topic }}
-          UPLOAD_ENABLED: 'true'
+          UPLOAD_ENABLED: ${{ github.event_name != 'push' && 'true' || 'false' }}
         run: |
           export VIDEO_FILE="$(find output -type f -name '*.mp4' -print -quit)"
           test -n "$VIDEO_FILE"
