@@ -131,6 +131,13 @@
       "updated_at": "2026-12-10T09:52:36.806295+00:00",
       "youtube_id": "ihDFu3Fu0R8",
       "publish_at": "2026-12-11T11:00:00Z"
+    },
+    {
+      "id": "centrifugal-pump",
+      "title": "How Centrifugal Pumps Move Liquid",
+      "format": "short",
+      "status": "planned",
+      "renderer": "render_centrifugal_pump.py"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
