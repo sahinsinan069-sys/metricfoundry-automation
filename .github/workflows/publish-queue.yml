@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Verify channel and queue
         env:
           YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
@@ -65,7 +67,10 @@ jobs:
         if: always() && steps.select.outputs.ready == 'true'
         with:
           name: publication-result
-          path: publication-result.json
+          path: |
+            publication-result.json
+            output/**/quality-report.json
+            output/quality-report.json
           if-no-files-found: warn
       - name: Persist verified publication result
         if: always()
