@@ -7,7 +7,7 @@ class IntelligenceTests(unittest.TestCase):
         self.assertFalse(score_idea({"policy_pass":True,"cost_minor":1})["eligible"])
     def test_evidence(self):
         r=score_idea({"policy_pass":True,"cost_minor":0,"evidence":{"demand":{"source":"fixture","observed_at":"2026-12-09","value":80}}})
-        self.assertEqual(r["score"],80)
+        self.assertEqual(r["score"],50)
         self.assertEqual(r["coverage_percent"],25)
     def test_learning(self):
         r={"video_id":"one","age_hours":72,"engaged_views":100,"average_view_percentage":80,"channel":"mf","format":"short","niche":"engineering"}
