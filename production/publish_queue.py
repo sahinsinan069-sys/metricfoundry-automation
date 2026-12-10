@@ -1,9 +1,18 @@
 import os,json,sys,urllib.request as u,urllib.parse as p
+import urllib.error as ue
+import time
 from pathlib import Path
 def request(url,data=None,headers=None,method=None):
     return u.urlopen(u.Request(url,data=data,headers=headers or {},method=method),timeout=120)
 def read(url,data=None,headers=None):
-    with request(url,data,headers) as r: return json.load(r)
+    for attempt in range(4):
+        try:
+            with request(url,data,headers) as r: return json.load(r)
+        except ue.HTTPError as exc:
+            if exc.code not in (429,500,502,503,504) or attempt==3: raise
+        except (TimeoutError,ue.URLError):
+            if attempt==3: raise
+        time.sleep(2**attempt)
 cfg=json.loads(os.environ["YOUTUBE_OAUTH_JSON"])
 client=cfg["client"].get("installed") or cfg["client"]["web"]
 token=cfg["token"]
