@@ -48,7 +48,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_ID: ${{ steps.select.outputs.artifact }}
         run: |
-          expired=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" --jq .expired)
+          if ! expired=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" --jq .expired 2>artifact-error.log); then
+            if grep -q "HTTP 404" artifact-error.log; then expired=true; else cat artifact-error.log >&2; exit 1; fi
+          fi
+          case "$expired" in true|false) ;; *) exit 1 ;; esac
           echo "ok=$([ "$expired" = false ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Requeue expired artifact
         if: steps.artifact.outputs.ok == 'false'
@@ -66,6 +69,7 @@ jobs:
               i["status"]="planned" if i["artifact_recoveries"]<=2 else "artifact_recovery_failed"
               i.pop("artifact_id",None)
               i.pop("run_id",None)
+              i["artifact_recovery_reason"]="expired_or_missing"
           p.write_text(json.dumps(q,indent=2)+"\n")
           PY
       - uses: actions/download-artifact@v4
