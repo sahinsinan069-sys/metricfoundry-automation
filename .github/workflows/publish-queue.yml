@@ -50,6 +50,24 @@ jobs:
         run: |
           expired=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" --jq .expired)
           echo "ok=$([ "$expired" = false ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Requeue expired artifact
+        if: steps.artifact.outputs.ok == 'false'
+        env:
+          TOPIC_ID: ${{ steps.select.outputs.topic }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("production/editorial-queue.json")
+          q=json.loads(p.read_text())
+          i=next(i for i in q["items"] if i["id"]==os.environ["TOPIC_ID"])
+          if not i.get("youtube_id"):
+              i["artifact_recoveries"]=i.get("artifact_recoveries",0)+1
+              i["status"]="planned" if i["artifact_recoveries"]<=2 else "artifact_recovery_failed"
+              i.pop("artifact_id",None)
+              i.pop("run_id",None)
+          p.write_text(json.dumps(q,indent=2)+"\n")
+          PY
       - uses: actions/download-artifact@v4
         if: steps.select.outputs.ready == 'true' && steps.artifact.outputs.ok == 'true'
         with:
