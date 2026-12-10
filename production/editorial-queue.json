@@ -136,8 +136,12 @@
       "id": "centrifugal-pump",
       "title": "How Centrifugal Pumps Move Liquid",
       "format": "short",
-      "status": "planned",
-      "renderer": "render_centrifugal_pump.py"
+      "status": "rendered_technical_qc_pass",
+      "renderer": "render_centrifugal_pump.py",
+      "render_attempts": 1,
+      "run_id": 48591351582,
+      "artifact_id": 16424873828,
+      "updated_at": "2026-12-10T16:21:09.825603+00:00"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
