@@ -122,13 +122,15 @@
     {
       "id": "planetary-gears",
       "title": "How Planetary Gear Sets Work",
-      "status": "rendered_technical_qc_pass",
+      "status": "scheduled_verified",
       "format": "short",
       "renderer": "render_planetary_gears.py",
       "render_attempts": 1,
       "run_id": 48518769485,
       "artifact_id": 16390442905,
-      "updated_at": "2026-12-10T09:52:36.806295+00:00"
+      "updated_at": "2026-12-10T09:52:36.806295+00:00",
+      "youtube_id": "ihDFu3Fu0R8",
+      "publish_at": "2026-12-11T11:00:00Z"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
