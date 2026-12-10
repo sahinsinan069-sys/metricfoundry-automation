@@ -14,7 +14,7 @@ def score_idea(idea):
             raise ValueError(key)
         observed[key]=(v,weight)
     coverage=sum(w for v,w in observed.values())
-    return {"eligible":True,"score":round(sum(v*w for v,w in observed.values())/coverage,2) if coverage else None,"coverage_percent":coverage,"missing":sorted(set(WEIGHTS)-set(observed))}
+    return {"eligible":True,"score":round(sum(v*w for v,w in observed.values())/coverage*(0.5+0.5*coverage/100),2) if coverage else None,"coverage_percent":coverage,"missing":sorted(set(WEIGHTS)-set(observed))}
 def learn(rows):
     groups={}
     seen=set()
