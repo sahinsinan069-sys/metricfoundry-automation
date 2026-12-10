@@ -96,13 +96,15 @@
     {
       "id": "hydraulic-cylinder",
       "title": "How Hydraulic Cylinders Lift Heavy Loads",
-      "status": "rendered_technical_qc_pass",
+      "status": "scheduled_verified",
       "format": "short",
       "renderer": "render_hydraulic_cylinder.py",
       "render_attempts": 1,
       "run_id": 48518769485,
       "artifact_id": 16391592579,
-      "updated_at": "2026-12-10T09:52:36.806276+00:00"
+      "updated_at": "2026-12-10T09:52:36.806276+00:00",
+      "youtube_id": "V3SN1sjr3sY",
+      "publish_at": "2026-12-10T16:00:00Z"
     },
     {
       "id": "heat-exchanger",
