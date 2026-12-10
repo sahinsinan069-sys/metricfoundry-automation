@@ -109,13 +109,15 @@
     {
       "id": "heat-exchanger",
       "title": "How Heat Exchangers Transfer Energy",
-      "status": "rendered_technical_qc_pass",
+      "status": "scheduled_verified",
       "format": "short",
       "renderer": "render_heat_exchanger.py",
       "render_attempts": 1,
       "run_id": 48518769485,
       "artifact_id": 16388479199,
-      "updated_at": "2026-12-10T09:52:36.806292+00:00"
+      "updated_at": "2026-12-10T09:52:36.806292+00:00",
+      "youtube_id": "nMiZZERKJBM",
+      "publish_at": "2026-12-10T20:00:00Z"
     },
     {
       "id": "planetary-gears",
