@@ -1,0 +1,39 @@
+name: V4 technical contract test
+on:
+  push:
+    paths:
+      - '.github/workflows/v4-technical-contract-test.yml'
+      - 'production/quality_check.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Generate synthetic test media
+        run: |
+          mkdir -p output
+          ffmpeg -v error -f lavfi -i testsrc2=size=1080x1920:rate=24 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 16 -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac output/test.mp4
+          printf '1\n00:00:00,000 --> 00:00:15,900\nSynthetic test fixture\n' > output/test.srt
+      - run: python3 production/quality_check.py
+      - name: Verify technical report contract
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("output")
+          report=json.loads((p/"technical_report.json").read_text())
+          legacy=json.loads((p/"quality-report.json").read_text())
+          assert report["video_sha256"] == hashlib.sha256((p/"test.mp4").read_bytes()).hexdigest()
+          assert report["passed"] is legacy["automatic_technical_pass"]
+          assert report["checks"] == legacy
+          assert legacy["semantic_review_performed"] is False
+          print("TECHNICAL CONTRACT VERIFIED")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: technical-contract-report
+          path: output/*report.json
