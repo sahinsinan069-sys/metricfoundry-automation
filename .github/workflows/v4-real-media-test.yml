@@ -1,0 +1,87 @@
+name: V4 Real Media Shadow Test
+on:
+  push:
+    paths: ['.github/workflows/v4-real-media-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python production/provider_router.py local_ffmpeg
+          python production/provider_router.py local_kokoro
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          pip install kokoro-onnx==0.4.9 soundfile pillow
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install openai-whisper
+      - name: Render narrated package
+        run: |
+          curl -fL --retry 3 -o /tmp/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o /tmp/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          PYTHONPATH=production python - <<'PY'
+          import json, pathlib, soundfile
+          from kokoro_onnx import Kokoro
+          from render_generic import render
+          sc=json.loads(pathlib.Path('examples/scenario_short.json').read_text())
+          audio=pathlib.Path('narration'); audio.mkdir()
+          k=Kokoro('/tmp/kokoro.onnx','/tmp/voices.bin')
+          for i,s in enumerate(sc['scenes']):
+              samples,sr=k.create(s['narration'],voice='am_michael',speed=1.0,lang='en-us')
+              s['audio']=f'{i}.wav'
+              soundfile.write(audio/s['audio'],samples,sr)
+          render(sc,'output',audio_dir=str(audio))
+          PY
+      - name: Transcribe actual video
+        run: |
+          PYTHONPATH=production python - <<'PY'
+          import json,pathlib
+          from whisper_script_match import transcribe
+          p=pathlib.Path('output')
+          t=transcribe(str(p/'video.mp4'),model='tiny.en',language='en')
+          assert t['text'].strip()
+          (p/'transcript.json').write_text(json.dumps(t))
+          q=json.loads((p/'package.json').read_text())
+          q['files']['transcript']='transcript.json'
+          (p/'package.json').write_text(json.dumps(q))
+          PY
+      - name: Technical diagnostics
+        continue-on-error: true
+        run: python production/quality_check.py
+      - name: Bind technical evidence if available
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('output')
+          q=json.loads((p/'package.json').read_text())
+          if (p/'technical_report.json').exists():
+              q['files']['technical_report']='technical_report.json'
+          (p/'package.json').write_text(json.dumps(q))
+          PY
+      - name: Signed shadow review
+        env:
+          QUALITY_RECORD_KEY: ${{ secrets.QUALITY_RECORD_KEY }}
+        run: |
+          test -n "$QUALITY_RECORD_KEY"
+          python production/quality_orchestrator.py run --package output --out quality_out --mode shadow
+          python - <<'PY'
+          import json
+          d=json.load(open('quality_out/quality_decision.json'))
+          assert d['decision'] != 'ERROR', d
+          print(d)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-real-media-evidence
+          path: |
+            output/
+            quality_out/
+          retention-days: 30
