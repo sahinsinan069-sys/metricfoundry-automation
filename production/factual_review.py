@@ -28,11 +28,15 @@ def check(claims_doc, script_text, package_dir):
                            [finding(MINOR, "NO_CLAIMS", "iddia kaydı olmadan doğrulama yapılamaz")])
     F, per_claim = [], {}
     claim_text_all = " ".join(c.get("text", "") for c in claims_doc["claims"])
+    seen_claims = set()
     for c in claims_doc["claims"]:
         cid = c.get("id", "?")
+        if cid in seen_claims or not c.get("text", "").strip():
+            F.append(finding(MAJOR, "INVALID_CLAIM", f"{cid}: duplicate or empty claim"))
+        seen_claims.add(cid)
         srcs = c.get("sources") or []
         need = 2 if c.get("risk") == "high" else 1
-        if len(srcs) < need:
+        if len({s.get("url") for s in srcs if s.get("url")}) < need:
             F.append(finding(MAJOR, "TOO_FEW_SOURCES", f"{cid}: {need} kaynak gerekli, {len(srcs)} var"))
         if c.get("risk") == "high" and not c.get("reviewed_by"):
             F.append(finding(MAJOR, "HIGH_RISK_NO_REVIEWER", f"{cid}: yüksek riskli iddia insan incelemesi taşımıyor"))
@@ -55,6 +59,8 @@ def check(claims_doc, script_text, package_dir):
                 continue
             ok_src += 1
             supported |= numbers(exc)
+        if ok_src < need:
+            F.append(finding(MAJOR, "INSUFFICIENT_VALID_SOURCES", f"{cid}: insufficient validated excerpts"))
         missing = claim_nums - supported
         if srcs and missing:
             F.append(finding(CRITICAL, "NUMBER_NOT_SUPPORTED", f"{cid}: {sorted(missing)} kaynak alıntısında yok"))
