@@ -47,3 +47,13 @@ report["automatic_technical_pass"]=not report["warnings"]
 pathlib.Path("output/quality-report.json").write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))
 assert report["mean_dbfs"] >= -40,"Audio effectively silent"
+
+# V4 quality-engine compatibility report; technical evidence only.
+import hashlib
+with open(p, "rb") as video_stream:
+    video_sha256 = hashlib.file_digest(video_stream, "sha256").hexdigest()
+pathlib.Path("output/technical_report.json").write_text(json.dumps({
+    "passed": report["automatic_technical_pass"],
+    "video_sha256": video_sha256,
+    "checks": report
+}, indent=2))
