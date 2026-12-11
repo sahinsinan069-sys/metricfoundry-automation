@@ -1,0 +1,26 @@
+{
+  "_note": "Limitler resmî platform belgesiyle teyit edilmeden 'verified' sayılmaz. last_verified null iken kanıta platform_limits_verified:false yazılır.",
+  "last_verified": null,
+  "license_allowlist": [
+    "CC0",
+    "CC-BY-4.0",
+    "CC-BY-3.0",
+    "own-created",
+    "OFL-1.1",
+    "Apache-2.0",
+    "MIT",
+    "public-domain"
+  ],
+  "attribution_required_licenses": [
+    "CC-BY-4.0",
+    "CC-BY-3.0"
+  ],
+  "platforms": {
+    "youtube": {
+      "title_max": 100,
+      "description_max": 5000,
+      "tags_total_max": 500,
+      "short_max_seconds": 180
+    }
+  }
+}

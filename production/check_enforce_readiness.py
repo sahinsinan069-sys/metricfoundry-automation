@@ -1,0 +1,52 @@
+"""Gölge modu kayıtlarına bakıp zorunlu kapıya geçişe hazır olup olmadığımızı söyler.
+Girdi: quality_record.json + quality_decision.json içeren artifact klasörleri (rekürsif aranır).
+Çıkış: 0 = HAZIR, 1 = HAZIR DEĞİL. Etkinleştirmeyi otomatik yapmaz; karar insana aittir.
+"""
+import argparse, json, os, sys
+import quality_policy as qp
+
+
+def evaluate(root, key, min_runs=10, min_videos=3):
+    recs, decs = [], []
+    for d, _, fs in os.walk(root):
+        if "quality_record.json" in fs:
+            recs.append(json.load(open(os.path.join(d, "quality_record.json"), encoding="utf-8")))
+        if "quality_decision.json" in fs:
+            decs.append(json.load(open(os.path.join(d, "quality_decision.json"), encoding="utf-8")))
+    why = []
+    if len(decs) < min_runs:
+        why.append(f"yetersiz gölge koşusu: {len(decs)}/{min_runs}")
+    if len({r.get("video_id") for r in recs}) < min_videos:
+        why.append(f"yetersiz farklı video: {len({r.get('video_id') for r in recs})}/{min_videos}")
+    if any(d.get("decision") == "ERROR" for d in decs):
+        why.append("kapı ERROR üreten koşu var")
+    crashes = [f for r in recs for f in qp.collect_findings(r) if f["code"] == "CHECKER_CRASH"]
+    if crashes:
+        why.append(f"{len(crashes)} denetçi çökmesi")
+    if not key:
+        why.append("imza anahtarı verilmedi: imzalar doğrulanamadı")
+    else:
+        bad = [r.get("video_id") for r in recs if not qp.verify_signature(r, key)[0]]
+        if bad:
+            why.append(f"imzası geçersiz kayıtlar: {bad}")
+    for dim in qp.DIMENSIONS:
+        if not any(r.get("dimensions", {}).get(dim, {}).get("status") == qp.PASSED for r in recs):
+            why.append(f"{dim} boyutu hiçbir kayıtta PASSED olmadı (denetçi doğrulanmadı)")
+    info = {"runs": len(decs), "would_block": sum(1 for d in decs if d.get("would_block")),
+            "blocking_findings": sum(1 for r in recs for f in qp.collect_findings(r) if f["severity"] in qp.BLOCKING)}
+    return (not why), why, info
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(); p.add_argument("root"); p.add_argument("--min-runs", type=int, default=10)
+    p.add_argument("--min-videos", type=int, default=3)
+    a = p.parse_args(argv)
+    ok, why, info = evaluate(a.root, os.environ.get("QUALITY_RECORD_KEY"), a.min_runs, a.min_videos)
+    print("HAZIR" if ok else "HAZIR DEĞİL", json.dumps(info, ensure_ascii=False))
+    for w in why:
+        print(" -", w)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

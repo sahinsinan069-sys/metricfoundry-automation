@@ -1,0 +1,525 @@
+{
+  "_note": "Yalnızca konu adayları; puan/trend içermez. Puanlama content_inventory.py'de gerçek araştırma verisiyle yapılır.",
+  "categories": [
+    {
+      "name": "Mechanical drives",
+      "topics": [
+        {
+          "title": "How Gearboxes Work",
+          "format": "short"
+        },
+        {
+          "title": "How Belt Drives Transmit Power",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Fluid machines",
+      "topics": [
+        {
+          "title": "How Centrifugal Pumps Work",
+          "format": "short"
+        },
+        {
+          "title": "How Gear Pumps Move Oil",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Engines",
+      "topics": [
+        {
+          "title": "How Turbochargers Boost Power",
+          "format": "short"
+        },
+        {
+          "title": "How Four-Stroke Engines Work",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Aerospace",
+      "topics": [
+        {
+          "title": "How Jet Engine Bearings Survive",
+          "format": "short"
+        },
+        {
+          "title": "How Aircraft Landing Gear Absorbs Impact",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Electronics",
+      "topics": [
+        {
+          "title": "How Microchips Are Made",
+          "format": "short"
+        },
+        {
+          "title": "How Capacitors Store Energy",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Electric machines",
+      "topics": [
+        {
+          "title": "How Electric Motors Spin",
+          "format": "short"
+        },
+        {
+          "title": "How Transformers Step Voltage",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Machining",
+      "topics": [
+        {
+          "title": "How 5-Axis CNC Machines Cut",
+          "format": "short"
+        },
+        {
+          "title": "How Lathes Turn Metal",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Hydraulics",
+      "topics": [
+        {
+          "title": "How Hydraulic Cylinders Lift Loads",
+          "format": "short"
+        },
+        {
+          "title": "How Hydraulic Valves Direct Flow",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Thermal systems",
+      "topics": [
+        {
+          "title": "How Heat Exchangers Work",
+          "format": "short"
+        },
+        {
+          "title": "How Refrigeration Cycles Cool",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Power generation",
+      "topics": [
+        {
+          "title": "How Steam Turbines Generate Power",
+          "format": "short"
+        },
+        {
+          "title": "How Wind Turbine Gearboxes Work",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Materials",
+      "topics": [
+        {
+          "title": "How Steel Is Heat Treated",
+          "format": "short"
+        },
+        {
+          "title": "How Composites Are Layered",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Manufacturing",
+      "topics": [
+        {
+          "title": "How Injection Molding Works",
+          "format": "short"
+        },
+        {
+          "title": "How Die Casting Works",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Automotive",
+      "topics": [
+        {
+          "title": "How Disc Brakes Stop a Car",
+          "format": "short"
+        },
+        {
+          "title": "How Differentials Split Torque",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Rail",
+      "topics": [
+        {
+          "title": "How Train Bogies Handle Curves",
+          "format": "short"
+        },
+        {
+          "title": "How Rail Switches Work",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Marine",
+      "topics": [
+        {
+          "title": "How Ship Propellers Push Water",
+          "format": "short"
+        },
+        {
+          "title": "How Ballast Tanks Control Depth",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Construction",
+      "topics": [
+        {
+          "title": "How Tower Cranes Lift",
+          "format": "short"
+        },
+        {
+          "title": "How Concrete Cures",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Energy storage",
+      "topics": [
+        {
+          "title": "How Lithium-Ion Cells Work",
+          "format": "short"
+        },
+        {
+          "title": "How Flywheels Store Energy",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Robotics",
+      "topics": [
+        {
+          "title": "How Servo Motors Position Arms",
+          "format": "short"
+        },
+        {
+          "title": "How Harmonic Drives Reduce Speed",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Sensors",
+      "topics": [
+        {
+          "title": "How Strain Gauges Measure Force",
+          "format": "short"
+        },
+        {
+          "title": "How Encoders Track Position",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Optics",
+      "topics": [
+        {
+          "title": "How Lenses Focus Light",
+          "format": "short"
+        },
+        {
+          "title": "How Fiber Optics Carry Data",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Pneumatics",
+      "topics": [
+        {
+          "title": "How Air Compressors Work",
+          "format": "short"
+        },
+        {
+          "title": "How Pneumatic Actuators Move",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Bearings",
+      "topics": [
+        {
+          "title": "How Ball Bearings Reduce Friction",
+          "format": "short"
+        },
+        {
+          "title": "How Journal Bearings Float on Oil",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Fasteners",
+      "topics": [
+        {
+          "title": "How Bolts Hold Under Load",
+          "format": "short"
+        },
+        {
+          "title": "How Rivets Join Aircraft Skins",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Welding",
+      "topics": [
+        {
+          "title": "How Arc Welding Fuses Metal",
+          "format": "short"
+        },
+        {
+          "title": "How Laser Welding Works",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Additive manufacturing",
+      "topics": [
+        {
+          "title": "How 3D Metal Printing Works",
+          "format": "short"
+        },
+        {
+          "title": "How Resin Printers Cure Layers",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Semiconductors",
+      "topics": [
+        {
+          "title": "How Transistors Switch",
+          "format": "short"
+        },
+        {
+          "title": "How Photolithography Patterns Chips",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Telecom",
+      "topics": [
+        {
+          "title": "How Antennas Radiate",
+          "format": "short"
+        },
+        {
+          "title": "How Cell Towers Hand Off Calls",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Water systems",
+      "topics": [
+        {
+          "title": "How Water Treatment Plants Clean",
+          "format": "short"
+        },
+        {
+          "title": "How Valves Control Pipelines",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "HVAC",
+      "topics": [
+        {
+          "title": "How Air Conditioners Move Heat",
+          "format": "short"
+        },
+        {
+          "title": "How Heat Pumps Work",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Nuclear",
+      "topics": [
+        {
+          "title": "How Nuclear Reactors Control Fission",
+          "format": "short"
+        },
+        {
+          "title": "How Cooling Towers Work",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Oil and gas",
+      "topics": [
+        {
+          "title": "How Drill Bits Cut Rock",
+          "format": "short"
+        },
+        {
+          "title": "How Pipelines Pump Crude",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Mining",
+      "topics": [
+        {
+          "title": "How Ore Crushers Work",
+          "format": "short"
+        },
+        {
+          "title": "How Conveyor Belts Carry Material",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Agriculture",
+      "topics": [
+        {
+          "title": "How Combine Harvesters Work",
+          "format": "short"
+        },
+        {
+          "title": "How Drip Irrigation Saves Water",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Medical devices",
+      "topics": [
+        {
+          "title": "How MRI Machines Image",
+          "format": "short"
+        },
+        {
+          "title": "How Insulin Pumps Dose",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Space",
+      "topics": [
+        {
+          "title": "How Rocket Nozzles Shape Thrust",
+          "format": "short"
+        },
+        {
+          "title": "How Satellites Hold Orbit",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Motion control",
+      "topics": [
+        {
+          "title": "How Stepper Motors Step",
+          "format": "short"
+        },
+        {
+          "title": "How Linear Rails Guide Motion",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Safety systems",
+      "topics": [
+        {
+          "title": "How Pressure Relief Valves Protect",
+          "format": "short"
+        },
+        {
+          "title": "How Airbags Deploy",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Quality engineering",
+      "topics": [
+        {
+          "title": "How CMMs Measure Parts",
+          "format": "short"
+        },
+        {
+          "title": "How Tolerances Prevent Failures",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Acoustics",
+      "topics": [
+        {
+          "title": "How Mufflers Reduce Noise",
+          "format": "short"
+        },
+        {
+          "title": "How Speakers Make Sound",
+          "format": "short"
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "topics": [
+        {
+          "title": "How Torque Wrenches Limit Force",
+          "format": "short"
+        },
+        {
+          "title": "How Impact Drivers Hammer",
+          "format": "short"
+        }
+      ]
+    }
+  ]
+}

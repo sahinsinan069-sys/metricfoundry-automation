@@ -1,0 +1,67 @@
+"""Bilimsel/teknik iddiaların kaynak anlık görüntüleriyle TUTARLILIK denetimi.
+
+Yapılan: her iddianın kaynak alıntısı, paketle saklanan kaynak anlık görüntüsünde (snapshot)
+gerçekten geçiyor mu; iddiadaki sayılar alıntıda var mı; senaryodaki her sayı bir iddiayla
+kapsanıyor mu; yüksek riskli iddialar insan incelemesi taşıyor mu.
+YAPILMAYAN: kaynağın doğruluğu, kaynağın güncelliği, ağ erişimi. 'verification_level' bunu açıkça yazar.
+Sayı sözcükleri ('three') kapsanmaz (bilinen sınır).
+"""
+import os, re
+from quality_policy import make_result, finding, sha256_file, PASSED, FAILED, NOT_RUN, CRITICAL, MAJOR, MINOR
+from whisper_script_match import normalize_text
+
+CHECKER = "factual_review"
+_NUM = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def numbers(text):
+    out = set()
+    for m in _NUM.findall(text):
+        m = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", m).replace(",", ".")
+        out.add(m.rstrip("."))
+    return out
+
+
+def check(claims_doc, script_text, package_dir):
+    if not claims_doc or not claims_doc.get("claims"):
+        return make_result(CHECKER, NOT_RUN, {"reason": "claims.json yok veya boş"},
+                           [finding(MINOR, "NO_CLAIMS", "iddia kaydı olmadan doğrulama yapılamaz")])
+    F, per_claim = [], {}
+    claim_text_all = " ".join(c.get("text", "") for c in claims_doc["claims"])
+    for c in claims_doc["claims"]:
+        cid = c.get("id", "?")
+        srcs = c.get("sources") or []
+        need = 2 if c.get("risk") == "high" else 1
+        if len(srcs) < need:
+            F.append(finding(MAJOR, "TOO_FEW_SOURCES", f"{cid}: {need} kaynak gerekli, {len(srcs)} var"))
+        if c.get("risk") == "high" and not c.get("reviewed_by"):
+            F.append(finding(MAJOR, "HIGH_RISK_NO_REVIEWER", f"{cid}: yüksek riskli iddia insan incelemesi taşımıyor"))
+        claim_nums, supported = numbers(c.get("text", "")), set()
+        ok_src = 0
+        for s in srcs:
+            if not str(s.get("url", "")).startswith("https://"):
+                F.append(finding(MAJOR, "SOURCE_NOT_HTTPS", f"{cid}/{s.get('id')}: https URL yok"))
+            snap = os.path.realpath(os.path.join(package_dir, s.get("snapshot_file", "")))
+            if not snap.startswith(os.path.realpath(package_dir) + os.sep) or not os.path.isfile(snap):
+                F.append(finding(CRITICAL, "SNAPSHOT_MISSING", f"{cid}/{s.get('id')}: kaynak anlık görüntüsü yok"))
+                continue
+            if sha256_file(snap) != s.get("snapshot_sha256"):
+                F.append(finding(CRITICAL, "SNAPSHOT_HASH_MISMATCH", f"{cid}/{s.get('id')}: anlık görüntü özeti uyuşmuyor"))
+                continue
+            text = open(snap, encoding="utf-8", errors="replace").read()
+            exc = s.get("excerpt", "")
+            if not exc.strip() or normalize_text(exc) not in normalize_text(text):
+                F.append(finding(CRITICAL, "EXCERPT_NOT_IN_SNAPSHOT", f"{cid}/{s.get('id')}: alıntı kaynakta bulunamadı (uydurma atıf şüphesi)"))
+                continue
+            ok_src += 1
+            supported |= numbers(exc)
+        missing = claim_nums - supported
+        if srcs and missing:
+            F.append(finding(CRITICAL, "NUMBER_NOT_SUPPORTED", f"{cid}: {sorted(missing)} kaynak alıntısında yok"))
+        per_claim[cid] = {"sources_ok": ok_src, "numbers": sorted(claim_nums)}
+    uncovered = numbers(script_text or "") - numbers(claim_text_all)
+    if uncovered:
+        F.append(finding(MAJOR, "SCRIPT_NUMBER_UNCLAIMED", f"senaryodaki sayılar iddia kaydında yok: {sorted(uncovered)}"))
+    ev = {"verification_level": "excerpt_consistency", "claims_checked": len(per_claim), "per_claim": per_claim,
+          "limitations": "Kaynağın kendisinin doğru/güncel olduğunu kanıtlamaz; ağ doğrulaması yapılmadı."}
+    return make_result(CHECKER, PASSED, ev, F)

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "video_id",
+    "files"
+  ],
+  "properties": {
+    "video_id": {
+      "type": "string"
+    },
+    "files": {
+      "type": "object",
+      "required": [
+        "video",
+        "subtitles",
+        "script",
+        "metadata"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}
