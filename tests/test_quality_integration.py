@@ -6,8 +6,14 @@ import quality_orchestrator as qo
 import check_enforce_readiness as cer
 
 
+def fixture_policy(d):
+    p = os.path.join(d, "test_policy.json")
+    jdump(dict(jload(os.path.join(ROOT, "config", "platform_policy.json")), last_verified="test-fixture"), p)
+    return p
+
+
 def run(d, key=KEY, mode="enforce", **kw):
-    out = tempfile.mkdtemp(); rec, dec = qo.run(d, key, mode, out_dir=out, **kw); return rec, dec, out
+    out = tempfile.mkdtemp(); rec, dec = qo.run(d, key, mode, out_dir=out, policy_path=fixture_policy(d), **kw); return rec, dec, out
 
 
 def codes(dec):
@@ -131,7 +137,7 @@ class Readiness(unittest.TestCase):
         for i in range(n):
             d = fresh_package(f"vid-{i % 3}")
             if mutate: mutate(d, i)
-            out = os.path.join(root, f"r{i}"); qo.run(d, KEY, "shadow", out_dir=out)
+            out = os.path.join(root, f"r{i}"); qo.run(d, KEY, "shadow", out_dir=out, policy_path=fixture_policy(d))
         return root
 
     def test_not_ready_when_few_runs(self):
