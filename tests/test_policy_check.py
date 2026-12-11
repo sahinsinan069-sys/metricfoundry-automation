@@ -2,7 +2,9 @@ import json, unittest
 from helpers import *
 import policy_check as pc
 
-POL = jload(os.path.join(ROOT, "config", "platform_policy.json"))
+UNVERIFIED_POL = jload(os.path.join(ROOT, "config", "platform_policy.json"))
+# Synthetic verified configuration for unit tests only.
+POL = dict(UNVERIFIED_POL, last_verified="test-fixture")
 META = {"title": "T", "description": "d", "tags": ["a"], "format": "short", "duration_s": 30, "made_for_kids": False,
         "contains_realistic_synthetic": False, "synthetic_disclosure": False}
 ASSETS = {"assets": [{"id": "a1", "type": "code", "license": "own-created"}]}
@@ -14,7 +16,15 @@ def codes(r):
 
 class T(unittest.TestCase):
     def test_pass_and_limits_flag(self):
-        r = pc.check(META, ASSETS, POL); self.assertEqual(r["status"], "PASSED"); self.assertFalse(r["evidence"]["platform_limits_verified"])
+        r = pc.check(META, ASSETS, POL); self.assertEqual(r["status"], "PASSED"); self.assertTrue(r["evidence"]["platform_limits_verified"])
+
+    def test_unverified_policy_blocks(self):
+        r = pc.check(META, ASSETS, dict(POL, last_verified=None))
+        self.assertEqual(r["status"], "NOT_RUN")
+        self.assertIn("UNVERIFIED_PLATFORM_POLICY", codes(r))
+
+    def test_empty_assets_blocks(self):
+        self.assertEqual(pc.check(META, {"assets": []}, POL)["status"], "NOT_RUN")
 
     def test_not_run_without_inputs(self):
         self.assertEqual(pc.check(META, None, POL)["status"], "NOT_RUN"); self.assertEqual(pc.check(None, ASSETS, POL)["status"], "NOT_RUN")
