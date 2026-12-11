@@ -1,0 +1,80 @@
+name: V4 real media shadow test
+on:
+  push:
+    paths: ['.github/workflows/v4-real-media.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python production/provider_router.py local_ffmpeg
+          python production/provider_router.py local_kokoro
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          pip install kokoro-onnx==0.4.9 soundfile pillow
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install openai-whisper
+          curl -fL --retry 3 -o /tmp/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o /tmp/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Render voiced generic scenario
+        run: |
+          PYTHONPATH=production python - <<'PY'
+          import json,pathlib,soundfile
+          from kokoro_onnx import Kokoro
+          from render_generic import render
+          sc=json.loads(pathlib.Path("examples/scenario_short.json").read_text())
+          sc["scenes"][0]["narration"]="Gearboxes can trade rotational speed for torque in a mechanical transmission."
+          sc["scenes"][2]["type"]="callout"
+          sc["scenes"][2]["data"]={"text":"Lower speed, higher torque"}
+          sc["scenes"][2]["narration"]="In a reduction gear pair, the output rotates more slowly and delivers higher torque, allowing for mechanical losses."
+          audio=pathlib.Path("speech"); audio.mkdir()
+          k=Kokoro("/tmp/kokoro.onnx","/tmp/voices.bin")
+          for s in sc["scenes"]:
+              s["audio"]=s["id"]+".wav"
+              samples,sr=k.create(s["narration"],voice="am_michael",speed=1.0,lang="en-us")
+              soundfile.write(audio/s["audio"],samples,sr)
+          render(sc,"output",audio_dir=str(audio))
+          PY
+      - name: Technical review
+        run: python production/quality_check.py
+      - name: Actual transcription and package binding
+        run: |
+          PYTHONPATH=production python - <<'PY'
+          import json,pathlib
+          import whisper
+          p=pathlib.Path("output")
+          result=whisper.load_model("tiny.en",device="cpu").transcribe(str(p/"video.mp4"),language="en",fp16=False)
+          assert result["text"].strip()
+          (p/"transcript.json").write_text(json.dumps(result))
+          q=p/"package.json"; d=json.loads(q.read_text())
+          d["files"].update(transcript="transcript.json",technical_report="technical_report.json")
+          q.write_text(json.dumps(d))
+          PY
+      - name: Signed shadow review
+        env:
+          QUALITY_RECORD_KEY: ${{ secrets.QUALITY_RECORD_KEY }}
+        run: |
+          test -n "$QUALITY_RECORD_KEY"
+          python production/quality_orchestrator.py run --package output --out quality_out --mode shadow
+          python - <<'PY'
+          import json,pathlib
+          d=json.loads(pathlib.Path("quality_out/quality_decision.json").read_text())
+          assert d["decision"] != "ERROR", d
+          assert pathlib.Path("quality_out/quality_record.json").is_file()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-media-shadow
+          path: |
+            output/
+            quality_out/
+          retention-days: 30
