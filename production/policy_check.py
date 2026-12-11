@@ -40,13 +40,15 @@ def check(metadata, assets_doc, policy, platform="youtube"):
     lim = policy["platforms"][platform]
     if not metadata.get("title") or len(metadata["title"]) > lim["title_max"]:
         F.append(finding(MAJOR, "TITLE_LENGTH", f"başlık 1..{lim['title_max']} karakter olmalı"))
-    if len(desc) > lim["description_max"]:
+    if len(desc.encode("utf-8")) > lim["description_max"]:
         F.append(finding(MAJOR, "DESCRIPTION_LENGTH", "açıklama çok uzun"))
-    if sum(len(t) for t in metadata.get("tags", [])) > lim["tags_total_max"]:
+    if sum(len(t) + (2 if " " in t else 0) for t in metadata.get("tags", [])) + max(0, len(metadata.get("tags", [])) - 1) > lim["tags_total_max"]:
         F.append(finding(MAJOR, "TAGS_LENGTH", "etiketler çok uzun"))
     fmt, dur = metadata.get("format"), metadata.get("duration_s")
     if fmt == "short" and dur is not None and dur > lim["short_max_seconds"]:
         F.append(finding(MAJOR, "SHORT_TOO_LONG", f"{dur}s > {lim['short_max_seconds']}s"))
+    if any(c in metadata.get("title", "") + desc for c in "<>"):
+        F.append(finding(MAJOR, "INVALID_METADATA_CHARACTERS", "YouTube forbids angle brackets"))
     if metadata.get("made_for_kids") is None:
         F.append(finding(MAJOR, "MADE_FOR_KIDS_UNSET", "çocuklara özel bayrağı belirtilmemiş"))
     disc, real = metadata.get("synthetic_disclosure"), metadata.get("contains_realistic_synthetic")
