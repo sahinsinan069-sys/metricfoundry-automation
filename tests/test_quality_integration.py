@@ -137,7 +137,7 @@ class Readiness(unittest.TestCase):
         for i in range(n):
             d = fresh_package(f"vid-{i % 3}")
             if mutate: mutate(d, i)
-            out = os.path.join(root, f"r{i}"); qo.run(d, KEY, "shadow", out_dir=out, policy_path=fixture_policy(d))
+            out = os.path.join(root, f"r{i}"); qo.run(d, KEY, "shadow", out_dir=out, policy_path=fixture_policy(d), run_context={"GITHUB_RUN_ID": str(i+1)})
         return root
 
     def test_not_ready_when_few_runs(self):
