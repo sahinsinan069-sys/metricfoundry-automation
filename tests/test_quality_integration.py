@@ -50,6 +50,21 @@ class E2E(unittest.TestCase):
         qp.set_result(rec, "semantic", qp.PASSED, "whisper_script_match", {"wer": 0.0}); qp.sign_record(rec, KEY)
         self.assertEqual(regate(d, rec)["decision"], "BLOCK")
 
+    def test_unsigned_package_addition_blocks(self):
+        d = fresh_package(); rec, dec, _ = run(d)
+        self.assertEqual(dec["decision"], "ALLOW")
+        jdump({"extra": True}, os.path.join(d, "extra.json"))
+        p = os.path.join(d, "package.json"); pkg = jload(p)
+        pkg["files"]["extra"] = "extra.json"; jdump(pkg, p)
+        self.assertEqual(regate(d, rec)["decision"], "BLOCK")
+
+    def test_package_identity_change_blocks(self):
+        d = fresh_package(); rec, dec, _ = run(d)
+        self.assertEqual(dec["decision"], "ALLOW")
+        p = os.path.join(d, "package.json"); pkg = jload(p)
+        pkg["video_id"] = "different-video"; jdump(pkg, p)
+        self.assertEqual(regate(d, rec)["decision"], "BLOCK")
+
     def test_video_replaced_after_check_blocks(self):
         d = fresh_package(); rec, dec, _ = run(d); self.assertEqual(dec["decision"], "ALLOW")
         open(os.path.join(d, "video.mp4"), "ab").write(b"x"); r = regate(d, rec)
