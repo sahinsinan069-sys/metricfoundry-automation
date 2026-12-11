@@ -87,7 +87,7 @@ class T(unittest.TestCase):
     def test_cli_exit_codes(self):
         p = os.path.join(self.d, "q.json")
         qp.save_record(full(self.v), p)
-        self.assertEqual(qp.main(["--record", p, "--video", self.v]), 0)
+        self.assertEqual(qp.main(["--record", p, "--video", self.v]), 1)  # legacy unsigned CLI must fail closed
         self.assertEqual(qp.main(["--record", p + ".yok"]), 1)
 
 
