@@ -1,0 +1,41 @@
+name: V4 long media technical smoke test
+on:
+  push:
+    branches: [v4-quality-engine-integration]
+    paths: ['.github/workflows/quality-long-media.yml', 'production/quality_check.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  long-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Generate synthetic technical fixture (not editorial content)
+        run: |
+          mkdir -p output
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=1920x1080:rate=10 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 480 -c:v libx264 -preset ultrafast -crf 30 -threads 2 -c:a aac -af volume=2 output/video.mp4
+          python - <<'PY'
+          from pathlib import Path
+          def stamp(s):
+              return f"{s//3600:02d}:{s//60%60:02d}:{s%60:02d},000"
+          Path("output/subtitles.srt").write_text("\n\n".join(f"{i+1}\n{stamp(i*5)} --> {stamp((i+1)*5)}\nSynthetic test fixture" for i in range(96))+"\n")
+          PY
+      - name: Validate long profile
+        run: |
+          python production/quality_check.py --format long
+          python -c 'import json; r=json.load(open("output/technical_report.json")); assert r["passed"], r'
+      - name: Reject landscape media in Shorts profile
+        run: |
+          if python production/quality_check.py --format short; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-media-technical-report
+          path: output/*report.json
+          retention-days: 30
