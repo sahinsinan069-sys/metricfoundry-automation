@@ -13,6 +13,12 @@ def check(metadata, assets_doc, policy, platform="youtube"):
         return make_result(CHECKER, NOT_RUN, {"reason": "metadata veya assets.json yok"},
                            [finding(MINOR, "NO_POLICY_INPUT", "lisans/metadata girdisi olmadan denetim yapılamaz")])
     F = []
+    if not isinstance(assets_doc.get("assets"), list) or not assets_doc["assets"]:
+        return make_result(CHECKER, NOT_RUN, {"reason": "empty asset inventory"},
+                           [finding(MAJOR, "EMPTY_ASSET_INVENTORY", "asset provenance required")])
+    if not policy or not policy.get("last_verified"):
+        return make_result(CHECKER, NOT_RUN, {"reason": "platform policy not verified"},
+                           [finding(MAJOR, "UNVERIFIED_PLATFORM_POLICY", "official policy verification required")])
     lic = {x.lower() for x in policy["license_allowlist"]}
     attr_lic = {x.lower() for x in policy.get("attribution_required_licenses", [])}
     desc = metadata.get("description", "")
