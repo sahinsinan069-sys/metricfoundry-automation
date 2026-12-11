@@ -14,6 +14,9 @@ def evaluate(root, key, min_runs=10, min_videos=3):
         if "quality_decision.json" in fs:
             decs.append(json.load(open(os.path.join(d, "quality_decision.json"), encoding="utf-8")))
     why = []
+    run_ids = [str((r.get("run_context") or {}).get("GITHUB_RUN_ID") or "") for r in recs]
+    if not all(run_ids) or len(set(run_ids)) != len(run_ids):
+        why.append("missing or duplicate independent GitHub run IDs")
     fingerprints = [json.dumps(r, sort_keys=True) for r in recs]
     if len(set(fingerprints)) != len(fingerprints):
         why.append("duplicate quality records")
