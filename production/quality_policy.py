@@ -225,9 +225,12 @@ def evaluate_gate(record, mode, package_dir=None, key=None, max_age_hours=None):
     if package_dir:
         pkg = load_package(package_dir)
         bound = (record or {}).get("bindings", {}) if isinstance(record, dict) else {}
-        files = {n: p for n, p in pkg["paths"].items() if n in bound}
+        files = pkg["paths"]
     ok, reasons = can_publish(record, files=files, key=key, require_signature=True,
                               strict=True, max_age_hours=max_age_hours)
+    if package_dir and isinstance(record, dict) and pkg["video_id"] != record.get("video_id"):
+        reasons.append("package video_id does not match signed record")
+        ok = False
     return {"mode": mode, "video_id": (record or {}).get("video_id") if isinstance(record, dict) else None,
             "decision": "ALLOW" if ok else "BLOCK", "would_block": not ok, "reasons": reasons,
             "findings": collect_findings(record) if isinstance(record, dict) else [],
