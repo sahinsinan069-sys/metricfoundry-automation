@@ -96,7 +96,7 @@
     {
       "id": "hydraulic-cylinder",
       "title": "How Hydraulic Cylinders Lift Heavy Loads",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "format": "short",
       "renderer": "render_hydraulic_cylinder.py",
       "render_attempts": 1,
@@ -109,7 +109,7 @@
     {
       "id": "heat-exchanger",
       "title": "How Heat Exchangers Transfer Energy",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "format": "short",
       "renderer": "render_heat_exchanger.py",
       "render_attempts": 1,
@@ -136,12 +136,14 @@
       "id": "centrifugal-pump",
       "title": "How Centrifugal Pumps Move Liquid",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "scheduled_verified",
       "renderer": "render_centrifugal_pump.py",
       "render_attempts": 1,
       "run_id": 48591351582,
       "artifact_id": 16424873828,
-      "updated_at": "2026-12-10T16:21:09.825603+00:00"
+      "updated_at": "2026-12-10T16:21:09.825603+00:00",
+      "youtube_id": "bzrWifMtOGo",
+      "publish_at": "2026-12-11T16:00:00Z"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
