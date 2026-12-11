@@ -122,7 +122,7 @@
     {
       "id": "planetary-gears",
       "title": "How Planetary Gear Sets Work",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "format": "short",
       "renderer": "render_planetary_gears.py",
       "render_attempts": 1,
@@ -136,7 +136,7 @@
       "id": "centrifugal-pump",
       "title": "How Centrifugal Pumps Move Liquid",
       "format": "short",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "renderer": "render_centrifugal_pump.py",
       "render_attempts": 1,
       "run_id": 48591351582,
