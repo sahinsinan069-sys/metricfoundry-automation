@@ -16,7 +16,7 @@ def check(metadata, assets_doc, policy, platform="youtube"):
     if not isinstance(assets_doc.get("assets"), list) or not assets_doc["assets"]:
         return make_result(CHECKER, NOT_RUN, {"reason": "empty asset inventory"},
                            [finding(MAJOR, "EMPTY_ASSET_INVENTORY", "asset provenance required")])
-    if not policy or not policy.get("last_verified"):
+    if not policy:
         return make_result(CHECKER, NOT_RUN, {"reason": "platform policy not verified"},
                            [finding(MAJOR, "UNVERIFIED_PLATFORM_POLICY", "official policy verification required")])
     lic = {x.lower() for x in policy["license_allowlist"]}
@@ -57,4 +57,7 @@ def check(metadata, assets_doc, policy, platform="youtube"):
     ev = {"scope": "declared_license_and_metadata", "assets_checked": len(seen), "platform": platform,
           "platform_limits_verified": bool(policy.get("last_verified")),
           "limitations": "Beyan edilen lisansların doğruluğu ve içerik politikası ihlalleri otomatik doğrulanmaz."}
+    if not ev["platform_limits_verified"]:
+        F.append(finding(MINOR, "UNVERIFIED_PLATFORM_POLICY", "official policy verification required"))
+        return make_result(CHECKER, NOT_RUN, ev, F)
     return make_result(CHECKER, PASSED, ev, F)
