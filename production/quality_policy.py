@@ -176,6 +176,9 @@ def can_publish(record, artifact_path=None, required=DIMENSIONS, max_age_hours=N
             except (KeyError, ValueError):
                 reasons.append(f"{d}: checked_at okunamadı")
     if strict:
+        for f in collect_findings(record):
+            if f.get("severity") in BLOCKING:
+                reasons.append("blocking finding: " + str(f.get("code")))
         sem = dims.get("semantic", {})
         if sem.get("status") == PASSED and sem.get("checker") != "human_review":
             comps = (sem.get("evidence") or {}).get("components", {})
@@ -280,7 +283,9 @@ def main(argv=None):
         if a.package:
             dec = evaluate_gate(record, mode, a.package, os.environ.get(a.key_env), a.max_age_hours)
         else:
-            ok, why = can_publish(record, a.video, max_age_hours=a.max_age_hours)
+            ok, why = can_publish(record, a.video, max_age_hours=a.max_age_hours, key=os.environ.get(a.key_env), require_signature=True, strict=True)
+            ok = False
+            why.append("strict publication requires --package")
             dec = {"mode": mode, "decision": "ALLOW" if ok else "BLOCK", "would_block": not ok,
                    "reasons": why, "findings": collect_findings(record or {}), "evaluated_at": _now().isoformat()}
     except Exception as exc:  # kapı çökmesi: shadow'da yayını etkilemez, enforce'da engeller
