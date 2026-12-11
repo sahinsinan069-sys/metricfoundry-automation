@@ -1,0 +1,59 @@
+name: V4 render repair
+on:
+  push:
+    paths: ['.github/workflows/v4-render-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python production/provider_router.py local_ffmpeg
+          python production/provider_router.py local_kokoro
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          pip install kokoro-onnx==0.4.9 soundfile pillow
+          curl -fL --retry 3 -o /tmp/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -fL --retry 3 -o /tmp/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Render corrected scene design
+        run: |
+          PYTHONPATH=production python - <<'PY'
+          import json,pathlib,soundfile
+          from kokoro_onnx import Kokoro
+          from render_generic import render
+          sc=json.loads(pathlib.Path("examples/scenario_short.json").read_text())
+          sc["theme"]={"bg":"#e4edf5","fg":"#14283d","accent":"#126b8a","muted":"#36516a"}
+          sc["scenes"][0]["narration"]="Gearboxes can trade rotational speed for torque in a mechanical transmission."
+          sc["scenes"][2]["type"]="callout"
+          sc["scenes"][2]["data"]={"text":"Lower speed, higher torque"}
+          sc["scenes"][2]["narration"]="In a reduction gear pair, the output rotates more slowly and delivers higher torque, allowing for mechanical losses."
+          audio=pathlib.Path("speech"); audio.mkdir()
+          k=Kokoro("/tmp/kokoro.onnx","/tmp/voices.bin")
+          for i,s in enumerate(sc["scenes"]):
+              s["camera"]={"move":"zoom_in" if i%2==0 else "zoom_out","amount":0.18}
+              s["audio"]=s["id"]+".wav"
+              samples,sr=k.create(s["narration"],voice="am_michael",speed=1.0,lang="en-us")
+              soundfile.write(audio/s["audio"],samples,sr)
+          render(sc,"output",audio_dir=str(audio))
+          PY
+      - run: python production/quality_check.py
+      - name: Require actual technical pass
+        run: |
+          python - <<'PY'
+          import json
+          with open("output/quality-report.json") as f: d=json.load(f)
+          assert d["automatic_technical_pass"] is True, d
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repaired-media
+          path: output/
+          retention-days: 30
