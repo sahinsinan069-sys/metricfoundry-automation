@@ -1,4 +1,7 @@
-import pathlib, subprocess, json, re
+import pathlib, subprocess, json, re, argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("--format", choices=("short", "long"), default="short")
+args = parser.parse_args()
 def run(args):
     return subprocess.run(args,check=True,capture_output=True,text=True)
 videos=list(pathlib.Path("output").rglob("*.mp4"))
@@ -8,8 +11,10 @@ meta=json.loads(run(["ffprobe","-v","error","-show_streams","-show_format","-of"
 v=next(s for s in meta["streams"] if s["codec_type"]=="video")
 a=next(s for s in meta["streams"] if s["codec_type"]=="audio")
 duration=float(meta["format"]["duration"])
-assert (v["width"],v["height"])==(1080,1920)
-assert 15<=duration<=180
+profiles = {"short": ((1080, 1920), 15, 180), "long": ((1920, 1080), 480, 720)}
+resolution, minimum, maximum = profiles[args.format]
+assert (v["width"], v["height"]) == resolution, "Unexpected resolution"
+assert minimum <= duration <= maximum, "Duration outside selected profile"
 assert abs(float(v.get("duration",duration))-float(a.get("duration",duration)))<0.5
 log=run(["ffmpeg","-hide_banner","-i",p,"-af","volumedetect,silencedetect=n=-45dB:d=2","-vf","blackdetect=d=0.5:pix_th=0.10,freezedetect=n=-60dB:d=4","-f","null","-"]).stderr
 mean=re.search(r"mean_volume: (-?[\d.]+) dB",log)
@@ -41,7 +46,8 @@ else:
     if not pairs or last<duration*0.75:
         report["warnings"].append("Insufficient subtitle coverage")
     report["subtitle_cues"]=len(pairs)
-report["requires_human_review"]=False
+report["format"]=args.format
+report["requires_human_review"]=True
 report["semantic_review_performed"]=False
 report["automatic_technical_pass"]=not report["warnings"]
 pathlib.Path("output/quality-report.json").write_text(json.dumps(report,indent=2))
