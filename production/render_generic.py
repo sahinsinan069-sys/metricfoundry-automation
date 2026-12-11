@@ -13,7 +13,7 @@ from quality_policy import sha256_file, save_json
 SCENE_TYPES = {"title", "bullets", "flow", "bar_chart", "cycle", "callout"}
 CAMERA_MOVES = {"static", "zoom_in", "zoom_out", "pan_left", "pan_right"}
 SIZES = {"short": (1080, 1920), "long": (1920, 1080)}
-THEME = {"bg": "#0b1220", "fg": "#e8eefc", "accent": "#4cc9f0", "muted": "#7a8aa8"}
+THEME = {"bg": "#26364d", "fg": "#e8eefc", "accent": "#4cc9f0", "muted": "#7a8aa8"}
 
 
 def validate_scenario(sc):
@@ -240,7 +240,13 @@ def render(scenario, out_dir, size=None, audio_dir=None):
                 img, els = draw_scene(s, W, H, dict(THEME, **scenario.get("theme", {})))
                 cam, n = s.get("camera", {}), max(1, int(round(s["duration"] * fps)))
                 for k in range(n):
-                    enc.stdin.write(camera_frame(img, cam.get("move", "static"), cam.get("amount", 0.05), k / max(n - 1, 1)).tobytes())
+                    frame = camera_frame(img, cam.get("move", "static"), cam.get("amount", 0.05), k / max(n - 1, 1)).copy()
+                    # Visible scene progress, independent of camera motion.
+                    progress = ImageDraw.Draw(frame)
+                    h = max(4, H // 100)
+                    progress.rectangle((0, H-h, W-1, H-1), fill="#51647c")
+                    progress.rectangle((0, H-h, int((W-1)*(k+1)/n), H-1), fill="#4cc9f0")
+                    enc.stdin.write(frame.tobytes())
                 manifest_scenes.append({"id": s["id"], "type": s["type"], "start": round(t, 3), "end": round(t + s["duration"], 3),
                                         "camera": cam.get("move", "static"), "elements": els})
                 t += s["duration"]
