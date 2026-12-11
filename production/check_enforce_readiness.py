@@ -14,6 +14,13 @@ def evaluate(root, key, min_runs=10, min_videos=3):
         if "quality_decision.json" in fs:
             decs.append(json.load(open(os.path.join(d, "quality_decision.json"), encoding="utf-8")))
     why = []
+    fingerprints = [json.dumps(r, sort_keys=True) for r in recs]
+    if len(set(fingerprints)) != len(fingerprints):
+        why.append("duplicate quality records")
+    if len(recs) != len(decs):
+        why.append("record/decision count mismatch")
+    if any(d.get("mode") != "shadow" for d in decs):
+        why.append("non-shadow decision present")
     if len(decs) < min_runs:
         why.append(f"yetersiz gölge koşusu: {len(decs)}/{min_runs}")
     if len({r.get("video_id") for r in recs}) < min_videos:
