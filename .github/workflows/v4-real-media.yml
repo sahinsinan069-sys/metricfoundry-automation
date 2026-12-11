@@ -1,7 +1,7 @@
 name: V4 real media shadow test
 on:
   push:
-    paths: ['.github/workflows/v4-real-media.yml']
+    paths: ['.github/workflows/v4-real-media.yml', 'production/render_generic.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -69,6 +69,9 @@ jobs:
           d=json.loads(pathlib.Path("quality_out/quality_decision.json").read_text())
           assert d["decision"] != "ERROR", d
           assert pathlib.Path("quality_out/quality_record.json").is_file()
+          print("Shadow decision:", d["decision"])
+          technical=json.loads(pathlib.Path("output/technical_report.json").read_text())
+          assert technical["passed"] is True, technical["checks"]["warnings"]
           PY
       - uses: actions/upload-artifact@v4
         if: always()
