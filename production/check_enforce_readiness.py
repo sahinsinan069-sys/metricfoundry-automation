@@ -18,6 +18,10 @@ def evaluate(root, key, min_runs=10, min_videos=3):
             decs.append(json.load(open(os.path.join(d, "quality_decision.json"), encoding="utf-8")))
         if "quality_record.json" in fs and "quality_decision.json" in fs:
             record, decision = recs[-1], decs[-1]
+            if not qp.verify_decision(decision, key):
+                pair_errors.append("invalid decision signature")
+            if decision.get("record_sha256") != qp.record_digest(record):
+                pair_errors.append("decision record digest mismatch")
             if record.get("video_id") != decision.get("video_id"):
                 pair_errors.append("record/decision video identity mismatch")
             if decision.get("decision") not in ("ALLOW", "BLOCK") or decision.get("would_block") is not (decision.get("decision") == "BLOCK"):
