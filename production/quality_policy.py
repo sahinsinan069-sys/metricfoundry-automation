@@ -246,6 +246,23 @@ def verify_decision(dec, key):
     return hmac.compare_digest(hmac.new(_keybytes(key), _canon(body), hashlib.sha256).hexdigest(), dec["decision_signature"])
 
 
+def record_digest(record):
+    return hashlib.sha256(_canon(record)).hexdigest()
+
+
+def sign_decision(dec, key):
+    dec.pop("decision_signature", None)
+    dec["decision_signature"] = hmac.new(_keybytes(key), _canon(dec), hashlib.sha256).hexdigest()
+    return dec
+
+
+def verify_decision(dec, key):
+    if not key or not isinstance(dec, dict) or not isinstance(dec.get("decision_signature"), str):
+        return False
+    body = {k: v for k, v in dec.items() if k != "decision_signature"}
+    return hmac.compare_digest(hmac.new(_keybytes(key), _canon(body), hashlib.sha256).hexdigest(), dec["decision_signature"])
+
+
 def evaluate_gate(record, mode, package_dir=None, key=None, max_age_hours=None):
     files = None
     if package_dir:
@@ -261,6 +278,7 @@ def evaluate_gate(record, mode, package_dir=None, key=None, max_age_hours=None):
             "decision": "ALLOW" if ok else "BLOCK", "would_block": not ok, "reasons": reasons,
             "findings": collect_findings(record) if isinstance(record, dict) else [],
             "evaluated_at": _now().isoformat()}
+    return sign_decision(dec, key) if key else dec
 
 
 def save_json(obj, path):
