@@ -50,6 +50,28 @@ class E2E(unittest.TestCase):
         qp.set_result(rec, "semantic", qp.PASSED, "whisper_script_match", {"wer": 0.0}); qp.sign_record(rec, KEY)
         self.assertEqual(regate(d, rec)["decision"], "BLOCK")
 
+    def test_signed_inconsistent_artifact_hash_blocks(self):
+        d = fresh_package(); rec, _, _ = run(d)
+        rec["artifact_sha256"] = "0" * 64
+        qp.sign_record(rec, KEY)
+        self.assertEqual(regate(d, rec)["decision"], "BLOCK")
+
+    def test_signed_future_review_blocks_with_age_limit(self):
+        d = fresh_package(); rec, _, _ = run(d)
+        rec["dimensions"]["technical"]["checked_at"] = "2099-01-01T00:00:00+00:00"
+        qp.sign_record(rec, KEY)
+        dec = qp.evaluate_gate(rec, "enforce", d, KEY, max_age_hours=24)
+        self.assertEqual(dec["decision"], "BLOCK")
+        self.assertTrue(any("future" in x for x in dec["reasons"]))
+
+    def test_signed_human_review_without_reviewer_blocks(self):
+        d = fresh_package(); rec, _, _ = run(d)
+        rec["dimensions"]["visual"]["checker"] = "human_review"
+        rec["dimensions"]["visual"].pop("reviewer", None)
+        rec["dimensions"]["visual"]["evidence"] = {"note": "fixture"}
+        qp.sign_record(rec, KEY)
+        self.assertEqual(regate(d, rec)["decision"], "BLOCK")
+
     def test_unsigned_package_addition_blocks(self):
         d = fresh_package(); rec, dec, _ = run(d)
         self.assertEqual(dec["decision"], "ALLOW")
