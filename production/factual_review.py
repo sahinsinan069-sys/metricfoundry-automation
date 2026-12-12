@@ -7,6 +7,7 @@ YAPILMAYAN: kaynağın doğruluğu, kaynağın güncelliği, ağ erişimi. 'veri
 Sayı sözcükleri ('three') kapsanmaz (bilinen sınır).
 """
 import os, re
+from urllib.parse import urlsplit
 from quality_policy import make_result, finding, sha256_file, PASSED, FAILED, NOT_RUN, CRITICAL, MAJOR, MINOR
 from whisper_script_match import normalize_text
 
@@ -41,10 +42,13 @@ def check(claims_doc, script_text, package_dir):
         if c.get("risk") == "high" and not c.get("reviewed_by"):
             F.append(finding(MAJOR, "HIGH_RISK_NO_REVIEWER", f"{cid}: yüksek riskli iddia insan incelemesi taşımıyor"))
         claim_nums, supported = numbers(c.get("text", "")), set()
+        valid_hosts, valid_hashes = set(), set()
         ok_src = 0
         for s in srcs:
-            if not str(s.get("url", "")).startswith("https://"):
+            url = urlsplit(str(s.get("url", "")))
+            if url.scheme != "https" or not url.hostname or url.username or url.password:
                 F.append(finding(MAJOR, "SOURCE_NOT_HTTPS", f"{cid}/{s.get('id')}: https URL yok"))
+                continue
             snap = os.path.realpath(os.path.join(package_dir, s.get("snapshot_file", "")))
             if not snap.startswith(os.path.realpath(package_dir) + os.sep) or not os.path.isfile(snap):
                 F.append(finding(CRITICAL, "SNAPSHOT_MISSING", f"{cid}/{s.get('id')}: kaynak anlık görüntüsü yok"))
@@ -57,6 +61,12 @@ def check(claims_doc, script_text, package_dir):
             if not exc.strip() or normalize_text(exc) not in normalize_text(text):
                 F.append(finding(CRITICAL, "EXCERPT_NOT_IN_SNAPSHOT", f"{cid}/{s.get('id')}: alıntı kaynakta bulunamadı (uydurma atıf şüphesi)"))
                 continue
+            host = url.hostname.lower().removeprefix('www.')
+            digest = s.get('snapshot_sha256')
+            if host in valid_hosts or digest in valid_hashes:
+                continue
+            valid_hosts.add(host)
+            valid_hashes.add(digest)
             ok_src += 1
             supported |= numbers(exc)
         if ok_src < need:
