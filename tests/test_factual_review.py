@@ -49,6 +49,18 @@ class T(unittest.TestCase):
     def test_high_risk_needs_two_sources_and_reviewer(self):
         r = self.run_check([claim(risk="high")]); self.assertTrue({"TOO_FEW_SOURCES", "HIGH_RISK_NO_REVIEWER"} <= self.codes(r))
 
+    def test_mirrored_snapshot_is_not_independent_evidence(self):
+        c = claim(risk="high", reviewed_by="fixture")
+        mirror = dict(c["sources"][0], url="https://another.example.org/mirror")
+        c["sources"].append(mirror)
+        r = self.run_check([c])
+        self.assertEqual(r["status"], "FAILED")
+        self.assertIn("INSUFFICIENT_VALID_SOURCES", self.codes(r))
+
+    def test_duplicate_claim_id_is_rejected(self):
+        c = claim()
+        self.assertIn("INVALID_CLAIM", self.codes(self.run_check([c, c])))
+
     def test_https_required(self):
         c = claim(); c["sources"][0]["url"] = "http://x"; self.assertIn("SOURCE_NOT_HTTPS", self.codes(self.run_check([c])))
 
