@@ -229,6 +229,23 @@ def collect_findings(record):
     return out
 
 
+def record_digest(record):
+    return sha256_bytes(_canon(record))
+
+
+def sign_decision(dec, key):
+    dec.pop("decision_signature", None)
+    dec["decision_signature"] = hmac.new(_keybytes(key), _canon(dec), hashlib.sha256).hexdigest()
+    return dec
+
+
+def verify_decision(dec, key):
+    if not key or not isinstance(dec, dict) or not isinstance(dec.get("decision_signature"), str):
+        return False
+    body = {k: v for k, v in dec.items() if k != "decision_signature"}
+    return hmac.compare_digest(hmac.new(_keybytes(key), _canon(body), hashlib.sha256).hexdigest(), dec["decision_signature"])
+
+
 def evaluate_gate(record, mode, package_dir=None, key=None, max_age_hours=None):
     files = None
     if package_dir:
@@ -240,7 +257,7 @@ def evaluate_gate(record, mode, package_dir=None, key=None, max_age_hours=None):
     if package_dir and isinstance(record, dict) and pkg["video_id"] != record.get("video_id"):
         reasons.append("package video_id does not match signed record")
         ok = False
-    return {"mode": mode, "video_id": (record or {}).get("video_id") if isinstance(record, dict) else None,
+    return {"record_sha256": record_digest(record) if isinstance(record, dict) else None, "mode": mode, "video_id": (record or {}).get("video_id") if isinstance(record, dict) else None,
             "decision": "ALLOW" if ok else "BLOCK", "would_block": not ok, "reasons": reasons,
             "findings": collect_findings(record) if isinstance(record, dict) else [],
             "evaluated_at": _now().isoformat()}
