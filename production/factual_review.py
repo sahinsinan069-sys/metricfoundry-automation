@@ -15,6 +15,11 @@ CHECKER = "factual_review"
 _NUM = re.compile(r"\d+(?:[.,]\d+)*")
 
 
+STOP = {"that", "this", "with", "from", "have", "been", "into", "than", "then", "they", "their", "which", "would", "about", "there", "where", "while", "when", "also", "some", "such", "more"}
+
+def content_tokens(text):
+    return {t for t in normalize_text(text).split() if len(t) >= 4 and t not in STOP and not t.isdigit()}
+
 def numbers(text):
     out = set()
     for m in _NUM.findall(text):
@@ -44,6 +49,7 @@ def check(claims_doc, script_text, package_dir):
         claim_nums, supported = numbers(c.get("text", "")), set()
         valid_hosts, valid_hashes = set(), set()
         ok_src = 0
+        valid_excerpts = []
         for s in srcs:
             url = urlsplit(str(s.get("url", "")))
             if url.scheme != "https" or not url.hostname or url.username or url.password:
@@ -69,8 +75,14 @@ def check(claims_doc, script_text, package_dir):
             valid_hashes.add(digest)
             ok_src += 1
             supported |= numbers(exc)
+            valid_excerpts.append(exc)
         if ok_src < need:
             F.append(finding(MAJOR, "INSUFFICIENT_VALID_SOURCES", f"{cid}: insufficient validated excerpts"))
+        ct = content_tokens(c.get("text", ""))
+        if valid_excerpts and ct:
+            best = max(len(ct & content_tokens(e)) / len(ct) for e in valid_excerpts)
+            if best < 0.5:
+                F.append(finding(MAJOR, "CLAIM_EXCERPT_UNRELATED", f"{cid}: lexical overlap {best:.2f}"))
         missing = claim_nums - supported
         if srcs and missing:
             F.append(finding(CRITICAL, "NUMBER_NOT_SUPPORTED", f"{cid}: {sorted(missing)} kaynak alıntısında yok"))
