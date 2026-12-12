@@ -8,12 +8,25 @@ import quality_policy as qp
 
 def evaluate(root, key, min_runs=10, min_videos=3):
     recs, decs = [], []
+    pair_errors = []
     for d, _, fs in os.walk(root):
+        if ("quality_record.json" in fs) != ("quality_decision.json" in fs):
+            pair_errors.append("missing colocated record or decision")
         if "quality_record.json" in fs:
             recs.append(json.load(open(os.path.join(d, "quality_record.json"), encoding="utf-8")))
         if "quality_decision.json" in fs:
             decs.append(json.load(open(os.path.join(d, "quality_decision.json"), encoding="utf-8")))
-    why = []
+        if "quality_record.json" in fs and "quality_decision.json" in fs:
+            record, decision = recs[-1], decs[-1]
+            if record.get("video_id") != decision.get("video_id"):
+                pair_errors.append("record/decision video identity mismatch")
+            if decision.get("decision") not in ("ALLOW", "BLOCK") or decision.get("would_block") is not (decision.get("decision") == "BLOCK"):
+                pair_errors.append("invalid decision state")
+            if decision.get("findings") != qp.collect_findings(record):
+                pair_errors.append("record/decision findings mismatch")
+            if decision.get("decision") == "ALLOW" and any(f["severity"] in qp.BLOCKING for f in qp.collect_findings(record)):
+                pair_errors.append("ALLOW with blocking findings")
+    why = list(pair_errors)
     run_ids = [str((r.get("run_context") or {}).get("GITHUB_RUN_ID") or "") for r in recs]
     if not all(run_ids) or len(set(run_ids)) != len(run_ids):
         why.append("missing or duplicate independent GitHub run IDs")
