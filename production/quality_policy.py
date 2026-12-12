@@ -168,12 +168,16 @@ def can_publish(record, artifact_path=None, required=DIMENSIONS, max_age_hours=N
         meaningful = {k: v for k, v in (e.get("evidence") or {}).items() if k != "findings"}
         if e.get("checker") not in ALLOWED_CHECKERS[d] or not meaningful:
             reasons.append(f"{d}: PASSED ama denetçi/kanıt geçersiz")
+        if strict and e.get("checker") == "human_review" and not str(e.get("reviewer") or (e.get("evidence") or {}).get("reviewer") or "").strip():
+            reasons.append(f"{d}: human reviewer missing")
         if max_age_hours is not None:
             try:
                 age = (now or _now()) - datetime.fromisoformat(e["checked_at"])
+                if age < timedelta(minutes=-5):
+                    reasons.append(f"{d}: checked_at is in the future")
                 if age > timedelta(hours=max_age_hours):
                     reasons.append(f"{d}: sonuç {max_age_hours} saatten eski")
-            except (KeyError, ValueError):
+            except (KeyError, ValueError, TypeError):
                 reasons.append(f"{d}: checked_at okunamadı")
     if strict:
         for f in collect_findings(record):
@@ -185,6 +189,8 @@ def can_publish(record, artifact_path=None, required=DIMENSIONS, max_age_hours=N
             for c in SEMANTIC_COMPONENTS:
                 if comps.get(c) != PASSED:
                     reasons.append(f"semantic: bileşen {c} PASSED değil (Whisper eşleşmesi tek başına yeterli değil)")
+        if record.get("artifact_sha256") != record.get("bindings", {}).get("video"):
+            reasons.append("artifact hash differs from video binding")
         for n in REQUIRED_BINDINGS:
             if n not in record.get("bindings", {}):
                 reasons.append(f"bağ eksik: {n}")
