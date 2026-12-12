@@ -164,6 +164,24 @@ class Readiness(unittest.TestCase):
         self.assertFalse(cer.evaluate(root, None, min_runs=4, min_videos=3)[0])
         self.assertFalse(cer.evaluate(root, "wrong", min_runs=4, min_videos=3)[0])
 
+    def test_readiness_rejects_tampered_decision(self):
+        root = self.collect(4)
+        p = os.path.join(root, "r0", "quality_decision.json")
+        dec = jload(p)
+        dec["video_id"] = "unrelated"
+        jdump(dec, p)
+        ok, why, _ = cer.evaluate(root, KEY, min_runs=4, min_videos=3)
+        self.assertFalse(ok)
+        self.assertIn("record/decision video identity mismatch", why)
+
+    def test_readiness_rejects_inconsistent_decision(self):
+        root = self.collect(4)
+        p = os.path.join(root, "r0", "quality_decision.json")
+        dec = jload(p)
+        dec["would_block"] = not dec["would_block"]
+        jdump(dec, p)
+        self.assertFalse(cer.evaluate(root, KEY, min_runs=4, min_videos=3)[0])
+
     def test_not_ready_when_a_dimension_never_passed_or_crashed(self):
         root = self.collect(4, lambda d, i: drop_file_from_package(d, "render_manifest"))
         ok, why, _ = cer.evaluate(root, KEY, min_runs=4, min_videos=3); self.assertFalse(ok); self.assertTrue(any("visual" in w for w in why))
