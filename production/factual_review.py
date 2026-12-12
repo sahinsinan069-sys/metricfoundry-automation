@@ -12,6 +12,12 @@ from quality_policy import make_result, finding, sha256_file, PASSED, FAILED, NO
 from whisper_script_match import normalize_text
 
 CHECKER = "factual_review"
+STOP = {"that", "this", "with", "from", "have", "been", "into", "than", "then", "they", "their", "which", "would", "about", "there", "where", "while", "when", "also", "some", "such", "more"}
+
+
+def content_tokens(text):
+    return {t for t in normalize_text(text).split() if len(t) >= 4 and t not in STOP and not t.isdigit()}
+
 _NUM = re.compile(r"\d+(?:[.,]\d+)*")
 
 
@@ -50,6 +56,7 @@ def check(claims_doc, script_text, package_dir):
         valid_hosts, valid_hashes = set(), set()
         ok_src = 0
         valid_excerpts = []
+        valid_excerpts = []
         for s in srcs:
             url = urlsplit(str(s.get("url", "")))
             if url.scheme != "https" or not url.hostname or url.username or url.password:
@@ -76,8 +83,14 @@ def check(claims_doc, script_text, package_dir):
             ok_src += 1
             supported |= numbers(exc)
             valid_excerpts.append(exc)
+            valid_excerpts.append(exc)
         if ok_src < need:
             F.append(finding(MAJOR, "INSUFFICIENT_VALID_SOURCES", f"{cid}: insufficient validated excerpts"))
+        ct = content_tokens(c.get("text", ""))
+        if valid_excerpts and ct:
+            best = max(len(ct & content_tokens(e)) / len(ct) for e in valid_excerpts)
+            if best < 0.5:
+                F.append(finding(MAJOR, "CLAIM_EXCERPT_UNRELATED", f"{cid}: lexical overlap {best:.2f}"))
         ct = content_tokens(c.get("text", ""))
         if valid_excerpts and ct:
             best = max(len(ct & content_tokens(e)) / len(ct) for e in valid_excerpts)
