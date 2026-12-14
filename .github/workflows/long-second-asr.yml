@@ -1,0 +1,41 @@
+name: Jet documentary independent second ASR model
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/long-second-asr.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      EXPECTED_LONG_SHA: a02bfb25c44fafff5daef1078b2dca3296d309cbce8cd2987b71e7e0eb529c1d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16801299037'
+          run-id: 49376437601
+          github-token: ${{ github.token }}
+          path: long-input
+          merge-multiple: true
+      - run: |
+          test ! -e output
+          mv long-input/output output
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install 'faster-whisper==1.2.1' numpy
+          python production/long_second_asr.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-second-model-evidence
+          path: second-model-evidence/
+          if-no-files-found: error
