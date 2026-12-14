@@ -20,6 +20,25 @@ STOP = {"that", "this", "with", "from", "have", "been", "into", "than", "then", 
 def content_tokens(text):
     return {t for t in normalize_text(text).split() if len(t) >= 4 and t not in STOP and not t.isdigit()}
 
+# Conservative domain grouping, not proof of organizational independence.
+# Common multi-label country suffixes are handled; unknown suffixes are grouped
+# conservatively by the last two labels rather than credited as independent.
+def domain_group(host):
+    parts = host.lower().rstrip(".").split(".")
+    if len(parts) >= 3 and ".".join(parts[-2:]) in {"co.uk","org.uk","ac.uk","com.au","edu.au","co.jp","ac.jp","com.tr","edu.tr","co.in","ac.in","co.nz","com.br"}:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+_NEGATION = {"not", "never", "no", "cannot", "without", "neither", "nor", "doesn", "isn", "aren", "won", "can’t"}
+def negated(text):
+    return bool(set(normalize_text(text).split()) & _NEGATION)
+
+
+def statements(text):
+    return [normalize_text(s) for s in re.split(r"(?<=[.!?])\s+|\n+", text or "") if s.strip() and not s.strip().endswith("?")]
+
+
 def numbers(text):
     out = set()
     for m in _NUM.findall(text):
@@ -67,7 +86,7 @@ def check(claims_doc, script_text, package_dir):
             if not exc.strip() or normalize_text(exc) not in normalize_text(text):
                 F.append(finding(CRITICAL, "EXCERPT_NOT_IN_SNAPSHOT", f"{cid}/{s.get('id')}: alıntı kaynakta bulunamadı (uydurma atıf şüphesi)"))
                 continue
-            host = url.hostname.lower().removeprefix('www.')
+            host = domain_group(url.hostname)
             digest = s.get('snapshot_sha256')
             if host in valid_hosts or digest in valid_hashes:
                 continue
@@ -81,6 +100,8 @@ def check(claims_doc, script_text, package_dir):
         ct = content_tokens(c.get("text", ""))
         if valid_excerpts and ct:
             best = max(len(ct & content_tokens(e)) / len(ct) for e in valid_excerpts)
+            if all(negated(e) != negated(c.get("text", "")) for e in valid_excerpts):
+                F.append(finding(MAJOR, "CLAIM_NEGATION_CONFLICT", f"{cid}: possible polarity mismatch; editorial review required"))
             if best < 0.5:
                 F.append(finding(MAJOR, "CLAIM_EXCERPT_UNRELATED", f"{cid}: lexical overlap {best:.2f}"))
         missing = claim_nums - supported
@@ -90,6 +111,12 @@ def check(claims_doc, script_text, package_dir):
     uncovered = numbers(script_text or "") - numbers(claim_text_all)
     if uncovered:
         F.append(finding(MAJOR, "SCRIPT_NUMBER_UNCLAIMED", f"senaryodaki sayılar iddia kaydında yok: {sorted(uncovered)}"))
+    # Exact normalized statement coverage is deliberately conservative. It
+    # avoids silently passing unregistered nonnumeric assertions.
+    registered = [normalize_text(c.get("text", "")) for c in claims_doc["claims"]]
+    for sentence in statements(script_text):
+        if sentence and not any(sentence == c or (" " + sentence + " ") in (" " + c + " ") for c in registered):
+            F.append(finding(MAJOR, "SCRIPT_STATEMENT_UNCLAIMED", sentence[:160]))
     ev = {"verification_level": "excerpt_consistency", "claims_checked": len(per_claim), "per_claim": per_claim,
-          "limitations": "Kaynağın kendisinin doğru/güncel olduğunu kanıtlamaz; ağ doğrulaması yapılmadı."}
+          "limitations": "Kaynağın kendisinin doğru/güncel olduğunu kanıtlamaz; ağ doğrulaması yapılmadı. Polarity ve domain gruplaması ihtiyatlı sezgisel denetimlerdir, anlamsal doğruluk veya bağımsız sahiplik kanıtı değildir."}
     return make_result(CHECKER, PASSED, ev, F)

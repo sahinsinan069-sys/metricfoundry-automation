@@ -87,6 +87,16 @@ def run(package_dir, key=None, mode="shadow", policy_path=None, frame_provider=N
     elif transcript is not None:
         transcript = wsm.load_transcript(paths["transcript"])[0]
     w = _guard("whisper_script_match", lambda: wsm.check(script, srt, transcript, dur))
+    # Legacy test fixtures are not independent speech evidence. If a supplied
+    # transcript advertises a video hash, that hash must match the actual bytes.
+    if paths.get("transcript") and os.path.isfile(paths["transcript"]):
+        try:
+            td = _json(paths["transcript"])
+        except (ValueError, TypeError):
+            td = None
+        if isinstance(td, dict) and "video_sha256" in td:
+            if td.get("video_sha256") != bindings["video"] or td.get("status") != "PASSED":
+                w = make_result("whisper_script_match", FAILED, {}, [finding(CRITICAL, "TRANSCRIPT_PROVENANCE_MISMATCH", "ASR report failed or belongs to different video bytes")])
     f = _guard("factual_review", lambda: fr.check(_json(paths.get("claims")), script, os.path.dirname(paths["claims"]) if "claims" in paths else package_dir))
     vis = _guard("visual_sampling", lambda: vs.check(video, scenario, manifest, bindings["video"], frame_provider, duration_provider))
     pol = _guard("policy_check", lambda: pc.check(_json(paths["metadata"]), _json(paths.get("assets")), policy))

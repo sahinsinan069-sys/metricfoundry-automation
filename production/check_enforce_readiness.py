@@ -6,7 +6,7 @@ import argparse, json, os, sys
 import quality_policy as qp
 
 
-def evaluate(root, key, min_runs=10, min_videos=3):
+def evaluate(root, key, min_runs=10, min_videos=3, trusted_runs=None, require_provenance=False):
     recs, decs = [], []
     pair_errors = []
     for d, _, fs in os.walk(root):
@@ -38,6 +38,19 @@ def evaluate(root, key, min_runs=10, min_videos=3):
     run_ids = [str((r.get("run_context") or {}).get("GITHUB_RUN_ID") or "") for r in recs]
     if not all(run_ids) or len(set(run_ids)) != len(run_ids):
         why.append("missing or duplicate independent GitHub run IDs")
+    # Do not trust run IDs merely because the record contains an HMAC.
+    # A production CLI requires an independently collected GitHub API inventory.
+    if require_provenance:
+        for r in recs:
+            ctx = r.get("run_context") or {}
+            rid = str(ctx.get("GITHUB_RUN_ID") or "")
+            p = (trusted_runs or {}).get(rid)
+            if not p or p.get("status") != "completed" or p.get("conclusion") != "success" or p.get("head_branch") != "main" or p.get("head_sha") != ctx.get("GITHUB_SHA") or p.get("run_attempt") != ctx.get("GITHUB_RUN_ATTEMPT") or p.get("workflow") != ctx.get("GITHUB_WORKFLOW") or p.get("record_sha256") != qp.record_digest(r):
+                why.append("unverified external run provenance: " + rid)
+        if not trusted_runs:
+            why.append("trusted external GitHub run inventory missing")
+        if len({r.get("artifact_sha256") for r in recs}) != len(recs):
+            why.append("duplicate actual video bytes across shadow runs")
     fingerprints = [json.dumps(r, sort_keys=True) for r in recs]
     if len(set(fingerprints)) != len(fingerprints):
         why.append("duplicate quality records")
@@ -71,8 +84,11 @@ def evaluate(root, key, min_runs=10, min_videos=3):
 def main(argv=None):
     p = argparse.ArgumentParser(); p.add_argument("root"); p.add_argument("--min-runs", type=int, default=10)
     p.add_argument("--min-videos", type=int, default=3)
+    p.add_argument("--trusted-runs", required=True, help="independently collected GitHub API run and artifact inventory")
     a = p.parse_args(argv)
-    ok, why, info = evaluate(a.root, os.environ.get("QUALITY_RECORD_KEY"), a.min_runs, a.min_videos)
+    with open(a.trusted_runs, encoding="utf-8") as f:
+        trusted = json.load(f)
+    ok, why, info = evaluate(a.root, os.environ.get("QUALITY_RECORD_KEY"), a.min_runs, a.min_videos, trusted_runs=trusted, require_provenance=True)
     print("HAZIR" if ok else "HAZIR DEĞİL", json.dumps(info, ensure_ascii=False))
     for w in why:
         print(" -", w)

@@ -64,6 +64,19 @@ class T(unittest.TestCase):
     def test_https_required(self):
         c = claim(); c["sources"][0]["url"] = "http://x"; self.assertIn("SOURCE_NOT_HTTPS", self.codes(self.run_check([c])))
 
+    def test_unregistered_nonnumeric_statement(self):
+        r=self.run_check([claim()], "Gearboxes trade speed for torque. Magnets generate unlimited energy.")
+        self.assertIn("SCRIPT_STATEMENT_UNCLAIMED",self.codes(r))
+
+    def test_negation_conflict(self):
+        c=claim(text="Gearboxes do not trade speed for torque.")
+        r=self.run_check([c],c["text"])
+        self.assertIn("CLAIM_NEGATION_CONFLICT",self.codes(r))
+
+    def test_subdomains_grouped(self):
+        self.assertEqual(fr.domain_group("a.example.org"),fr.domain_group("b.example.org"))
+        self.assertEqual(fr.domain_group("a.example.co.uk"),fr.domain_group("b.example.co.uk"))
+
     def test_number_normalization(self):
         self.assertEqual(fr.numbers("1,200 and 3,5 and 2026."), {"1200", "3.5", "2026"})
 
