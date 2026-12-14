@@ -1,0 +1,43 @@
+name: Independently verify actual shadow provenance
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-shadow-provenance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16711346477'
+          run-id: 49197500841
+          github-token: ${{ github.token }}
+          path: trusted-shadow/rack-pinion-steering
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16710892661'
+          run-id: 49197500788
+          github-token: ${{ github.token }}
+          path: trusted-shadow/ball-screws
+          merge-multiple: true
+      - name: Verify HMAC, artifact and external run metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUALITY_RECORD_KEY: ${{ secrets.QUALITY_RECORD_KEY }}
+        run: python3 production/verify_shadow_provenance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-shadow-readiness
+          path: readiness-evidence/
+          if-no-files-found: error
+          retention-days: 90
