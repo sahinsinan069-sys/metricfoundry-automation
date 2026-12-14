@@ -69,6 +69,14 @@ for start in range(0,len(known_ids),50):
     response=read(base+"videos?"+p.urlencode(dict(part="snippet,status",id=",".join(known_ids[start:start+50]))),headers=headers)
     for v in response["items"]:
         known[v["id"]]=v
+# Reserve future slots from both direct known-ID readback and the durable queue.
+# The uploads playlist may lag immediately after a successful upload.
+for v in known.values():
+    if v["status"].get("publishAt"):
+        occupied.add(v["status"]["publishAt"])
+for x in q["items"]:
+    if x.get("status")=="scheduled_verified" and x.get("youtube_id") and x.get("publish_at"):
+        occupied.add(x["publish_at"])
 audit=[]
 for x in q["items"]:
     if not x.get("youtube_id"): continue

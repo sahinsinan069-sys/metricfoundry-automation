@@ -1,0 +1,31 @@
+name: Repair reviewed release slot collision
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/repair-release-slot-20261214.yml']
+permissions:
+  contents: write
+concurrency:
+  group: metricfoundry-publish
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reschedule existing ID only
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+        run: python3 production/repair_release_slot_20261214.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-slot-repair
+          path: schedule-repair.json
+      - run: |
+          git config user.name metricfoundry-publisher
+          git config user.email metricfoundry-publisher@users.noreply.github.com
+          git add production/editorial-queue.json
+          git diff --cached --quiet || (git commit -m "Record verified 19:00 slot repair" && git pull --rebase origin main && git push origin HEAD:main)
