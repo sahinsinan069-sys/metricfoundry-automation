@@ -209,6 +209,12 @@ class Readiness(unittest.TestCase):
         self.assertFalse(cer.evaluate(root, None, min_runs=4, min_videos=3)[0])
         self.assertFalse(cer.evaluate(root, "wrong", min_runs=4, min_videos=3)[0])
 
+    def test_production_readiness_rejects_fixture_ids_without_api_provenance(self):
+        root = self.collect(4)
+        ok, why, _ = cer.evaluate(root, KEY, min_runs=4, min_videos=3, require_provenance=True)
+        self.assertFalse(ok)
+        self.assertTrue(any("unverified external run provenance" in w for w in why))
+
     def test_readiness_rejects_tampered_decision(self):
         root = self.collect(4)
         p = os.path.join(root, "r0", "quality_decision.json")

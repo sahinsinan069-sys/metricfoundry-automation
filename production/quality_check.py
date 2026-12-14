@@ -41,7 +41,7 @@ else:
     if not pairs or last<duration*0.75:
         report["warnings"].append("Insufficient subtitle coverage")
     report["subtitle_cues"]=len(pairs)
-report["requires_human_review"]=False
+report["requires_human_review"]=True
 report["semantic_review_performed"]=False
 report["automatic_technical_pass"]=not report["warnings"]
 pathlib.Path("output/quality-report.json").write_text(json.dumps(report,indent=2))

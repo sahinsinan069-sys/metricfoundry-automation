@@ -34,6 +34,17 @@ def base_package():
           "sources": [{"id": "src1", "title": "Handbook", "url": "https://example.org/handbook", "retrieved_at": "2026-12-10",
                        "snapshot_file": "sources/src1.txt", "snapshot_sha256": qp.sha256_file(os.path.join(snap, "src1.txt")),
                        "excerpt": "Gearboxes trade speed for torque"}]}]}, os.path.join(d, "claims.json"))
+    # Explicitly synthetic fixtures only; never counted as real source evidence.
+    claims_path = os.path.join(d, "claims.json")
+    doc = jload(claims_path)
+    for index, scene in enumerate(sc["scenes"][1:], 2):
+        sentence = scene["narration"]
+        rel = f"sources/src{index}.txt"
+        open(os.path.join(d, rel), "w").write("Synthetic fixture: " + sentence)
+        doc["claims"].append({"id": f"c{index}", "text": sentence, "scene_id": scene["id"], "risk": "normal",
+          "sources": [{"id": f"src{index}", "title": "Synthetic fixture", "url": "https://example.org/fixture", "retrieved_at": "2026-12-10",
+                       "snapshot_file": rel, "snapshot_sha256": qp.sha256_file(os.path.join(d,rel)), "excerpt": sentence}]})
+    jdump(doc, claims_path)
     jdump({"assets": [{"id": "a1", "type": "code", "name": "render_generic", "license": "own-created"}]}, os.path.join(d, "assets.json"))
     jdump({"text": script, "segments": []}, os.path.join(d, "transcript.json"))
     vsha = qp.sha256_file(os.path.join(d, "video.mp4"))
