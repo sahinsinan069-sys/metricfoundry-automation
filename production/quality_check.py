@@ -1,4 +1,4 @@
-import pathlib, subprocess, json, re
+import pathlib, subprocess, json, re, os, math
 def run(args):
     return subprocess.run(args,check=True,capture_output=True,text=True)
 videos=list(pathlib.Path("output").rglob("*.mp4"))
@@ -8,14 +8,18 @@ meta=json.loads(run(["ffprobe","-v","error","-show_streams","-show_format","-of"
 v=next(s for s in meta["streams"] if s["codec_type"]=="video")
 a=next(s for s in meta["streams"] if s["codec_type"]=="audio")
 duration=float(meta["format"]["duration"])
-assert (v["width"],v["height"])==(1080,1920)
-assert 15<=duration<=180
+fmt=os.environ.get("VIDEO_FORMAT","short")
+assert fmt in ("short","long"), "Unknown format"
+size=(1080,1920) if fmt=="short" else (1920,1080)
+lo,hi=(15,180) if fmt=="short" else (480,720)
+assert (v["width"],v["height"])==size, "Wrong format dimensions"
+assert math.isfinite(duration) and lo<=duration<=hi, "Duration outside format range"
 assert abs(float(v.get("duration",duration))-float(a.get("duration",duration)))<0.5
 log=run(["ffmpeg","-hide_banner","-i",p,"-af","volumedetect,silencedetect=n=-45dB:d=2","-vf","blackdetect=d=0.5:pix_th=0.10,freezedetect=n=-60dB:d=4","-f","null","-"]).stderr
 mean=re.search(r"mean_volume: (-?[\d.]+) dB",log)
 peak=re.search(r"max_volume: (-?[\d.]+) dB",log)
 assert mean and peak,"Audio measurement missing"
-report={"duration":duration,"mean_dbfs":float(mean[1]),"peak_dbfs":float(peak[1]),"black_intervals":re.findall(r"black_start:.*",log),"silence_intervals":re.findall(r"silence_duration: ([\d.]+)",log),"freeze_events":re.findall(r"freeze_start:.*",log)}
+report={"format":fmt,"width":v["width"],"height":v["height"],"duration":duration,"mean_dbfs":float(mean[1]),"peak_dbfs":float(peak[1]),"black_intervals":re.findall(r"black_start:.*",log),"silence_intervals":re.findall(r"silence_duration: ([\d.]+)",log),"freeze_events":re.findall(r"freeze_start:.*",log)}
 report["warnings"]=[]
 if report["mean_dbfs"] < -30: report["warnings"].append("Low audio level")
 if report["peak_dbfs"] >= -0.1: report["warnings"].append("Near full-scale peak")
