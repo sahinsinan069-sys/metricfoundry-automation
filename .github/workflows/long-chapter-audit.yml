@@ -1,0 +1,38 @@
+name: Long documentary independent chapter speech audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/long-chapter-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16711487448'
+          run-id: 49198284037
+          github-token: ${{ github.token }}
+          path: output
+          merge-multiple: true
+      - run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install 'faster-whisper==1.2.1' numpy
+          python production/long_chapter_asr_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-chapter-asr-evidence
+          path: chapter-asr-evidence/
+          if-no-files-found: error
