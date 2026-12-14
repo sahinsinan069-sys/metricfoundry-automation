@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "assets"
+  ],
+  "properties": {
+    "assets": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "license"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "music",
+              "image",
+              "font",
+              "voice_model",
+              "video",
+              "3d_model",
+              "code",
+              "other"
+            ]
+          },
+          "license": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "attribution_required": {
+            "type": "boolean"
+          },
+          "attribution_text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

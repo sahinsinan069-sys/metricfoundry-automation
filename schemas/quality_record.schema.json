@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "video_id",
+    "bindings",
+    "dimensions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "video_id": {
+      "type": "string"
+    },
+    "bindings": {
+      "type": "object",
+      "description": "ad -> sha256",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": [
+        "technical",
+        "visual",
+        "semantic",
+        "policy"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "NOT_RUN"
+            ]
+          },
+          "checker": {
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "reviewer": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "run_context": {
+      "type": "object"
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "alg",
+        "key_id",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "HMAC-SHA256"
+        }
+      }
+    }
+  }
+}

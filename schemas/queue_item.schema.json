@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "format",
+    "status"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "idea",
+        "researched",
+        "scripted",
+        "rendered",
+        "qa_passed",
+        "scheduled",
+        "published"
+      ]
+    },
+    "format": {
+      "enum": [
+        "short",
+        "long"
+      ]
+    },
+    "research": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sources": {
+          "type": "integer"
+        }
+      }
+    },
+    "trend": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "yalnızca ölçülmüşse: source in {vidiq,youtube_analytics,manual_verified}, measured_at, score_0_100"
+    }
+  }
+}

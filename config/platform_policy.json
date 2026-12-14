@@ -1,0 +1,32 @@
+{
+  "_note": "Verified metadata limits and Shorts duration only; not a certification of asset licenses or full content compliance.",
+  "last_verified": "2026-12-12",
+  "license_allowlist": [
+    "CC0",
+    "CC-BY-4.0",
+    "CC-BY-3.0",
+    "own-created",
+    "OFL-1.1",
+    "Apache-2.0",
+    "MIT",
+    "public-domain"
+  ],
+  "attribution_required_licenses": [
+    "CC-BY-4.0",
+    "CC-BY-3.0"
+  ],
+  "platforms": {
+    "youtube": {
+      "title_max": 100,
+      "description_max": 5000,
+      "tags_total_max": 500,
+      "short_max_seconds": 180
+    }
+  },
+  "verification_sources": [
+    "https://developers.google.com/youtube/terms/required-minimum-functionality",
+    "https://developers.google.com/youtube/data/reference/rest/v3/videos",
+    "https://support.google.com/youtube/answer/15424877",
+    "https://support.google.com/youtube/answer/14328491"
+  ]
+}
