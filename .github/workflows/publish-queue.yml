@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: '15 * * * *'
   push:
+    branches: [main]
     paths:
       - '.github/workflows/publish-queue.yml'
       - 'production/publish_queue.py'
@@ -79,6 +80,7 @@ jobs:
           run-id: ${{ steps.select.outputs.run }}
           github-token: ${{ github.token }}
           path: output
+          merge-multiple: true
       - name: Install quality tools
         if: steps.select.outputs.ready == 'true' && steps.artifact.outputs.ok == 'true'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg

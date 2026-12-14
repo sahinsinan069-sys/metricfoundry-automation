@@ -53,14 +53,7 @@ for start in range(0,len(all_ids),50):
                 by_marker.setdefault(line[6:],set()).add(v["id"])
         if v["status"].get("publishAt"):
             occupied.add(v["status"]["publishAt"])
-for item in q["items"]:
-    if item.get("status")!="scheduled_verified": continue
-    st=statuses.get(item.get("youtube_id"))
-    if st and st.get("privacyStatus")=="public":
-        item["status"]="public_verified"
-    elif st and not st.get("publishAt"):
-        item["status"]="private_upload_needs_review"
-Path("production/editorial-queue.json").write_text(json.dumps(q,indent=2)+"\n")
+
 # Independent API readback of every known video ID, including entries absent
 # from the uploads playlist. No OAuth fields or non-project videos are exported.
 known_ids=sorted({x["youtube_id"] for x in q["items"] if x.get("youtube_id")})
@@ -69,6 +62,10 @@ for start in range(0,len(known_ids),50):
     response=read(base+"videos?"+p.urlencode(dict(part="snippet,status",id=",".join(known_ids[start:start+50]))),headers=headers)
     for v in response["items"]:
         known[v["id"]]=v
+# Reconcile from direct ID readback, even if uploads playlist lags.
+from publication_state import reconcile_known
+reconcile_known(q,known,channel[0]["id"])
+Path("production/editorial-queue.json").write_text(json.dumps(q,indent=2)+"\n")
 # Reserve future slots from both direct known-ID readback and the durable queue.
 # The uploads playlist may lag immediately after a successful upload.
 for v in known.values():
@@ -99,7 +96,10 @@ matches=by_marker.get(ident,set())
 if len(matches)>1: raise RuntimeError("Multiple uploads share topic marker")
 if matches or item["title"] in existing:
     vid=next(iter(matches)) if matches else existing[item["title"]]
-    status=read(base+"videos?"+p.urlencode(dict(part="status",id=vid)),headers=headers)["items"][0]["status"]
+    v=read(base+"videos?"+p.urlencode(dict(part="snippet,status",id=vid)),headers=headers)["items"][0]
+    if v["snippet"].get("channelId")!=channel[0]["id"] or ("mf_id:"+ident) not in v["snippet"].get("description","").splitlines():
+        raise RuntimeError("Title collision without exact project marker; no upload")
+    status=v["status"]
     Path("publication-result.json").write_text(json.dumps({"topic":ident,"youtube_id":vid,"requested_slot":status.get("publishAt"),"status":status},indent=2))
     print("Existing upload reconciled",vid)
     sys.exit(0)
@@ -118,7 +118,15 @@ with file.open("rb") as reviewed_file:
 if actual_digest!=item.get("reviewed_video_sha256"):
     raise RuntimeError("Missing or mismatched reviewed video SHA-256; re-review required")
 import subprocess
-subprocess.run([sys.executable,"production/quality_check.py"],check=True)
+subprocess.run([sys.executable,"production/quality_check.py"],env=dict(os.environ,VIDEO_FORMAT=item.get("format","short")),check=True)
+# Current interim editorial gate: real ASR must belong to exact reviewed MP4.
+asr=Path("output/asr-report.json")
+if not asr.is_file(): raise RuntimeError("Independent ASR report missing")
+speech=json.loads(asr.read_text())
+if speech.get("video_sha256")!=actual_digest or speech.get("status")!="PASSED":
+    raise RuntimeError("Independent ASR failed or is stale")
+if not item.get("review_evidence") or not item["review_evidence"].get("source_urls"):
+    raise RuntimeError("Source-backed editorial review missing")
 report=json.loads(Path("output/quality-report.json").read_text())
 if report["warnings"]:
     item["status"]="quality_rejected"
