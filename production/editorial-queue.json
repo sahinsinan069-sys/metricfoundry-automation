@@ -437,7 +437,7 @@
       "id": "universal-joints",
       "title": "Why Universal Joints Change Output Speed",
       "format": "short",
-      "status": "audiovisual_review_pass",
+      "status": "scheduled_verified",
       "renderer": "render_universal_joints.py",
       "description": "METRICFOUNDRY \u2014 Original conceptual engineering schematic.\nSources:\nhttps://mechanics.ju.se/MachineElements/couplings.html\nhttps://www.sdp-si.com/Catalogs/D757-Couplings-Universal-Joints3.php\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
@@ -468,7 +468,9 @@
           "https://www.sdp-si.com/Catalogs/D757-Couplings-Universal-Joints3.php"
         ],
         "synthetic_disclosure": true
-      }
+      },
+      "youtube_id": "MUTqHjjL1lY",
+      "publish_at": "2026-12-14T16:00:00Z"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
