@@ -1,0 +1,30 @@
+name: Check valve live claim coverage audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-valve-claims.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16800863803'
+          run-id: 49375977565
+          github-token: ${{ github.token }}
+          path: output
+          merge-multiple: true
+      - run: python production/check_valve_claim_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: check-valve-live-claims
+          path: claim-evidence/
+          if-no-files-found: error

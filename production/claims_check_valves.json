@@ -1,0 +1,83 @@
+{
+  "topic": "check-valves",
+  "artifact_id": 16800863803,
+  "render_run": 49375977565,
+  "video_sha256": "62baef96801655f1c7f89f8c3dd91463c19aaa5eaa68344d6699a3bae7666906",
+  "scope": "AI-assisted factual mapping; source consistency, not independent human approval",
+  "sources": {
+    "g": {
+      "url": "https://www.grundfos.com/uk/learn/research-and-insights/non-return-valve",
+      "excerpt": "A non-return valve allows a medium to flow in only one direction"
+    },
+    "t": {
+      "url": "https://www.tlv.com/en-us/products/check-valves/ck-series/operation",
+      "excerpt": "The valve closes the instant backpressure exceeds line pressure."
+    },
+    "o": {
+      "url": "https://www.okeefecontrols.com/check-valves/",
+      "excerpt": "differential pressure pushes the disk away from the elastomeric seat and fluid flows around the disk"
+    },
+    "s": {
+      "url": "https://www.tsarmatur.se/product/spring-check-valve.html",
+      "excerpt": "The fluid force pushes the disc or poppet away from the seat, compressing the spring."
+    },
+    "p": {
+      "url": "https://www.spiraxsarco.com/learn-about-steam/pipeline-ancillaries/check-valves?sc_lang=en-GB",
+      "excerpt": "When the differential pressure across the valve is reduced, the spring forces the disc back onto its seat, closing the valve just before reverse flow occurs."
+    }
+  },
+  "claims": [
+    {
+      "text": "A check valve lets fluid move in one direction.",
+      "sources": [
+        "g"
+      ],
+      "note": "Direct definition; ideal intended function, not zero-leak guarantee."
+    },
+    {
+      "text": "It closes when the flow tries to reverse.",
+      "sources": [
+        "t",
+        "p"
+      ],
+      "note": "Timing simplified; spring designs can close before reversal."
+    },
+    {
+      "text": "In a spring loaded disc valve, forward pressure pushes the disc away from its seat.",
+      "sources": [
+        "s",
+        "o"
+      ],
+      "note": "Pressure differential must exceed opposing forces."
+    },
+    {
+      "text": "The open passage lets fluid move around the disc.",
+      "sources": [
+        "o"
+      ],
+      "note": "Disc-type geometry."
+    },
+    {
+      "text": "The spring is compressed.",
+      "sources": [
+        "s"
+      ],
+      "note": "Spring-loaded axial disc design."
+    },
+    {
+      "text": "When the pressure difference falls, the spring moves the disc back onto its seat.",
+      "sources": [
+        "p"
+      ],
+      "note": "Differential pressure falls below closing threshold."
+    },
+    {
+      "text": "This helps prevent reverse flow.",
+      "sources": [
+        "g",
+        "p"
+      ],
+      "note": "Intended function, no absolute guarantee."
+    }
+  ]
+}
