@@ -1,0 +1,44 @@
+name: Immediate approved Shorts release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/immediate-release-20261214.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: metricfoundry-publish
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16707931111'
+          run-id: 49189957455
+          github-token: ${{ github.token }}
+          path: reviewed-media
+      - name: Immediate release of approved existing IDs and new reviewed candidate
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+        run: python3 production/immediate_release_20261214.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: immediate-release-evidence
+          path: immediate-release-evidence/
+          if-no-files-found: warn
+      - name: Record verified outcomes
+        if: always()
+        run: |
+          git config user.name metricfoundry-publisher
+          git config user.email metricfoundry-publisher@users.noreply.github.com
+          git add production/editorial-queue.json
+          git diff --cached --quiet || (git commit -m "Record verified immediate release outcomes" && git pull --rebase origin main && git push origin HEAD:main)

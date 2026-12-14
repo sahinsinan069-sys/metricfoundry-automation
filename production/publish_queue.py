@@ -103,10 +103,12 @@ if matches or item["title"] in existing:
     Path("publication-result.json").write_text(json.dumps({"topic":ident,"youtube_id":vid,"requested_slot":status.get("publishAt"),"status":status},indent=2))
     print("Existing upload reconciled",vid)
     sys.exit(0)
-slot=next((x for x in next_slots() if x not in occupied),None)
-assert slot,"No free publication slot"
-assert slot in next_slots(),"Invalid or stale slot"
-assert slot not in occupied,"Slot occupied"
+immediate=os.environ.get("PUBLISH_IMMEDIATELY")=="true"
+slot=None if immediate else next((x for x in next_slots() if x not in occupied),None)
+if not immediate:
+    assert slot,"No free publication slot"
+    assert slot in next_slots(),"Invalid or stale slot"
+    assert slot not in occupied,"Slot occupied"
 file=Path(os.environ["VIDEO_FILE"])
 assert file.is_file() and file.suffix==".mp4"
 # Reviewed bytes must match exactly; no post-review repair.
@@ -123,12 +125,17 @@ if report["warnings"]:
     item["quality_warnings"]=report["warnings"]
     Path("production/editorial-queue.json").write_text(json.dumps(q,indent=2)+"\n")
     raise RuntimeError("Automatic quality gate rejected video")
-meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts")+"\n\nmf_id:"+ident,"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"private","publishAt":slot,"selfDeclaredMadeForKids":False,"containsSyntheticMedia":item.get("contains_synthetic_media") is True}}
+meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts")+"\n\nmf_id:"+ident,"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"public" if immediate else "private","selfDeclaredMadeForKids":False,"containsSyntheticMedia":item.get("contains_synthetic_media") is True}}
+if not immediate: meta["status"]["publishAt"]=slot
 with request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(meta).encode(),{**headers,"Content-Type":"application/json","X-Upload-Content-Type":"video/mp4","X-Upload-Content-Length":str(file.stat().st_size)},"POST") as r:
     location=r.headers["Location"]
 with request(location,file.read_bytes(),{**headers,"Content-Type":"video/mp4"},"PUT") as r:
     result=json.load(r)
 verified=read(base+"videos?"+p.urlencode(dict(part="status",id=result["id"])),headers=headers)["items"][0]
 Path("publication-result.json").write_text(json.dumps({"topic":ident,"youtube_id":result["id"],"requested_slot":slot,"status":verified["status"]},indent=2))
-assert verified["status"].get("publishAt")==slot,"Scheduling not confirmed"
-print("SCHEDULE VERIFIED",result["id"],verified["status"]["publishAt"])
+if immediate:
+    assert verified["status"].get("privacyStatus")=="public","Public visibility not confirmed"
+    print("PUBLIC VERIFIED",result["id"])
+else:
+    assert verified["status"].get("publishAt")==slot,"Scheduling not confirmed"
+    print("SCHEDULE VERIFIED",result["id"],verified["status"]["publishAt"])
