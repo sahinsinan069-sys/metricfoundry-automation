@@ -149,9 +149,9 @@
       "id": "disc-brakes",
       "title": "How Disc Brakes Work",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "audiovisual_review_pass",
       "renderer": "render_disc_brakes.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828209+00:00",
       "previous_candidate": {
@@ -160,7 +160,24 @@
         "reason": "visual and narration license review: superseded, never publish"
       },
       "run_id": 49187855282,
-      "artifact_id": 16706264602
+      "artifact_id": 16706264602,
+      "reviewed_video_sha256": "4603b99f79c4936d91328c61e66332c5fe9974358152a25886260821077bed4b",
+      "review_evidence": {
+        "scope": "AI-assisted editorial review; sampled frames, technical measurements, actual ASR, source cross-check and declared asset provenance; not human listening or full V4 signed gate",
+        "render_run": 49187855282,
+        "speech_run": 49188402848,
+        "speech_artifact": 16706084802,
+        "word_error_rate": 0.017543859649122806,
+        "asr_note": "ASR rendered 'and' as 'had' in the disc and pads sentence; context and original captions preserve meaning; no critical term mismatch.",
+        "source_urls": [
+          "https://www.akebono-brake.com/english/product_technology/product/automotive/disc/",
+          "https://mechanics.ju.se/MachineElements/brakes-clutches.html"
+        ],
+        "visual_sample_count": 8,
+        "voice_dataset": "LJ Speech public-domain, Piper model card inspected",
+        "synthetic_disclosure": true
+      },
+      "contains_synthetic_media": true
     },
     {
       "id": "differential-gears",
@@ -168,7 +185,7 @@
       "format": "short",
       "status": "rendered_technical_qc_pass",
       "renderer": "render_differential_gears.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828224+00:00",
       "previous_candidate": {
@@ -177,15 +194,16 @@
         "reason": "visual and narration license review: superseded, never publish"
       },
       "run_id": 49187855282,
-      "artifact_id": 16706823267
+      "artifact_id": 16706823267,
+      "editorial_hold": "ASR recognized critical word torque as talk; independent recheck or re-render required."
     },
     {
       "id": "hydraulic-accumulators",
       "title": "How Hydraulic Accumulators Work",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "audiovisual_review_pass",
       "renderer": "render_hydraulic_accumulators.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828227+00:00",
       "previous_candidate": {
@@ -194,7 +212,24 @@
         "reason": "visual and narration license review: superseded, never publish"
       },
       "run_id": 49187855282,
-      "artifact_id": 16707181563
+      "artifact_id": 16707181563,
+      "reviewed_video_sha256": "4ca1924f56bb160add82cc9a7bbf5556dc76b66e9f4cace476af4ccae5be7555",
+      "review_evidence": {
+        "scope": "AI-assisted editorial review; sampled frames, technical measurements, actual ASR, source cross-check and declared asset provenance; not human listening or full V4 signed gate",
+        "render_run": 49187855282,
+        "speech_run": 49188402848,
+        "speech_artifact": 16707102690,
+        "word_error_rate": 0,
+        "asr_note": "All words matched.",
+        "source_urls": [
+          "https://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/",
+          "https://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/"
+        ],
+        "visual_sample_count": 8,
+        "voice_dataset": "LJ Speech public-domain, Piper model card inspected",
+        "synthetic_disclosure": true
+      },
+      "contains_synthetic_media": true
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"

@@ -115,7 +115,7 @@ if report["warnings"]:
     item["quality_warnings"]=report["warnings"]
     Path("production/editorial-queue.json").write_text(json.dumps(q,indent=2)+"\n")
     raise RuntimeError("Automatic quality gate rejected video")
-meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts")+"\n\nmf_id:"+ident,"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"private","publishAt":slot,"selfDeclaredMadeForKids":False}}
+meta={"snippet":{"title":item["title"],"description":item.get("description","METRICFOUNDRY — Engineering Behind Everything. #Engineering #Shorts")+"\n\nmf_id:"+ident,"categoryId":"28","defaultLanguage":"en"},"status":{"privacyStatus":"private","publishAt":slot,"selfDeclaredMadeForKids":False,"containsSyntheticMedia":item.get("contains_synthetic_media") is True}}
 with request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",json.dumps(meta).encode(),{**headers,"Content-Type":"application/json","X-Upload-Content-Type":"video/mp4","X-Upload-Content-Length":str(file.stat().st_size)},"POST") as r:
     location=r.headers["Location"]
 with request(location,file.read_bytes(),{**headers,"Content-Type":"video/mp4"},"PUT") as r:

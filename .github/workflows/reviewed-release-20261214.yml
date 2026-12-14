@@ -1,0 +1,40 @@
+name: Reviewed Shorts release 2026-12-14
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/reviewed-release-20261214.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: metricfoundry-publish
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install technical QA tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16706264602,16707181563'
+          run-id: 49187855282
+          github-token: ${{ github.token }}
+          path: reviewed-media
+      - name: Publish only explicitly reviewed, hash-pinned candidates
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+        run: |
+          python3 production/release_reviewed_20261214.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewed-release-evidence
+          path: release-evidence/
+          if-no-files-found: warn
+          retention-days: 30
