@@ -22,7 +22,7 @@
       "id": "bearings",
       "title": "How Jet Engine Bearings Survive",
       "youtube_id": "at8Da9_mMVs",
-      "status": "public_user_confirmed"
+      "status": "public_verified"
     },
     {
       "id": "turbocharger",
@@ -52,8 +52,7 @@
       ],
       "run_id": 47792798679,
       "artifact_id": 16047816901,
-      "youtube_id": "dBmkyTR66Z8",
-      "publish_at": "2026-12-08T11:00:00Z"
+      "youtube_id": "dBmkyTR66Z8"
     },
     {
       "id": "electric-motors",
@@ -67,8 +66,7 @@
       ],
       "run_id": 47793029528,
       "artifact_id": 16047962302,
-      "youtube_id": "yr7ed21i1Ys",
-      "publish_at": "2026-12-08T16:00:00Z"
+      "youtube_id": "yr7ed21i1Ys"
     },
     {
       "id": "jet-engine-long",
@@ -80,7 +78,7 @@
         480,
         720
       ],
-      "description": "METRICFOUNDRY — Original engineering explainer.\nSources:\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/brayton-cycle/\nhttps://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx\nhttps://app.prattwhitney.com/2012-10-26-Pratt-Whitney-Completes-First-PurePower-R-PW1100G-JM-Engine-for-Airbus-A320neo-Family-of-Aircraft\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/compressor-turbine-matching/\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/nozzles/\nSynthetic narration using Piper LJSpeech. Conceptual schematics, not maintenance instructions.",
+      "description": "METRICFOUNDRY \u2014 Original engineering explainer.\nSources:\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/brayton-cycle/\nhttps://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx\nhttps://app.prattwhitney.com/2012-10-26-Pratt-Whitney-Completes-First-PurePower-R-PW1100G-JM-Engine-for-Airbus-A320neo-Family-of-Aircraft\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/compressor-turbine-matching/\nhttps://www.nasa.gov/aeronautics/aeronautics-stem/bga/nozzles/\nSynthetic narration using Piper LJSpeech. Conceptual schematics, not maintenance instructions.",
       "superseded_candidates": [
         {
           "artifact_id": 16711611298,
@@ -103,8 +101,7 @@
       "renderer": "render_five_axis.py",
       "run_id": 47799328151,
       "artifact_id": 16051105195,
-      "youtube_id": "rSi0eHKRr90",
-      "publish_at": "2026-12-09T11:00:00Z"
+      "youtube_id": "rSi0eHKRr90"
     },
     {
       "id": "aircraft-tires",
@@ -115,8 +112,7 @@
       "run_id": 48345240820,
       "artifact_id": 16305387182,
       "updated_at": "2026-12-09T16:10:36.105543+00:00",
-      "youtube_id": "odS8TAEzEbI",
-      "publish_at": "2026-12-09T20:00:00Z"
+      "youtube_id": "odS8TAEzEbI"
     },
     {
       "id": "hydraulic-cylinder",
@@ -128,8 +124,7 @@
       "run_id": 48518769485,
       "artifact_id": 16391592579,
       "updated_at": "2026-12-10T09:52:36.806276+00:00",
-      "youtube_id": "V3SN1sjr3sY",
-      "publish_at": "2026-12-10T16:00:00Z"
+      "youtube_id": "V3SN1sjr3sY"
     },
     {
       "id": "heat-exchanger",
@@ -141,8 +136,7 @@
       "run_id": 48518769485,
       "artifact_id": 16388479199,
       "updated_at": "2026-12-10T09:52:36.806292+00:00",
-      "youtube_id": "nMiZZERKJBM",
-      "publish_at": "2026-12-10T20:00:00Z"
+      "youtube_id": "nMiZZERKJBM"
     },
     {
       "id": "planetary-gears",
@@ -154,8 +148,7 @@
       "run_id": 48518769485,
       "artifact_id": 16390442905,
       "updated_at": "2026-12-10T09:52:36.806295+00:00",
-      "youtube_id": "ihDFu3Fu0R8",
-      "publish_at": "2026-12-11T11:00:00Z"
+      "youtube_id": "ihDFu3Fu0R8"
     },
     {
       "id": "centrifugal-pump",
@@ -167,16 +160,15 @@
       "run_id": 48591351582,
       "artifact_id": 16424873828,
       "updated_at": "2026-12-10T16:21:09.825603+00:00",
-      "youtube_id": "bzrWifMtOGo",
-      "publish_at": "2026-12-11T16:00:00Z"
+      "youtube_id": "bzrWifMtOGo"
     },
     {
       "id": "disc-brakes",
       "title": "How Disc Brakes Work",
       "format": "short",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "renderer": "render_disc_brakes.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828209+00:00",
       "previous_candidate": {
@@ -203,8 +195,7 @@
         "synthetic_disclosure": true
       },
       "contains_synthetic_media": true,
-      "youtube_id": "Hq2fup7nYME",
-      "publish_at": "2026-12-14T11:00:00Z"
+      "youtube_id": "Hq2fup7nYME"
     },
     {
       "id": "differential-gears",
@@ -212,7 +203,7 @@
       "format": "short",
       "status": "public_verified",
       "renderer": "render_differential_gears.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 3,
       "updated_at": "2026-12-14T01:12:17.939028+00:00",
       "superseded_candidates": [
@@ -246,16 +237,15 @@
         "voice_dataset": "LJ Speech public-domain; Piper model card inspected",
         "synthetic_disclosure": true
       },
-      "youtube_id": "QwaK7bAGRsE",
-      "publish_at": null
+      "youtube_id": "QwaK7bAGRsE"
     },
     {
       "id": "hydraulic-accumulators",
       "title": "How Hydraulic Accumulators Work",
       "format": "short",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "renderer": "render_hydraulic_accumulators.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828227+00:00",
       "previous_candidate": {
@@ -282,8 +272,7 @@
         "synthetic_disclosure": true
       },
       "contains_synthetic_media": true,
-      "youtube_id": "5LKtuLhui-8",
-      "publish_at": "2026-12-14T11:00:00Z"
+      "youtube_id": "5LKtuLhui-8"
     },
     {
       "id": "rack-pinion-steering",
@@ -291,7 +280,7 @@
       "format": "short",
       "status": "public_verified",
       "renderer": "render_rack_pinion_steering.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thyssenkrupp-automotive-technology.com/en/stories/steering-gear-past-present-future\nhttps://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thyssenkrupp-automotive-technology.com/en/stories/steering-gear-past-present-future\nhttps://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
       "updated_at": "2026-12-14T01:28:19.256593+00:00",
       "superseded_candidates": [
@@ -319,8 +308,7 @@
         ],
         "synthetic_disclosure": true
       },
-      "youtube_id": "DGLBniVvl8o",
-      "publish_at": null
+      "youtube_id": "DGLBniVvl8o"
     },
     {
       "id": "ball-screws",
@@ -328,7 +316,7 @@
       "format": "short",
       "status": "public_verified",
       "renderer": "render_ball_screws.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thk.com/eu/en/products/ball_screw/\nhttps://archive.nptel.ac.in/content/storage2/courses/112103174/module4/lec4/2.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thk.com/eu/en/products/ball_screw/\nhttps://archive.nptel.ac.in/content/storage2/courses/112103174/module4/lec4/2.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
       "updated_at": "2026-12-14T01:28:19.256608+00:00",
       "superseded_candidates": [
@@ -356,8 +344,7 @@
         ],
         "synthetic_disclosure": true
       },
-      "youtube_id": "GHpCd2rGJF0",
-      "publish_at": null
+      "youtube_id": "GHpCd2rGJF0"
     },
     {
       "id": "solenoid-valves",
@@ -365,7 +352,7 @@
       "format": "short",
       "status": "public_verified",
       "renderer": "render_solenoid_valves.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.burkert.com/en/service-support/knowledge-center/glossary/Valves-direct-acting\nhttps://emersonexchange365.com/community-hubs/fluid-control-pneumatics/b/fluid-control-pneumatics-blog/posts/differences-between-direct-acting-and-pilot-operated-solenoid-valves\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.burkert.com/en/service-support/knowledge-center/glossary/Valves-direct-acting\nhttps://emersonexchange365.com/community-hubs/fluid-control-pneumatics/b/fluid-control-pneumatics-blog/posts/differences-between-direct-acting-and-pilot-operated-solenoid-valves\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 1,
       "run_id": 49191197118,
       "artifact_id": 16708358325,
@@ -386,8 +373,7 @@
         ],
         "synthetic_disclosure": true
       },
-      "youtube_id": "5athzQpL4Us",
-      "publish_at": null
+      "youtube_id": "5athzQpL4Us"
     },
     {
       "id": "worm-gears",
@@ -395,7 +381,7 @@
       "format": "short",
       "status": "audiovisual_review_pass",
       "renderer": "render_worm_gears.py",
-      "description": "METRICFOUNDRY — Original conceptual engineering schematic.\nSources:\nhttps://gearsolutions.com/departments/tooth-tips/understanding-worms-and-worm-wheels/\nhttps://qtcgears.com/resources/technical-information/worm-gears\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY \u2014 Original conceptual engineering schematic.\nSources:\nhttps://gearsolutions.com/departments/tooth-tips/understanding-worms-and-worm-wheels/\nhttps://qtcgears.com/resources/technical-information/worm-gears\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 3,
       "updated_at": "2026-12-14T02:28:39.480754+00:00",
       "superseded_candidates": [
@@ -438,7 +424,7 @@
       "format": "short",
       "status": "audiovisual_review_pass",
       "renderer": "render_cam_followers.py",
-      "description": "METRICFOUNDRY — Original conceptual engineering schematic.\nSources:\nhttps://www.cs.cmu.edu/~rapidproto/mechanisms/chpt6.html\nhttps://www.roymech.co.uk/Useful_Tables/Cams_Springs/Cams.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY \u2014 Original conceptual engineering schematic.\nSources:\nhttps://www.cs.cmu.edu/~rapidproto/mechanisms/chpt6.html\nhttps://www.roymech.co.uk/Useful_Tables/Cams_Springs/Cams.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 3,
       "updated_at": "2026-12-14T02:28:39.480773+00:00",
       "superseded_candidates": [
@@ -478,9 +464,9 @@
       "id": "universal-joints",
       "title": "Why Universal Joints Change Output Speed",
       "format": "short",
-      "status": "scheduled_verified",
+      "status": "public_verified",
       "renderer": "render_universal_joints.py",
-      "description": "METRICFOUNDRY — Original conceptual engineering schematic.\nSources:\nhttps://mechanics.ju.se/MachineElements/couplings.html\nhttps://www.sdp-si.com/Catalogs/D757-Couplings-Universal-Joints3.php\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY \u2014 Original conceptual engineering schematic.\nSources:\nhttps://mechanics.ju.se/MachineElements/couplings.html\nhttps://www.sdp-si.com/Catalogs/D757-Couplings-Universal-Joints3.php\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
       "updated_at": "2026-12-14T02:24:47.150311+00:00",
       "superseded_candidates": [
@@ -510,8 +496,7 @@
         ],
         "synthetic_disclosure": true
       },
-      "youtube_id": "MUTqHjjL1lY",
-      "publish_at": "2026-12-14T16:00:00Z"
+      "youtube_id": "MUTqHjjL1lY"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
