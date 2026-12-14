@@ -128,6 +128,69 @@ def diagram(d,topic,i,t,p):
         else: d.line((230,516,310,516),fill=ORANGE,width=7)
         txt(d,105,635,"INLET",17);txt(d,435,635,"OUTLET",17)
         txt(d,270,683,"OPEN / COIL ON" if energized else "CLOSED / COIL OFF",20,ORANGE if energized else WHITE,True)
+    elif topic=="worm-gears":
+        txt(d,270,221,"CROSSED AXES • SIDE VIEW",18,CYAN)
+        cx,cy=270,485;radius=98
+        ang=t*.16
+        d.ellipse((cx-radius,cy-radius,cx+radius,cy+radius),fill="#42586a",outline=STEEL,width=4)
+        for j in range(32):
+            a=j*math.pi/16+ang
+            d.line((cx+radius*.94*math.cos(a),cy+radius*.94*math.sin(a),cx+(radius+8)*math.cos(a),cy+(radius+8)*math.sin(a)),fill=STEEL,width=7)
+        d.ellipse((cx-26,cy-26,cx+26,cy+26),fill=BG,outline=CYAN,width=4)
+        d.line((cx,cy,cx+68*math.cos(ang),cy+68*math.sin(ang)),fill=ORANGE,width=4)
+        d.rounded_rectangle((83,337,457,391),radius=14,fill="#41586b",outline=STEEL,width=4)
+        offset=int(t*55)%25
+        for x in range(68+offset,440,25):
+            if x>=83:d.line((x,387,x+17,341),fill=CYAN,width=5)
+        txt(d,270,307,"WORM / INPUT SHAFT",18)
+        txt(d,270,609,"WORM WHEEL / OUTPUT",18)
+        txt(d,270,660,"CONDITIONAL BACKDRIVE RESISTANCE" if i==3 else "SLOWER OUTPUT (ILLUSTRATIVE)",16,ORANGE)
+    elif topic=="cam-followers":
+        txt(d,270,220,"ECCENTRIC CAM • FLAT FOLLOWER",18,CYAN)
+        # A circular eccentric cam with a flat translating follower. Tangency
+        # remains exact for every angle, unlike an arbitrary moving lobe.
+        a=t*2;cx,cy=270,530
+        ex=cx+36*math.cos(a);ey=cy+36*math.sin(a);R=87
+        d.ellipse((ex-R,ey-R,ex+R,ey+R),fill="#42586a",outline=CYAN,width=5)
+        d.ellipse((cx-12,cy-12,cx+12,cy+12),fill=BG,outline=STEEL,width=3)
+        d.line((cx,cy,ex,ey),fill=ORANGE,width=4)
+        y=ey-R
+        d.rectangle((200,y-12,340,y),fill=ORANGE)
+        d.rectangle((261,295,279,y-12),fill=STEEL)
+        d.line((230,280,310,280),fill=STEEL,width=6)
+        spring=[(270,280)]
+        span=max(15,y-12-280)
+        for j in range(1,11): spring.append((248 if j%2 else 292,280+j*span/11))
+        spring.append((270,y-12));d.line(spring,fill=STEEL,width=3)
+        arrow(d,(390,420),(390,370 if math.cos(a)<0 else 470),ORANGE)
+        txt(d,270,255,"SPRING KEEPS CONTACT",17)
+        txt(d,270,671,"PROFILE CONTROLS LIFT",18)
+    elif topic=="universal-joints":
+        txt(d,270,224,"CONCEPTUAL CARDAN JOINT",20,CYAN)
+        angle=math.radians(28)
+        center=(270,392)
+        d.line((78,392,236,392),fill=STEEL,width=23)
+        end=(455,392-185*math.tan(angle))
+        d.line((304,374,*end),fill=STEEL,width=23)
+        d.line((230,392,250,362),fill=CYAN,width=9);d.line((230,392,250,422),fill=CYAN,width=9)
+        d.line((310,370,291,350),fill=ORANGE,width=9);d.line((310,370,291,409),fill=ORANGE,width=9)
+        d.line((250,362,291,409),fill=STEEL,width=9);d.line((250,422,291,350),fill=STEEL,width=9)
+        d.ellipse((261,378,279,396),fill=ORANGE)
+        txt(d,112,345,"INPUT",17,CYAN);txt(d,440,268,"OUTPUT",17,ORANGE)
+        txt(d,270,470,"SPEED RATIO DURING A TURN",17)
+        left,right=76,465;mid=565
+        d.line((left,mid,right,mid),fill=STEEL,width=2)
+        pts=[]
+        c=math.cos(angle)
+        for k in range(121):
+            phase=k*2*math.pi/120
+            ratio=c/(1-math.sin(angle)**2*math.cos(phase)**2)
+            pts.append((left+(right-left)*k/120,mid-(ratio-1)*190))
+        d.line(pts,fill=ORANGE,width=4)
+        phase=(t*2)%(2*math.pi);x=left+(right-left)*phase/(2*math.pi);ratio=c/(1-math.sin(angle)**2*math.cos(phase)**2);y=mid-(ratio-1)*190
+        d.ellipse((x-6,y-6,x+6,y+6),fill=CYAN)
+        txt(d,270,637,"CONSTANT INPUT / VARYING OUTPUT",16)
+        txt(d,270,680,"MATCHED DOUBLE JOINTS CAN CANCEL" if i==3 else "SINGLE JOINT AT AN ANGLE",15,ORANGE)
     elif topic=="hydraulic-accumulators":
         txt(d,270,225,"GAS / FLUID SEPARATOR",20,CYAN)
         top,bot=285,620

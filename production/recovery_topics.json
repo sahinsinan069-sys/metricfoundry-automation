@@ -192,6 +192,102 @@
           "excerpt": "a movable core (or plunger), spring and/or fulcrum lever are found inside the valve body"
         }
       ]
+    },
+    "worm-gears": {
+      "title": "How Worm Gears Turn a Drive Through a Right Angle",
+      "heading": "WORM GEARS",
+      "scenes": [
+        [
+          "TWO SHAFTS",
+          "A worm gear set transfers rotation between shafts that usually meet at a right angle."
+        ],
+        [
+          "SCREW AND WHEEL",
+          "The screw shaped worm engages the teeth of a mating worm wheel."
+        ],
+        [
+          "SPEED REDUCTION",
+          "As the worm turns, the wheel moves through successive teeth. This arrangement can provide a large speed reduction."
+        ],
+        [
+          "NOT ALWAYS LOCKED",
+          "Some worm gear sets resist being driven backward from the wheel. But self locking depends on geometry and friction, so it is not guaranteed."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://gearsolutions.com/departments/tooth-tips/understanding-worms-and-worm-wheels/",
+          "excerpt": "The unique features of worm gear pairs make them an excellent choice for right-angle gearboxes."
+        },
+        {
+          "url": "https://qtcgears.com/resources/technical-information/worm-gears",
+          "excerpt": "Self-locking is defined as the inability of worm wheels to drive the worms."
+        }
+      ]
+    },
+    "cam-followers": {
+      "title": "How a Cam and Follower Change Motion",
+      "heading": "CAM AND FOLLOWER",
+      "scenes": [
+        [
+          "ROTATING CAM",
+          "A cam uses a shaped rotating surface to control the movement of another part, called the follower."
+        ],
+        [
+          "RISE",
+          "As the larger part of the cam approaches, it lifts the follower along its guide."
+        ],
+        [
+          "RETURN",
+          "As the profile moves away, a spring can keep the follower in contact with the cam."
+        ],
+        [
+          "TIMING",
+          "The shape of the cam determines the follower movement during each revolution. Designers can use different profiles to control when a mechanism rises, pauses, and returns."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt6.html",
+          "excerpt": "gives a predetermined specified motion to another element called the follower"
+        },
+        {
+          "url": "https://www.roymech.co.uk/Useful_Tables/Cams_Springs/Cams.html",
+          "excerpt": "A cam and follower mechanism converts rotary or reciprocating motion into a prescribed follower movement."
+        }
+      ]
+    },
+    "universal-joints": {
+      "title": "Why Universal Joints Change Output Speed",
+      "heading": "UNIVERSAL JOINT",
+      "scenes": [
+        [
+          "ANGLED SHAFTS",
+          "A universal joint transfers rotation between shafts whose axes meet at an angle."
+        ],
+        [
+          "CROSS AND YOKES",
+          "A cross connects the two fork shaped yokes, allowing the shafts to rotate while angled."
+        ],
+        [
+          "SPEED VARIATION",
+          "Even when the input rotates steadily, a single angled joint causes the output speed to rise and fall during a revolution."
+        ],
+        [
+          "DOUBLE JOINT",
+          "Two correctly arranged joints can cancel this variation at the final output. Matching shaft angles and correct phasing are important."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://mechanics.ju.se/MachineElements/couplings.html",
+          "excerpt": "When the shafts meet at an angle, the classical coupling is the Hooke joint"
+        },
+        {
+          "url": "https://www.sdp-si.com/Catalogs/D757-Couplings-Universal-Joints3.php",
+          "excerpt": "the velocity variation induced by one joint can be made to cancel that of the other"
+        }
+      ]
     }
   }
 }
