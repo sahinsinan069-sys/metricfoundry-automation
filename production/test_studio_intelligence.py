@@ -14,3 +14,7 @@ class IntelligenceTests(unittest.TestCase):
         self.assertEqual(learn([r])[0]["decision"],"insufficient_data")
         self.assertEqual(learn([r]*5)[0]["samples"],1)
         self.assertEqual(learn([dict(r,video_id=str(i),age_hours=80) for i in range(5)])[0]["decision"],"candidate_for_controlled_test")
+
+    def test_null_metrics_do_not_become_zero_or_crash(self):
+        r={"video_id":"x","age_hours":72,"engaged_views":None,"average_view_percentage":None}
+        self.assertEqual(learn([r,dict(r,age_hours=None)]),[])

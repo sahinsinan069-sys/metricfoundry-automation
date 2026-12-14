@@ -19,7 +19,9 @@ def learn(rows):
     groups={}
     seen=set()
     for r in rows:
-        if not 72<=r.get("age_hours",0)<=96 or r.get("engaged_views",0)<100: continue
+        age,engaged=r.get("age_hours"),r.get("engaged_views")
+        if type(age) not in (int,float) or type(engaged) not in (int,float): continue
+        if not math.isfinite(age) or not math.isfinite(engaged) or not 72<=age<=96 or engaged<100: continue
         video_id=r.get("video_id")
         if not video_id or (r["channel"],video_id) in seen: continue
         retention=r.get("average_view_percentage")

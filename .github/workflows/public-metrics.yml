@@ -1,0 +1,29 @@
+name: Public performance snapshots
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/public-metrics.yml','production/public_metrics_snapshot.py']
+  schedule:
+    - cron: '40 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Read public video counters only
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+        run: python3 production/public_metrics_snapshot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-metrics-${{ github.run_id }}
+          path: public-metrics.json
+          if-no-files-found: error
+          retention-days: 90
