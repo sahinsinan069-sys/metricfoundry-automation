@@ -234,7 +234,9 @@ def diagram(d,topic,i,t,p):
         txt(d,270,675,"SCHEMATIC • NOT TO SCALE",17)
     elif topic=="ratchet-mechanisms":
         txt(d,270,220,"DRIVE AND HOLDING PAWLS",18,CYAN)
-        cycle=t%2.4; step=math.floor(t/2.4)
+        cycle=t%2.4;step=math.floor(t/2.4)
+        if i==1: cycle=1.2*p;step=0
+        elif i==2: cycle=1.2+1.2*p;step=0
         a=(step+min(1,cycle/1.2))*math.pi/6
         cx,cy=270,510;pts=[]
         for k in range(12):
@@ -251,6 +253,7 @@ def diagram(d,topic,i,t,p):
         d.polygon([(px-11,py-9),(px+12,py-9),(tx,ty)],fill=ORANGE)
         d.polygon([(408,520),(408,547),(cx+105,cy+16)],fill=CYAN)
         txt(d,270,285,"DRIVING LEVER / PAWL",17,ORANGE,True)
+        txt(d,270,320,"DRIVE STROKE" if i==1 else "WHEEL HELD / LEVER RETURNS" if i==2 else "STEP-BY-STEP MOTION",16,CYAN)
         txt(d,270,660,"HOLDING PAWL LIMITS REVERSE MOTION",16,CYAN)
     elif topic=="geneva-drive":
         txt(d,270,220,"EXTERNAL FOUR-SLOT GENEVA",18,CYAN)
@@ -259,6 +262,10 @@ def diagram(d,topic,i,t,p):
         x1,x2,y=145,345,470;cd=x2-x1;rad=cd/math.sqrt(2)
         phase=(t*1.7+math.pi)%(2*math.pi)-math.pi
         rev=math.floor((t*1.7+math.pi)/(2*math.pi))
+        # Keep each teaching scene synchronized with the narrated event.
+        if i==1: phase=-math.pi/4-.35+.35*p;rev=0
+        elif i==2: phase=-math.pi/4+(math.pi/2)*p;rev=0
+        elif i==3: phase=math.pi/4+.02+(math.pi-math.pi/4-.04)*p;rev=0
         clamp=max(-math.pi/4,min(math.pi/4,phase))
         bearing=math.atan2(rad*math.sin(clamp),rad*math.cos(clamp)-cd)
         if bearing<0:bearing+=2*math.pi

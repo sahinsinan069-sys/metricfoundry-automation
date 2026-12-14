@@ -506,37 +506,65 @@
       "id": "check-valves",
       "title": "How a Check Valve Stops Reverse Flow",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "audiovisual_review_pass",
       "renderer": "render_check_valves.py",
       "description": "METRICFOUNDRY — Original conceptual schematic.\nSources:\nhttps://www.grundfos.com/uk/learn/research-and-insights/non-return-valve\nhttps://www.spiraxsarco.com/learn-about-steam/pipeline-ancillaries/check-valves?sc_lang=en-GB\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 1,
       "run_id": 49375977565,
       "artifact_id": 16800863803,
-      "updated_at": "2026-12-14T19:44:58.238971+00:00"
+      "updated_at": "2026-12-14T19:44:58.238971+00:00",
+      "reviewed_video_sha256": "62baef96801655f1c7f89f8c3dd91463c19aaa5eaa68344d6699a3bae7666906",
+      "contains_synthetic_media": true,
+      "review_evidence": {
+        "scope": "AI-assisted review of eight actual frames and independent ASR, technical and source checks; no human listening or signed V4 ALLOW",
+        "render_run": 49375977565,
+        "speech_run": 49375977565,
+        "speech_artifact": 16800863803,
+        "reference_words": 64,
+        "word_error_rate": 0.0625,
+        "asr_note": "Four differences disc/disk are spelling variants, no meaning change",
+        "visual_sample_count": 8,
+        "subtitle_readability": "PASS",
+        "source_urls": [
+          "https://www.grundfos.com/uk/learn/research-and-insights/non-return-valve",
+          "https://www.spiraxsarco.com/learn-about-steam/pipeline-ancillaries/check-valves?sc_lang=en-GB"
+        ],
+        "synthetic_disclosure": true
+      }
     },
     {
       "id": "ratchet-mechanisms",
       "title": "How a Ratchet and Pawl Control Motion",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_ratchet_mechanisms.py",
       "description": "METRICFOUNDRY — Original conceptual schematic.\nSources:\nhttps://www.cs.cmu.edu/~rapidproto/mechanisms/examples.html\nhttps://www.roymech.co.uk/Useful_Tables/Cams_Springs/Mechanism.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 1,
-      "run_id": 49375977565,
-      "artifact_id": 16801102998,
-      "updated_at": "2026-12-14T19:44:58.238988+00:00"
+      "updated_at": "2026-12-14T19:44:58.238988+00:00",
+      "superseded_candidates": [
+        {
+          "artifact_id": 16801102998,
+          "run_id": 49375977565,
+          "reason": "Return-stroke scene must show stationary wheel and holding pawl; ASR pawl/pole requires visual terminology cue"
+        }
+      ]
     },
     {
       "id": "geneva-drive",
       "title": "How a Geneva Drive Creates Intermittent Motion",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_geneva_drive.py",
       "description": "METRICFOUNDRY — Original conceptual schematic.\nSources:\nhttps://www.cs.cmu.edu/~rapidproto/mechanisms/chpt8.html\nhttps://www.roymech.co.uk/Useful_Tables/Cams_Springs/Mechanism.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 1,
-      "run_id": 49375977565,
-      "artifact_id": 16800514643,
-      "updated_at": "2026-12-14T19:44:58.238991+00:00"
+      "updated_at": "2026-12-14T19:44:58.238991+00:00",
+      "superseded_candidates": [
+        {
+          "artifact_id": 16800514643,
+          "run_id": 49375977565,
+          "reason": "Indexing and dwell labels disagree with narration phase; synchronize actual animation to scene"
+        }
+      ]
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
