@@ -151,7 +151,7 @@
       "format": "short",
       "status": "scheduled_verified",
       "renderer": "render_disc_brakes.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828209+00:00",
       "previous_candidate": {
@@ -187,7 +187,7 @@
       "format": "short",
       "status": "audiovisual_review_pass",
       "renderer": "render_differential_gears.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 3,
       "updated_at": "2026-12-14T01:12:17.939028+00:00",
       "superseded_candidates": [
@@ -228,7 +228,7 @@
       "format": "short",
       "status": "scheduled_verified",
       "renderer": "render_hydraulic_accumulators.py",
-      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828227+00:00",
       "previous_candidate": {
