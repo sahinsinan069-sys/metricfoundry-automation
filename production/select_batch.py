@@ -1,4 +1,4 @@
-import json, pathlib, os
+import json, pathlib, os, re
 q=json.loads(pathlib.Path("production/editorial-queue.json").read_text())
 seen=set()
 items=[]
@@ -12,7 +12,7 @@ for item in q["items"]:
     if not (item["status"]=="planned" or (item["status"]=="render_failed" and item.get("render_attempts",1)<3)):
         continue
     script=item.get("renderer","")
-    if not script or pathlib.Path(script).name!=script or not script.startswith("render_") or not script.endswith(".py"):
+    if not script or pathlib.Path(script).name!=script or not re.fullmatch(r"render_[a-z0-9_]+\.py",script):
         continue
     if not (pathlib.Path("production")/script).is_file():
         continue

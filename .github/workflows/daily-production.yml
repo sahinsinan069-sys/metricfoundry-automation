@@ -46,21 +46,55 @@ jobs:
         with:
           python-version: '3.12'
       - name: Enforce zero-cost provider policy
+        env:
+          TOPIC: ${{ matrix.topic }}
         run: |
           python3 production/provider_router.py local_ffmpeg
-          python3 production/provider_router.py local_kokoro
+          case "$TOPIC" in
+            disc-brakes|differential-gears|hydraulic-accumulators)
+              python3 production/provider_router.py local_piper
+              python3 production/provider_router.py local_whisper
+              ;;
+            *) python3 production/provider_router.py local_kokoro ;;
+          esac
       - name: Install speech dependencies
+        env:
+          TOPIC: ${{ matrix.topic }}
         run: |
           sudo apt-get update
           sudo apt-get install -y espeak-ng ffmpeg
           python -m venv /tmp/metric-venv
-          /tmp/metric-venv/bin/pip install 'kokoro-onnx==0.4.9' soundfile pillow
+          case "$TOPIC" in
+            disc-brakes|differential-gears|hydraulic-accumulators)
+              /tmp/metric-venv/bin/pip install 'piper-tts==1.3.0' 'faster-whisper==1.2.1' soundfile pillow numpy
+              ;;
+            *) /tmp/metric-venv/bin/pip install 'kokoro-onnx==0.4.9' soundfile pillow ;;
+          esac
       - name: Generate narration
+        env:
+          TOPIC: ${{ matrix.topic }}
+          SCRIPT: ${{ matrix.script }}
         run: |
           mkdir -p output
-          curl --fail --location --retry 3 -o /tmp/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
-          curl --fail --location --retry 3 -o /tmp/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-          /tmp/metric-venv/bin/python production/${{ matrix.script }}
+          case "$TOPIC" in
+            disc-brakes|differential-gears|hydraulic-accumulators)
+              mkdir -p /tmp/mf-piper
+              BASE=https://huggingface.co/rhasspy/piper-voices/resolve/9f967d15e9ccdf43078586d1476ee70f314401bd/en/en_US/ljspeech/high
+              for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json MODEL_CARD; do
+                curl --fail --location --retry 3 "$BASE/$f" -o "/tmp/mf-piper/$f"
+              done
+              grep -qi 'License: public domain' /tmp/mf-piper/MODEL_CARD
+              grep -qi 'Trained from scratch' /tmp/mf-piper/MODEL_CARD
+              ;;
+            *)
+              curl --fail --location --retry 3 -o /tmp/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+              curl --fail --location --retry 3 -o /tmp/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+              ;;
+          esac
+          /tmp/metric-venv/bin/python "production/$SCRIPT"
+      - name: Independently transcribe rendered MP4
+        if: contains(fromJSON('["disc-brakes","differential-gears","hydraulic-accumulators"]'), matrix.topic)
+        run: /tmp/metric-venv/bin/python production/recovery_asr.py
       - name: Audio and video diagnostics
         run: python3 production/quality_check.py
       - id: video_artifact
@@ -78,7 +112,7 @@ jobs:
           OUTCOME: ${{ steps.video_artifact.outcome }}
         run: |
           mkdir -p result
-          python3 -c 'import json,os; print(json.dumps(dict(id=os.environ["TOPIC"],outcome=os.environ["OUTCOME"],run_id=int(os.environ["GITHUB_RUN_ID"]),artifact_id=int(os.environ["ARTIFACT_ID"]) if os.environ["ARTIFACT_ID"] else None)))' > result/result.json
+          python3 -c 'import json,os; print(json.dumps(dict(id=os.environ["TOPIC"],outcome=os.environ["OUTCOME"],run_id=int(os.environ["GITHUB_RUN_ID"]),artifact_id=int(os.environ["ARTIFACT_ID"]) if os.environ["ARTIFACT_ID"] else None,technical_pass=__import__("pathlib").Path("output/technical_report.json").is_file() and json.load(open("output/technical_report.json")).get("passed") is True)))' > result/result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

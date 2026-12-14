@@ -1,10 +1,10 @@
 """Original engineering schematics + local Kokoro narration. Output is NOT an editorial approval."""
-import json, math, subprocess
+import json, math, subprocess, io, wave, hashlib
 from pathlib import Path
 import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
-from kokoro_onnx import Kokoro
+from piper import PiperVoice
 
 W,H=540,960
 BG="#101c29"; WHITE="#eff6ff"; CYAN="#51dce9"; STEEL="#aabccc"; ORANGE="#ffae57"
@@ -30,7 +30,7 @@ def diagram(d,topic,i,t,p):
         txt(d,270,482,"CALIPER • SIDE SECTION",18,CYAN)
         d.rounded_rectangle((95,510,445,655),radius=25,outline=STEEL,width=7)
         d.rectangle((258,520,282,665),fill=ORANGE if i==3 else STEEL)
-        shift=19*min(1,p*3) if i>=1 else 0
+        shift=28*min(1,p*3) if i==1 else 28 if i>=2 else 0
         d.rectangle((205+shift,540,230+shift,625),fill=ORANGE)
         d.rectangle((310-shift,540,335-shift,625),fill=ORANGE)
         arrow(d,(137,583),(200+shift,583));arrow(d,(403,583),(340-shift,583))
@@ -39,14 +39,20 @@ def diagram(d,topic,i,t,p):
         txt(d,270,225,"AXLE SPEED SCHEMATIC",20,CYAN)
         d.line((110,430,430,430),fill=STEEL,width=15)
         d.ellipse((207,367,333,493),outline=CYAN,width=6)
+        # Schematic bevel gear teeth and carrier: conceptual, not a kinematic simulation.
+        for x,y in ((238,430),(302,430),(270,397),(270,463)):
+            d.ellipse((x-19,y-19,x+19,y+19),fill=BG,outline=STEEL,width=3)
+            for j in range(8):
+                a=j*math.pi/4+t*(1 if i==1 else 2)
+                d.line((x+12*math.cos(a),y+12*math.sin(a),x+19*math.cos(a),y+19*math.sin(a)),fill=STEEL,width=3)
         d.line((270,300,270,365),fill=STEEL,width=14)
         txt(d,270,283,"INPUT / CARRIER",18)
-        speeds=(1,1) if i<2 else (.65,1.35)
+        speeds=(1,1) if i==1 else (.65,1.35)
         for x,speed in zip((110,430),speeds):
             d.rounded_rectangle((x-42,365,x+42,495),radius=18,fill="#35495c",outline=STEEL,width=4)
             for j in range(5):
                 yy=373+((j*25+t*80*speed)%105);d.line((x-32,yy,x+32,yy),fill=CYAN,width=4)
-            txt(d,x,520,"SAME" if i<2 else ("SLOWER" if x==110 else "FASTER"),18,WHITE,True)
+            txt(d,x,520,"SAME" if i==1 else ("SLOWER" if x==110 else "FASTER"),18,WHITE,True)
             arrow(d,(x,610),(x,610-65*speed))
         txt(d,270,560,"GEARSET",19,CYAN,True)
         if i==3: txt(d,270,670,"LOW GRIP CAN LIMIT DRIVE",19,ORANGE)
@@ -61,8 +67,8 @@ def diagram(d,topic,i,t,p):
         txt(d,270,(top+level)/2,"NITROGEN",20,WHITE,True)
         txt(d,270,(level+bot-35)/2,"FLUID",20,WHITE,True)
         d.line((270,bot-20,270,665),fill=CYAN,width=16)
-        if i==1: arrow(d,(270,680),(270,630))
-        elif i==2: arrow(d,(270,630),(270,680))
+        if i==1: arrow(d,(420,665),(420,590));txt(d,420,690,"IN",18,CYAN)
+        elif i==2: arrow(d,(420,590),(420,665));txt(d,420,690,"OUT",18,CYAN)
         else: txt(d,270,690,"HYDRAULIC CIRCUIT",18)
 def stamp(t):
     ms=round(t*1000);return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}"
@@ -76,10 +82,16 @@ def wrap(d,s,n=24):
 def render(topic):
     catalog=json.loads(Path(__file__).with_name("recovery_topics.json").read_text())
     data=catalog["topics"][topic];out=Path("output");out.mkdir(exist_ok=True)
-    model=Kokoro("/tmp/kokoro.onnx","/tmp/voices.bin")
+    model_path=Path("/tmp/mf-piper/en_US-ljspeech-high.onnx")
+    model=PiperVoice.load(str(model_path))
     parts=[];cues=[];ends=[];total=0;rate=None
     for title,sentence in data["scenes"]:
-        audio,sr=model.create(sentence,voice="am_michael",speed=1.0,lang="en-us")
+        buf=io.BytesIO()
+        with wave.open(buf,"wb") as wav: model.synthesize_wav(sentence,wav)
+        buf.seek(0);audio,sr=sf.read(buf,dtype="float32")
+        peak=float(np.max(np.abs(audio)))
+        if peak<=0: raise ValueError("Empty synthesized speech")
+        audio=audio*(0.80/peak)
         if rate is not None and sr!=rate: raise ValueError("Sample rate mismatch")
         rate=sr
         audio=np.concatenate([audio,np.zeros(int(rate*.12),dtype=np.float32)])
@@ -93,7 +105,8 @@ def render(topic):
     (out/(topic+".srt")).write_text("\n\n".join(f"{i+1}\n{stamp(a)} --> {stamp(b)}\n{s}" for i,(a,b,s) in enumerate(cues))+"\n")
     (out/"script.txt").write_text("\n".join(s for _,s in data["scenes"])+"\n")
     (out/"source-excerpts.json").write_text(json.dumps(data["sources"],indent=2)+"\n")
-    (out/"assets.json").write_text(json.dumps({"visuals":"original procedural schematics","music":"none","speech":"local Kokoro am_michael; license and policy review pending"},indent=2)+"\n")
+    (out/"assets.json").write_text(json.dumps({"assets":[{"id":"visual","type":"animation","license":"own-created"},{"id":"narration","type":"synthetic_speech","license":"public-domain","source_url":"https://keithito.com/LJ-Speech-Dataset/","model_card":"https://huggingface.co/rhasspy/piper-voices/blob/9f967d15e9ccdf43078586d1476ee70f314401bd/en/en_US/ljspeech/high/MODEL_CARD","model_sha256":hashlib.sha256(model_path.read_bytes()).hexdigest(),"note":"public-domain training dataset; no third-party music or footage"}]},indent=2)+"\n")
+    (out/"voice-model-card.txt").write_bytes(model_path.with_name("MODEL_CARD").read_bytes())
     path=out/(topic+".mp4")
     proc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-i",str(out/(topic+".wav")),"-vf","scale=1080:1920:flags=lanczos","-c:v","libx264","-preset","fast","-crf","19","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-shortest","-movflags","+faststart",str(path)],stdin=subprocess.PIPE)
     try:

@@ -23,6 +23,16 @@
       "id": "external_video",
       "enabled": false,
       "cost_minor": null
+    },
+    {
+      "id": "local_piper",
+      "enabled": true,
+      "cost_minor": 0
+    },
+    {
+      "id": "local_whisper",
+      "enabled": true,
+      "cost_minor": 0
     }
   ],
   "on_quota_exhaustion": "stop_or_verified_free_fallback"

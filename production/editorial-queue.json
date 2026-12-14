@@ -149,37 +149,46 @@
       "id": "disc-brakes",
       "title": "How Disc Brakes Work",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_disc_brakes.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 1,
-      "run_id": 49187373007,
-      "artifact_id": 16706890938,
-      "updated_at": "2026-12-14T00:49:27.898374+00:00"
+      "updated_at": "2026-12-14T00:49:27.898374+00:00",
+      "previous_candidate": {
+        "artifact_id": 16706890938,
+        "run_id": 49187373007,
+        "reason": "visual and narration license review: superseded, never publish"
+      }
     },
     {
       "id": "differential-gears",
       "title": "How Differential Gears Work",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_differential_gears.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 1,
-      "run_id": 49187373007,
-      "artifact_id": 16706846884,
-      "updated_at": "2026-12-14T00:49:27.898388+00:00"
+      "updated_at": "2026-12-14T00:49:27.898388+00:00",
+      "previous_candidate": {
+        "artifact_id": 16706846884,
+        "run_id": 49187373007,
+        "reason": "visual and narration license review: superseded, never publish"
+      }
     },
     {
       "id": "hydraulic-accumulators",
       "title": "How Hydraulic Accumulators Work",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_hydraulic_accumulators.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 1,
-      "run_id": 49187373007,
-      "artifact_id": 16706957067,
-      "updated_at": "2026-12-14T00:49:27.898390+00:00"
+      "updated_at": "2026-12-14T00:49:27.898390+00:00",
+      "previous_candidate": {
+        "artifact_id": 16706957067,
+        "run_id": 49187373007,
+        "reason": "visual and narration license review: superseded, never publish"
+      }
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
