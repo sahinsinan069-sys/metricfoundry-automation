@@ -1,0 +1,76 @@
+name: TikTok Studio V4 isolated CI
+on:
+  push:
+    branches: [feat/tiktok-studio-v4]
+    paths:
+      - 'studio_v4/**'
+      - 'tests/test_studio_v4*.py'
+      - '.github/workflows/tiktok-studio-v4-ci.yml'
+  pull_request:
+    paths:
+      - 'studio_v4/**'
+      - 'tests/test_studio_v4*.py'
+      - '.github/workflows/tiktok-studio-v4-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tiktok-v4-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit and integration tests
+        run: python -m unittest discover -s tests -p test_studio_v4.py -v
+      - name: Canonical production budget regression
+        run: |
+          python -m unittest discover -s production -p test_provider_router.py -v
+          python -m unittest discover -s tests -p test_studio_v4_bridge.py -v
+      - name: Local render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install 'Pillow==11.3.0'
+      - name: Runtime integration tests
+        run: python -m unittest discover -s tests -p test_studio_v4_runtime.py -v
+      - name: Real isolated video production
+        run: python -m studio_v4.demo studio-output
+      - name: Generate 30 original stylized cast references and motion study
+        run: python -m studio_v4.characters studio-output/characters
+      - name: Verify cast and release remain gated
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("studio-output/characters")
+          c=json.loads((p/"cast.json").read_text())
+          assert len(c)==len({x["reference_sha256"] for x in c})==30
+          assert len(list(p.glob("*.png")))==30
+          assert (p/"motion-preview.mp4").stat().st_size>1000
+          assert all(x["voice_asset"] is None for x in c)
+          PY
+      - name: Verify release remains blocked pending review
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("studio-output")
+          r=json.loads((p/"quality.json").read_text())
+          assert (p/"pilot.mp4").stat().st_size>10000
+          assert r["release_state"] in ("human_review_required","blocked_technical")
+          assert r["semantic_review_performed"] is False
+          assert r["cost"]["external_provider_cents"]==0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tiktok-v4-pilot
+          path: studio-output/
+          if-no-files-found: warn
+          retention-days: 7
