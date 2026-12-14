@@ -1,0 +1,149 @@
+{
+  "title": "Inside a Modern Jet Engine: From Air to Thrust",
+  "format": "long",
+  "target_duration_seconds": [
+    480,
+    720
+  ],
+  "source_urls": [
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/brayton-cycle/",
+    "https://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx",
+    "https://app.prattwhitney.com/2012-10-26-Pratt-Whitney-Completes-First-PurePower-R-PW1100G-JM-Engine-for-Airbus-A320neo-Family-of-Aircraft",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/compressor-turbine-matching/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/nozzles/"
+  ],
+  "chapters": [
+    {
+      "id": "chapter-1",
+      "title": "The engine is an air mover",
+      "diagram": "overview",
+      "narration": "At the gate, the enormous fan at the front of a jet engine looks like the entire machine. But behind that fan is a smaller gas turbine that supplies the power needed to move air. A turbofan is therefore both a propulsion system and a remarkable energy conversion system. The important thing to follow is not just the flame, but the air and the energy. Imagine a cutaway engine viewed from the side. Air enters at the left, travels through different passages, and exits toward the right. The aircraft receives a forward force because the engine changes the momentum of that air. The diagram shows a simplified engine, not an exact drawing of any aircraft model. Over the next several sections, we will follow the flow and the work that keeps it moving.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
+        "https://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/"
+      ]
+    },
+    {
+      "id": "chapter-2",
+      "title": "Two paths through one engine",
+      "diagram": "bypass",
+      "narration": "The fan divides the incoming airflow into a core stream and a bypass stream. Core air proceeds toward the compressor and takes part in the gas turbine cycle. Bypass air travels around the core in an outer passage. Both streams can contribute to the thrust. The bypass ratio describes how much air passes around the core compared with how much air passes through it. It is a ratio of mass flow rates, not a comparison of the visible areas of the openings. On the drawing, the blue stream represents relatively cool bypass air, while the central stream changes color as it moves through the gas turbine. In a high bypass engine, the fan can move a large mass of air without requiring all of that air to enter the combustion chamber. That is why the large fan deserves so much attention.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/"
+      ]
+    },
+    {
+      "id": "chapter-3",
+      "title": "The inlet and fan",
+      "diagram": "fan",
+      "narration": "Before air reaches the fan, the inlet guides it toward the engine. The fan is a rotating row of blades that transfers mechanical energy to the air. Each blade acts as an aerodynamic surface. The fan is driven by machinery farther downstream, so it is not an independent propeller that turns itself. Watch the animated markers approaching the engine and continuing along the two flow paths. They represent the direction of the air, not individual molecules or a measured airflow speed. The outer passage carries air around the core. Near the root of the fan, some of the flow enters the compressor. The arrangement allows the gas turbine to remain relatively compact even when the fan is large. The inlet, fan and downstream passages must work together rather than operate as isolated devices.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/"
+      ]
+    },
+    {
+      "id": "chapter-4",
+      "title": "Why a compressor has many stages",
+      "diagram": "compressor",
+      "narration": "The core compressor raises the pressure of the air before combustion. In an axial compressor, rows of rotating blades and stationary vanes work together along the direction of the engine axis. The rotating rows transfer energy to the air. Stationary vanes guide the flow toward the next rotating row and help convert velocity into pressure. Instead of expecting one row to produce the entire pressure rise, designers distribute the process across stages. Our diagram represents the rows with alternating inclined blades and stationary vanes. The narrowing passage is illustrative rather than a dimensioned design. As pressure increases, the air density can change, so the geometry must accommodate the flow. A compressor is not simply a sealed container being filled. Air continuously enters, passes through the stages, and leaves toward the combustor during normal running.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/compressor-turbine-matching/",
+        "https://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx"
+      ]
+    },
+    {
+      "id": "chapter-5",
+      "title": "Combustion adds energy",
+      "diagram": "combustor",
+      "narration": "The compressed air enters the combustion section. Fuel is introduced and burns with oxygen in the air, adding thermal energy to the moving gas. Unlike a piston engine, which has separate combustion events in its cylinders, a running gas turbine has a continuous flow through its combustion system. A combustor has to support stable burning while allowing a large flow of air to continue downstream. The orange region in our diagram represents the hotter gas. It does not show an actual flame shape, local temperature distribution or fuel spray pattern. Heating the compressed air increases the energy available to the turbine and the exhaust. It is important to distinguish heat addition from compression. The compressor is the component intended to raise pressure. The combustion section supplies energy through the burning of fuel. The hot flow then proceeds into the turbine.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/brayton-cycle/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/"
+      ]
+    },
+    {
+      "id": "chapter-6",
+      "title": "The turbine takes work from the gas",
+      "diagram": "turbine",
+      "narration": "A turbine resembles a compressor in that it contains rows of blades, but the energy transfer is in the opposite direction. In the turbine, hot gas expands through the blade rows and delivers work to the rotating shaft. Some of the energy that combustion added to the gas is therefore converted into mechanical rotation. That rotation drives the compressor and, in a turbofan, the fan through the appropriate mechanical connection. The turbine does not extract all the energy from the flow. The exhaust must still leave the engine, and its remaining energy contributes to propulsion. A useful analogy is a water wheel extracting energy from a moving stream, although gas turbine flow is compressible and much hotter. The actual blade design is sophisticated. Our animated blade symbols show the location and direction of the energy transfer, not the stresses within the material.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/brayton-cycle/"
+      ]
+    },
+    {
+      "id": "chapter-7",
+      "title": "Connecting the fan and core",
+      "diagram": "shafts",
+      "narration": "The fan and core compressor do not necessarily rotate at the same speed. A common turbofan arrangement uses separate concentric shafts, each linking a compressor or fan assembly to its corresponding turbine assembly. Concentric means that the shafts share an axis while being able to rotate independently. This allows different parts of the engine to operate at speeds appropriate to their aerodynamic roles. In the simplified two spool diagram, the inner connection represents one rotating assembly and the outer connection represents another. Some engines have additional spools. A geared turbofan introduces a gear system so the fan can rotate at a different speed from the turbine and compressor driving it. Direct drive and geared architectures solve related problems in different ways. The drawing is a conceptual comparison. It does not describe the internal mechanical layout of every engine.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
+        "https://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx",
+        "https://app.prattwhitney.com/2012-10-26-Pratt-Whitney-Completes-First-PurePower-R-PW1100G-JM-Engine-for-Airbus-A320neo-Family-of-Aircraft"
+      ]
+    },
+    {
+      "id": "chapter-8",
+      "title": "The exhaust and the nozzle",
+      "diagram": "nozzle",
+      "narration": "After the turbine, the remaining gas energy is used as the flow continues toward the exhaust. A nozzle guides and accelerates the flow and helps establish the flow conditions through the engine. A turbofan can have separate exhaust passages for core and bypass air, or the streams can be mixed in some designs. In our simplified separate flow diagram, the bypass stream exits through the outer annular passage, while the core exhaust leaves through the central passage. The direction of the exhaust is important because thrust is a reaction to the change in momentum. Exhaust pressure relative to the surrounding air can also contribute to the force. Therefore, a complete thrust calculation considers the inlet and exit momentum flows and, where relevant, pressure forces. The engine is not just pushing against the air behind the aircraft. It is accelerating mass through itself.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/nozzles/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/"
+      ]
+    },
+    {
+      "id": "chapter-9",
+      "title": "Thrust and the momentum balance",
+      "diagram": "momentum",
+      "narration": "A simple thought experiment makes the fan's role clearer. Imagine two streams of air that both enter at the same speed. One stream contains a smaller mass of air and receives a large increase in velocity. The other contains a larger mass and receives a smaller increase in velocity. With suitable values, they can produce the same change in momentum per unit time. This is not an exact engine performance calculation, because we are ignoring pressure forces and losses for the illustration. However, it explains why thrust depends on both mass flow and velocity change, rather than exhaust velocity alone. The diagram shows a wider stream with a shorter velocity change arrow and a narrower stream with a longer one. A designer must balance the desired thrust against the energy required to produce it. Bigger arrows are not automatically better.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/",
+        "https://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx"
+      ]
+    },
+    {
+      "id": "chapter-10",
+      "title": "Why bypass can improve efficiency",
+      "diagram": "efficiency",
+      "narration": "At typical subsonic transport aircraft speeds, moving a larger mass of air with a smaller velocity increase can improve propulsive efficiency compared with accelerating a smaller mass to a much higher speed. The gas turbine core supplies the power needed to turn the fan, and the fan distributes energy to the bypass stream. That is a major reason modern passenger aircraft often use high bypass turbofans. Yet the largest possible fan is not automatically the best choice. A larger fan changes the dimensions and mass of the engine and its installation. The right design depends on the aircraft mission and the operating conditions. The picture compares two conceptual flow arrangements without assigning an efficiency number to either. Real performance depends on losses, pressures, temperatures, flight speed and many other factors. A simple diagram can explain the principle but cannot replace a performance model.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/",
+        "https://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx"
+      ]
+    },
+    {
+      "id": "chapter-11",
+      "title": "The engine as a connected system",
+      "diagram": "matching",
+      "narration": "The gas turbine cycle links all these components. Air is compressed, energy is added by combustion, and the gas expands through the turbine and exhaust. The compressor consumes shaft work, while the turbine produces shaft work. The fan requires work as well. In a steady operating condition, the rotating assemblies must balance the work they receive and the work they deliver, allowing for losses. Airflow conditions in one component affect the next one. That is why compressor and turbine matching is an important part of engine design. The components do not independently select arbitrary pressures or flow rates. They operate as a coupled system. The loop on the screen shows the return of mechanical energy through the shaft and the forward movement of air through the passages. It is a simplified representation of energy and airflow, not a control system or maintenance procedure.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/compressor-turbine-matching/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/brayton-cycle/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/"
+      ]
+    },
+    {
+      "id": "chapter-12",
+      "title": "Putting the journey together",
+      "diagram": "recap",
+      "narration": "Return to the engine cutaway. The inlet guides the air, and the fan divides the flow. Bypass air travels around the gas turbine while core air passes into the compressor. The combustion section adds energy to the compressed air. The turbine converts part of the gas energy into shaft work that keeps the compressor and fan turning. The exhaust passages then direct the remaining flow out of the engine. Across both streams, the engine creates thrust by changing momentum and through applicable pressure forces. Each stage is connected to the others, so the complete engine works as a system. That is the central lesson of this journey. The impressive front fan is only one part of an integrated machine. Next time you see an airliner at the airport, you can look at its engine and imagine the invisible flow and the mechanical work happening behind that fan.",
+      "source_urls": [
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-engine/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/gas-turbine-parts/",
+        "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/turbofan-thrust/",
+        "https://www.rolls-royce.com/media/our-stories/discover/2020/intelligentengine-virtual-modelling.aspx"
+      ]
+    }
+  ],
+  "limitations": "Original conceptual teaching diagrams, not engineering drawings or operating instructions."
+}
