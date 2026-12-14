@@ -32,6 +32,14 @@
     "pat": {
       "url": "https://patents.google.com/patent/US20160186872A1/en",
       "excerpt": "allowing fluid to flow through the quadrants described by the first disc check valve guide plate"
+    },
+    "dft": {
+      "url": "https://www.derex.com/ValveDFTBasicCheck.html",
+      "excerpt": "A check valve allows flow in one direction and automatically prevents back flow (reverse flow) when fluid in the line reverses direction."
+    },
+    "hat": {
+      "url": "https://www.hattersley.com/general-valves/check-valves/",
+      "excerpt": "Check valves permit flow in one direction only, and close automatically if flow reverses."
     }
   },
   "claims": [
@@ -39,7 +47,9 @@
       "text": "A check valve lets fluid move in one direction.",
       "sources": [
         "g",
-        "h"
+        "h",
+        "dft",
+        "hat"
       ],
       "note": "Direct definition; ideal intended function, not zero-leak guarantee."
     },
@@ -86,7 +96,8 @@
       "sources": [
         "g",
         "p",
-        "h"
+        "h",
+        "dft"
       ],
       "note": "Intended function, no absolute guarantee."
     }
