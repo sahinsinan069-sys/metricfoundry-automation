@@ -1,7 +1,7 @@
 """Local preflight for TikTok repair candidates. No platform write actions exist here."""
 import hashlib,json,subprocess,math,re
 from pathlib import Path
-from tiktok_v4.gate import evaluate
+from tiktok_quality.release_guard import decision as strict_decision
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def run(args):return subprocess.run(args,check=True,capture_output=True,text=True)
 def stream_hash(p,kind):
@@ -26,10 +26,11 @@ def preflight(video,source,encoded_report,ledger,topic):
     report["asr_pass"]=bool(report["asr_stream_bound"] and len(scenes)==4 and all(isinstance(x.get("wer"),(int,float)) and math.isfinite(x["wer"]) and x["wer"]<=.05 for x in scenes))
     provenance=e.get("provenance",{})
     report["voice_license_verified"]=provenance.get("voice")=="en_US-ljspeech-high" and provenance.get("model_sha256")=="5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a"
-    item={"candidate_sha256":report["video_sha256"]}
+    item={"candidate_sha256":report["video_sha256"],"topic":topic}
     prior=next((x for x in ledger["history"] if x["topic"]==topic),None)
     if prior:item["original_post_id"]=prior["platform_post_id"]
-    decision=evaluate(item,report,review=None,approval=None)
+    report['evidence_sha256']=hashlib.sha256(json.dumps(e,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    decision=strict_decision(item,report,ledger,review=None,approval=None)
     return {"report":report,"decision":decision,"limitations":"No signed human review or publication authority. Repair-only, preserve existing deliveries."}
 def main():
     import argparse
