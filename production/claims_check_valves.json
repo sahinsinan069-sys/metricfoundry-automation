@@ -24,13 +24,22 @@
     "p": {
       "url": "https://www.spiraxsarco.com/learn-about-steam/pipeline-ancillaries/check-valves?sc_lang=en-GB",
       "excerpt": "When the differential pressure across the valve is reduced, the spring forces the disc back onto its seat, closing the valve just before reverse flow occurs."
+    },
+    "h": {
+      "url": "https://hfdhydraulic.com/product/non-return-check-valve-sy-rv/",
+      "excerpt": "a non return check valve that allows fluid flow in one direction and prevents backflow in the opposite direction"
+    },
+    "pat": {
+      "url": "https://patents.google.com/patent/US20160186872A1/en",
+      "excerpt": "allowing fluid to flow through the quadrants described by the first disc check valve guide plate"
     }
   },
   "claims": [
     {
       "text": "A check valve lets fluid move in one direction.",
       "sources": [
-        "g"
+        "g",
+        "h"
       ],
       "note": "Direct definition; ideal intended function, not zero-leak guarantee."
     },
@@ -53,9 +62,10 @@
     {
       "text": "The open passage lets fluid move around the disc.",
       "sources": [
-        "o"
+        "o",
+        "pat"
       ],
-      "note": "Disc-type geometry."
+      "note": "Disc-type geometry. Patent describes specific geometry; corroboration, not universal proof."
     },
     {
       "text": "The spring is compressed.",
@@ -75,7 +85,8 @@
       "text": "This helps prevent reverse flow.",
       "sources": [
         "g",
-        "p"
+        "p",
+        "h"
       ],
       "note": "Intended function, no absolute guarantee."
     }
