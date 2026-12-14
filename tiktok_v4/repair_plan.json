@@ -26,7 +26,7 @@
         "A coordinate measuring machine checks the shape of a part by measuring points in three dimensions.",
         "A touch probe records the position of points along the X, Y and Z axes.",
         "Software compares the measured features with the intended geometry and its tolerance.",
-        "Accurate measurements depend on calibration and stable temperature. Metrology requires controlled conditions and regular checks."
+        "Accurate measurements depend on calibration and stable temperature. The science of measurement requires controlled conditions and regular checks."
       ]
     },
     {
@@ -49,5 +49,5 @@
       ]
     }
   ],
-  "revision": "audio-v3.1"
+  "revision": "audio-v3.2"
 }

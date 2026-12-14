@@ -1,4 +1,4 @@
-name: TikTok Audio V3.1 clarification and encoded audit
+name: TikTok Audio V3.2 clarification and encoded audit
 on:
   push:
     branches: [integration/tiktok-audio-v3-20261214]
@@ -44,7 +44,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tiktok-audio-v31-${{ matrix.engine }}
+          name: tiktok-audio-v32-${{ matrix.engine }}
           path: |
             audio-evidence/
             encoded-audio-evidence/
