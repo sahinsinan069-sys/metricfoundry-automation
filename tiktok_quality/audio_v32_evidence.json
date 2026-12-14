@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "revision": "audio-v3.2",
+  "run": 49397972167,
+  "artifact": 16812107306,
+  "scope": "Local MP4 remux, original picture stream and independently transcribed encoded AAC stream hash matched; full decode and loudness/true peak verified. Sidecar subtitles not burned into original picture. No human listening or approval. No new uploads.",
+  "items": [
+    {
+      "topic": "cmm",
+      "original_post_id": "7718970279866666260",
+      "candidate_sha256": "9de9378fe297e37cd88d575c940fa597aeadc56c14eaad928063a91589ca9b2e",
+      "source_sha256": "d58eeda51b04afb150952da628562d8bd82487e90c1e8af189382854d072c066",
+      "audio_stream_sha256": "ba089d1f8588d35dfbda397cc80ce628f589ec0d73895f377e644e751b2520a9",
+      "srt_sha256": "e23e2af3b3b53f0d3c69bb7e0b1907af8e8b0e83ac44f8e925a9b0927a05918d",
+      "lufs": -16.35,
+      "true_peak_dbtp": -1.41,
+      "av_delta": 0.053047,
+      "scene_wer": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "technical_pass": true,
+      "release_decision": "BLOCK"
+    },
+    {
+      "topic": "planetary",
+      "original_post_id": "7718970241702743304",
+      "candidate_sha256": "fd1d4041674b887748e9a5175420fa8e359c93a9ed1497997bf542400a388ddd",
+      "source_sha256": "0802e5794893c8298055a44564eca03b032773dd840842b9b8ed37c49216c3a8",
+      "audio_stream_sha256": "0fb2e9d10245efc327eaa310f1010752b05ffa92bfb8a07ba6fd7c1eebc453b7",
+      "srt_sha256": "b9b31990668f23f87604a52df1a0e670e755fe3529a3d9328933d495e73a41f3",
+      "lufs": -15.97,
+      "true_peak_dbtp": -1.17,
+      "av_delta": 0.021016,
+      "scene_wer": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "technical_pass": true,
+      "release_decision": "BLOCK"
+    }
+  ]
+}
