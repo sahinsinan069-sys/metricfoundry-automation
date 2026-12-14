@@ -384,6 +384,70 @@
           "excerpt": "Geneva, star wheel, cam indexer or other indexing mechanism"
         }
       ]
+    },
+    "spur-gears": {
+      "title": "How Two Spur Gears Change Rotational Speed",
+      "heading": "SPUR GEARS",
+      "scenes": [
+        [
+          "PARALLEL SHAFTS",
+          "Spur gears transfer rotation between parallel shafts. The teeth of one gear engage the teeth of the other."
+        ],
+        [
+          "OPPOSITE ROTATION",
+          "Two external gears turn in opposite directions. The teeth keep their motion linked."
+        ],
+        [
+          "SPEED RATIO",
+          "With the same tooth size, a larger driven gear rotates more slowly than a smaller driving gear."
+        ],
+        [
+          "GEAR CHOICE",
+          "The number of teeth determines the ideal speed ratio. Real gear systems also have friction and other losses."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt7.html",
+          "excerpt": "Gears for connecting parallel shafts"
+        },
+        {
+          "url": "https://mechanics.ju.se/MachineElements/index.html",
+          "excerpt": "Gears, belt drives, and chain transmissions convert speed and torque between rotating members."
+        }
+      ]
+    },
+    "belt-drives": {
+      "title": "How Belt Drives Transfer Rotation Between Pulleys",
+      "heading": "BELT DRIVES",
+      "scenes": [
+        [
+          "DRIVER AND DRIVEN",
+          "An open belt connects two pulleys. Rotation of the driver moves the belt and turns the second pulley."
+        ],
+        [
+          "SAME DIRECTION",
+          "With an open belt, both pulleys turn in the same direction."
+        ],
+        [
+          "PULLEY SIZE",
+          "If the belt does not slip, a larger driven pulley rotates more slowly than a smaller driver."
+        ],
+        [
+          "FRICTION AND TENSION",
+          "A friction belt needs enough tension and grip to transmit force. Slipping can change the actual speed."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://mechanics.ju.se/MachineElements/belts.html",
+          "excerpt": "flat belt’s friction analysis"
+        },
+        {
+          "url": "https://www.engineeringtoolbox.com/length-belt-fans-motors-d_872.html",
+          "excerpt": "friction between the pulley and the belt"
+        }
+      ]
     }
   }
 }

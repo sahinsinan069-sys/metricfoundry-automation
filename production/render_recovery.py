@@ -282,6 +282,52 @@ def diagram(d,topic,i,t,p):
         txt(d,125,286,"DRIVER",17,ORANGE,True);txt(d,395,286,"SLOTTED WHEEL",17,CYAN,True)
         txt(d,270,651,"INDEXING" if abs(phase)<=math.pi/4 else "DWELL",21,CYAN,True)
         txt(d,270,685,"LOCKING SURFACE OMITTED IN DIAGRAM",15)
+    elif topic=="spur-gears":
+        txt(d,270,230,"EXTERNAL GEAR PAIR",19,CYAN)
+        # Conceptual tooth profiles, correct pitch-radius / angular speed ratio.
+        cy=455
+        for cx,r,n,a,col in [(150,60,12,t*2.0,ORANGE),(330,120,24,-t+math.pi/24,CYAN)]:
+            pts=[]
+            for j in range(n):
+                for frac,rr in [(0,r-7),(.15,r+6),(.55,r+6),(.72,r-7)]:
+                    th=a+(j+frac)*2*math.pi/n
+                    pts.append((cx+rr*math.cos(th),cy+rr*math.sin(th)))
+            d.polygon(pts,fill="#42586a",outline=STEEL,width=3)
+            d.ellipse((cx-r,cy-r,cx+r,cy+r),outline=col,width=2)
+            d.ellipse((cx-15,cy-15,cx+15,cy+15),fill=BG,outline=STEEL,width=4)
+            d.line((cx,cy,cx+(r-12)*math.cos(a),cy+(r-12)*math.sin(a)),fill=col,width=6)
+        txt(d,150,310,"DRIVER",18,ORANGE,True);txt(d,350,285,"DRIVEN",18,CYAN,True)
+        txt(d,150,600,"12 TEETH",18,ORANGE);txt(d,330,600,"24 TEETH",18,CYAN)
+        txt(d,270,650,"OPPOSITE ROTATION • 2:1 REDUCTION",16,WHITE,True)
+        txt(d,270,682,"IDEAL PITCH RATIO • SCHEMATIC",15,STEEL)
+    elif topic=="belt-drives":
+        txt(d,270,225,"OPEN FRICTION BELT",19,CYAN)
+        c1,c2,y=125,365,455;r1,r2=60,100
+        # External common tangent normals and arcs, no-crossing belt.
+        nx=(r1-r2)/(c2-c1);ny=math.sqrt(1-nx*nx);theta=math.atan2(ny,nx)
+        top=-theta;bottom=theta
+        p1=(c1+r1*nx,y-r1*ny);p2=(c2+r2*nx,y-r2*ny)
+        p3=(c2+r2*nx,y+r2*ny);p4=(c1+r1*nx,y+r1*ny)
+        path=[p1,p2]+[(c2+r2*math.cos(top+(bottom-top)*j/80),y+r2*math.sin(top+(bottom-top)*j/80)) for j in range(1,81)]+[p4]+[(c1+r1*math.cos(bottom+(2*math.pi+top-bottom)*j/60),y+r1*math.sin(bottom+(2*math.pi+top-bottom)*j/60)) for j in range(1,61)]
+        path.append(p1)
+        for cx,r,col in [(c1,r1,ORANGE),(c2,r2,CYAN)]:
+            d.ellipse((cx-r,y-r,cx+r,y+r),fill="#42586a",outline=STEEL,width=4)
+            a=t*140/r
+            d.line((cx,y,cx+(r-12)*math.cos(a),y+(r-12)*math.sin(a)),fill=col,width=7)
+            d.ellipse((cx-12,y-12,cx+12,y+12),fill=BG,outline=STEEL,width=3)
+        d.line(path,fill=ORANGE if i==3 else STEEL,width=11,joint="curve")
+        lens=[0.0]
+        for a,b in zip(path,path[1:]):lens.append(lens[-1]+math.dist(a,b))
+        for k in range(12):
+            dist=(k*lens[-1]/12+t*140)%lens[-1]
+            j=next(j for j in range(1,len(lens)) if lens[j]>=dist)
+            a,b=path[j-1],path[j];f=(dist-lens[j-1])/max(.00001,lens[j]-lens[j-1])
+            x=a[0]+f*(b[0]-a[0]);yy=a[1]+f*(b[1]-a[1])
+            d.ellipse((x-4,yy-4,x+4,yy+4),fill=CYAN)
+        txt(d,c1,320,"DRIVER",18,ORANGE,True);txt(d,c2,300,"DRIVEN",18,CYAN,True)
+        txt(d,c1,600,"FASTER",18,ORANGE);txt(d,c2,600,"SLOWER",18,CYAN)
+        txt(d,270,650,"SAME ROTATION DIRECTION",18,WHITE,True)
+        txt(d,270,685,"IDEAL NO-SLIP MOTION",16,STEEL)
     elif topic=="hydraulic-accumulators":
         txt(d,270,225,"GAS / FLUID SEPARATOR",20,CYAN)
         top,bot=285,620
