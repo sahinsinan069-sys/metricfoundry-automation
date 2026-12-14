@@ -150,7 +150,8 @@ def diagram(d,topic,i,t,p):
         txt(d,270,220,"ECCENTRIC CAM • FLAT FOLLOWER",18,CYAN)
         # A circular eccentric cam with a flat translating follower. Tangency
         # remains exact for every angle, unlike an arbitrary moving lobe.
-        a=t*2;cx,cy=270,530
+        a=(math.pi/2+math.pi*p) if i==1 else (3*math.pi/2+math.pi*p) if i==2 else t*2
+        cx,cy=270,530
         ex=cx+36*math.cos(a);ey=cy+36*math.sin(a);R=87
         d.ellipse((ex-R,ey-R,ex+R,ey+R),fill="#42586a",outline=CYAN,width=5)
         d.ellipse((cx-12,cy-12,cx+12,cy+12),fill=BG,outline=STEEL,width=3)
@@ -167,6 +168,25 @@ def diagram(d,topic,i,t,p):
         txt(d,270,255,"SPRING KEEPS CONTACT",17)
         txt(d,270,671,"PROFILE CONTROLS LIFT",18)
     elif topic=="universal-joints":
+        if i==3:
+            txt(d,270,224,"MATCHED DOUBLE CARDAN",20,CYAN)
+            d.line((55,410,155,410),fill=STEEL,width=20)
+            d.line((174,400,345,309),fill=STEEL,width=20)
+            d.line((365,299,485,299),fill=STEEL,width=20)
+            for x,y in [(164,405),(355,304)]:
+                d.ellipse((x-19,y-19,x+19,y+19),fill=BG,outline=CYAN,width=5)
+                d.line((x-12,y,x+12,y),fill=ORANGE,width=5)
+                d.line((x,y-12,x,y+12),fill=ORANGE,width=5)
+            txt(d,110,450,"INPUT",16)
+            txt(d,430,263,"OUTPUT",16)
+            txt(d,270,475,"EQUAL ANGLES / CORRECT PHASING",16,CYAN)
+            left,right,mid=76,465,565
+            d.line((left,mid,right,mid),fill=CYAN,width=4)
+            x=left+(right-left)*((t*2)%(2*math.pi))/(2*math.pi)
+            d.ellipse((x-6,mid-6,x+6,mid+6),fill=ORANGE)
+            txt(d,270,638,"CONSTANT FINAL OUTPUT SPEED",17)
+            txt(d,270,680,"IDEAL MATCHED GEOMETRY",16,ORANGE)
+            return
         txt(d,270,224,"CONCEPTUAL CARDAN JOINT",20,CYAN)
         angle=math.radians(28)
         center=(270,392)
