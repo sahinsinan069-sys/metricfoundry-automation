@@ -1,0 +1,101 @@
+{
+  "source_note": "Short excerpts from retrieved web source results, not full-page archival snapshots. Original narration and schematic assets. No audio/visual/semantic review yet.",
+  "topics": {
+    "disc-brakes": {
+      "title": "How Disc Brakes Work",
+      "heading": "DISC BRAKES",
+      "scenes": [
+        [
+          "WHY BRAKES WORK",
+          "How does a spinning wheel slow down? A disc brake turns motion into heat."
+        ],
+        [
+          "HYDRAULIC PRESSURE",
+          "Pressing the pedal creates hydraulic pressure that acts on pistons inside the caliper."
+        ],
+        [
+          "CLAMPING THE ROTOR",
+          "Brake pads squeeze both sides of the rotating disc. Friction opposes its motion."
+        ],
+        [
+          "ENERGY BECOMES HEAT",
+          "The disc and pads heat up as the vehicle slows. Heat is then transferred to the surroundings."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.akebono-brake.com/english/product_technology/product/automotive/disc/",
+          "excerpt": "is clamped by brake pads (friction material) fitted to the caliper from both sides"
+        },
+        {
+          "url": "https://mechanics.ju.se/MachineElements/brakes-clutches.html",
+          "excerpt": "pads press on a disc that turns with the wheel."
+        }
+      ]
+    },
+    "differential-gears": {
+      "title": "How Differential Gears Work",
+      "heading": "OPEN DIFFERENTIAL",
+      "scenes": [
+        [
+          "A CORNERING PROBLEM",
+          "On a turn, the outside wheel travels farther than the inside wheel in the same time."
+        ],
+        [
+          "STRAIGHT AHEAD",
+          "An open differential connects the driven axle shafts through gears inside a rotating carrier."
+        ],
+        [
+          "TURNING A CORNER",
+          "The gears allow one shaft to speed up while the other slows down relative to the carrier."
+        ],
+        [
+          "TRACTION LIMIT",
+          "An open differential lets the wheels rotate at different speeds, but a low grip wheel can limit useful drive torque."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://mechanics.ju.se/MachineElements/transmissions.html",
+          "excerpt": "An open bevel-gear differential, driving straight ahead, through a corner, and with one wheel stuck."
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/",
+          "excerpt": "the inner wheels must rotate more slowly than those in the outside"
+        }
+      ]
+    },
+    "hydraulic-accumulators": {
+      "title": "How Hydraulic Accumulators Work",
+      "heading": "HYDRAULIC ACCUMULATOR",
+      "scenes": [
+        [
+          "STORE ENERGY",
+          "A gas charged hydraulic accumulator stores energy using compressed nitrogen separated from hydraulic fluid."
+        ],
+        [
+          "CHARGING",
+          "When system pressure rises, fluid enters the accumulator and compresses the gas."
+        ],
+        [
+          "DISCHARGING",
+          "When system pressure falls, the gas expands and pushes fluid back into the hydraulic circuit."
+        ],
+        [
+          "WHY IT MATTERS",
+          "Accumulators can supply stored energy and help absorb pressure changes. This is a conceptual diagram, not a service procedure."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/",
+          "excerpt": "the nitrogen gas to expand displacing fluid from the accumulator into the hydraulic system under pressure"
+        },
+        {
+          "url": "https://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/",
+          "excerpt": "Pressure accumulators use the compressibility of nitrogen to absorb and store energy."
+        }
+      ]
+    }
+  }
+}

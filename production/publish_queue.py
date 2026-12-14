@@ -26,7 +26,7 @@ print("CHANNEL VERIFIED")
 from datetime import datetime, timezone
 from publish_slots import next_slots
 q=json.loads(Path("production/editorial-queue.json").read_text())
-eligible=[x for x in q["items"] if x["status"] in ("audiovisual_review_pass","rendered_technical_qc_pass") and not x.get("youtube_id")]
+eligible=[x for x in q["items"] if x["status"] in ("audiovisual_review_pass",) and not x.get("youtube_id")]
 playlist=channel[0]["contentDetails"]["relatedPlaylists"]["uploads"]
 page=""
 existing={}
@@ -82,15 +82,15 @@ assert slot in next_slots(),"Invalid or stale slot"
 assert slot not in occupied,"Slot occupied"
 file=Path(os.environ["VIDEO_FILE"])
 assert file.is_file() and file.suffix==".mp4"
+# Reviewed bytes must match exactly; no post-review repair.
+import hashlib
+with file.open("rb") as reviewed_file:
+    actual_digest=hashlib.file_digest(reviewed_file,"sha256").hexdigest()
+if actual_digest!=item.get("reviewed_video_sha256"):
+    raise RuntimeError("Missing or mismatched reviewed video SHA-256; re-review required")
 import subprocess
 subprocess.run([sys.executable,"production/quality_check.py"],check=True)
 report=json.loads(Path("output/quality-report.json").read_text())
-if report["warnings"]==["Near full-scale peak"]:
-    corrected=file.with_name(file.stem+".corrected.tmp")
-    subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",str(file),"-map","0:v:0","-map","0:a:0","-c:v","copy","-af","volume=-2dB","-c:a","aac","-b:a","192k","-movflags","+faststart","-f","mp4",str(corrected)],check=True)
-    corrected.replace(file)
-    subprocess.run([sys.executable,"production/quality_check.py"],check=True)
-    report=json.loads(Path("output/quality-report.json").read_text())
 if report["warnings"]:
     item["status"]="quality_rejected"
     item["quality_warnings"]=report["warnings"]
