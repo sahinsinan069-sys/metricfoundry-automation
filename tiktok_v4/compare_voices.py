@@ -15,7 +15,7 @@ if engine=="piper":
         buf=io.BytesIO()
         with wave.open(buf,"wb") as f:model.synthesize_wav(s,f)
         buf.seek(0);return sf.read(buf,dtype="float32")
-    provenance={"package_version":importlib.metadata.version("piper-tts"),"voice":"en_US-ljspeech-high","license_status":"public-domain model card and upstream commercial-use list","model_sha256":hashlib.sha256((models/"en_US-ljspeech-high.onnx").read_bytes()).hexdigest()}
+    provenance={"package_version":importlib.metadata.version("piper-tts"),"voice":"en_US-ljspeech-high","license_status":"public-domain model card and upstream commercial-use list","model_card_sha256":hashlib.sha256((models/"MODEL_CARD").read_bytes()).hexdigest(),"config_sha256":hashlib.sha256((models/"en_US-ljspeech-high.onnx.json").read_bytes()).hexdigest(),"model_sha256":hashlib.sha256((models/"en_US-ljspeech-high.onnx").read_bytes()).hexdigest()}
 else:
     from kokoro_onnx import Kokoro
     model=Kokoro(str(models/"kokoro-v1.0.onnx"),str(models/"voices-v1.0.bin"))

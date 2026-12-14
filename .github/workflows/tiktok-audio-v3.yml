@@ -1,4 +1,4 @@
-name: TikTok Audio V3 isolated voice comparison
+name: TikTok Audio V3.1 clarification and encoded audit
 on:
   push:
     branches: [integration/tiktok-audio-v3-20261214]
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [piper, kokoro]
+        engine: [piper]
     env:
       ENGINE: ${{ matrix.engine }}
     steps:
@@ -40,10 +40,13 @@ jobs:
             for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl --fail --location --retry 2 "$BASE/$f" -o "/tmp/mf-models/$f"; done
           fi
       - run: python tiktok_v4/compare_voices.py
+      - run: python tiktok_quality/encoded_audit_v31.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tiktok-audio-v3-${{ matrix.engine }}
-          path: audio-evidence/
+          name: tiktok-audio-v31-${{ matrix.engine }}
+          path: |
+            audio-evidence/
+            encoded-audio-evidence/
           if-no-files-found: warn
           retention-days: 30

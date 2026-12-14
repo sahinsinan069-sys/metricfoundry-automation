@@ -26,7 +26,7 @@
         "A coordinate measuring machine checks the shape of a part by measuring points in three dimensions.",
         "A touch probe records the position of points along the X, Y and Z axes.",
         "Software compares the measured features with the intended geometry and its tolerance.",
-        "Calibration and temperature affect measurement accuracy. This is why metrology requires controlled conditions and regular checks."
+        "Accurate measurements depend on calibration and stable temperature. Metrology requires controlled conditions and regular checks."
       ]
     },
     {
@@ -43,10 +43,11 @@
       ],
       "narration": [
         "A planetary gearbox has a central sun gear, planet gears, and an outer ring gear.",
-        "The planet gears turn on pins supported by a part called the carrier.",
+        "Each planet gear rotates on a pin. The carrier holds these pins in place.",
         "Hold the ring gear and drive the sun gear. The carrier turns at a lower speed.",
-        "Several gear meshes can share the load. The compact layout is useful when space is limited, but equal load sharing is not guaranteed."
+        "Multiple gears can share the load. This compact design saves space, but equal load sharing is not guaranteed."
       ]
     }
-  ]
+  ],
+  "revision": "audio-v3.1"
 }
