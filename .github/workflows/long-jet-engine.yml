@@ -37,12 +37,15 @@ jobs:
           python production/recovery_asr.py
           python production/quality_check.py
           python -c 'import json; assert json.load(open("output/technical_report.json"))["passed"]; assert json.load(open("output/asr-report.json"))["status"]=="PASSED"'
+      - name: Independent chapter ASR, exact MP4
+        run: python production/long_chapter_asr_audit.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: jet-engine-long-candidate-v2
+          name: jet-engine-long-candidate-v3
           path: |
             output/
+            chapter-asr-evidence/
           if-no-files-found: error
           retention-days: 30
 

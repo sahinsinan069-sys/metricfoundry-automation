@@ -1,12 +1,16 @@
 """Fresh, chapter-wise ASR from the exact encoded documentary. No script prompting."""
-import json,re,subprocess,hashlib,difflib
+import json,re,subprocess,hashlib,difflib,os
 from pathlib import Path
 import numpy as np
 from faster_whisper import WhisperModel
 ROOT=Path("output")
 VIDEO=ROOT/"jet-engine-long.mp4"
-EXPECTED="b49a4d11e6d4ffc0c84c8e393281c39676270463572c0f0eec9d19213aa99ab2"
-assert hashlib.sha256(VIDEO.read_bytes()).hexdigest()==EXPECTED
+tech=json.loads((ROOT/"technical_report.json").read_text())
+speech=json.loads((ROOT/"asr-report.json").read_text())
+EXPECTED=hashlib.sha256(VIDEO.read_bytes()).hexdigest()
+assert tech["passed"] is True and speech["status"]=="PASSED"
+assert tech["video_sha256"]==speech["video_sha256"]==EXPECTED
+if os.environ.get("EXPECTED_LONG_SHA"):assert EXPECTED==os.environ["EXPECTED_LONG_SHA"]
 chapters=json.loads((ROOT/"chapter-timing.json").read_text())
 assert len(chapters)==12
 # A fresh model decode per chapter, without initial prompt or reference text.
