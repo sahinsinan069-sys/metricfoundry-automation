@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/repair-release-slot-20261214.yml']
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
