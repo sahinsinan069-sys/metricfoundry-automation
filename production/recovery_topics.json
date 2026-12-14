@@ -327,19 +327,19 @@
       "scenes": [
         [
           "ONE WAY ROTATION",
-          "A ratchet wheel has shaped teeth. A small part called a pawl engages those teeth."
+          "A ratchet wheel has shaped teeth. A small locking latch engages those teeth."
         ],
         [
           "DRIVING STROKE",
-          "A moving lever and its driving pawl can advance the wheel by one or more teeth."
+          "A moving lever and its driving latch can advance the wheel by one or more teeth."
         ],
         [
           "RETURN STROKE",
-          "On the return stroke, the driving pawl slides over the teeth. A holding pawl can stop the wheel from turning backward."
+          "On the return stroke, the driving latch slides over the teeth. A holding latch stops the wheel from turning backward."
         ],
         [
           "REPEAT",
-          "Repeating this motion advances the wheel in steps. The shape of the teeth and the pawls determines how the mechanism behaves."
+          "Repeating the motion advances the wheel in steps. The shape of the teeth and the latches controls the movement."
         ]
       ],
       "sources": [
