@@ -1,0 +1,44 @@
+name: Reviewed steering and ball screw release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-steering-ball-20261214.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: metricfoundry-publish
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16707943421,16708253667'
+          run-id: 49191726667
+          github-token: ${{ github.token }}
+          path: reviewed-media
+      - name: Release the two reviewed candidates
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+        run: python3 production/release_steering_ball_20261214.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: steering-ball-release-evidence
+          path: stock-release-evidence/
+          if-no-files-found: warn
+      - name: Save verified outcomes
+        if: always()
+        run: |
+          git config user.name metricfoundry-publisher
+          git config user.email metricfoundry-publisher@users.noreply.github.com
+          git add production/editorial-queue.json
+          git diff --cached --quiet || (git commit -m "Record steering and ball screw release outcomes" && git pull --rebase origin main && git push origin HEAD:main)
