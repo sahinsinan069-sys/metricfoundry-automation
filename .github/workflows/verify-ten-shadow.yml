@@ -1,0 +1,99 @@
+name: Ten actual Shadow provenance verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-ten-shadow.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16711346477'
+          run-id: 49197500841
+          github-token: ${{ github.token }}
+          path: trusted-shadow/rack-pinion-steering
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16710892661'
+          run-id: 49197500788
+          github-token: ${{ github.token }}
+          path: trusted-shadow/ball-screws
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16802341606'
+          run-id: 49376090019
+          github-token: ${{ github.token }}
+          path: trusted-shadow/universal-joints
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16801452825'
+          run-id: 49376090145
+          github-token: ${{ github.token }}
+          path: trusted-shadow/worm-gears
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16800769532'
+          run-id: 49376089975
+          github-token: ${{ github.token }}
+          path: trusted-shadow/hydraulic-accumulators
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16802107199'
+          run-id: 49376089999
+          github-token: ${{ github.token }}
+          path: trusted-shadow/solenoid-valves
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16801932513'
+          run-id: 49376089945
+          github-token: ${{ github.token }}
+          path: trusted-shadow/differential-gears
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16801208291'
+          run-id: 49376089966
+          github-token: ${{ github.token }}
+          path: trusted-shadow/cam-followers
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16802705073'
+          run-id: 49376090000
+          github-token: ${{ github.token }}
+          path: trusted-shadow/disc-brakes
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16800954289'
+          run-id: 49376783027
+          github-token: ${{ github.token }}
+          path: trusted-shadow/check-valves
+          merge-multiple: true
+      - name: Verify provenance, HMAC and readiness
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUALITY_RECORD_KEY: ${{ secrets.QUALITY_RECORD_KEY }}
+        run: python production/verify_shadow_provenance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ten-shadow-readiness
+          path: readiness-evidence/
+          if-no-files-found: error
+          retention-days: 90
