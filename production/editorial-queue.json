@@ -389,7 +389,7 @@
       "id": "worm-gears",
       "title": "How Worm Gears Turn a Drive Through a Right Angle",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_worm_gears.py",
       "description": "METRICFOUNDRY — Original conceptual engineering schematic.\nSources:\nhttps://gearsolutions.com/departments/tooth-tips/understanding-worms-and-worm-wheels/\nhttps://qtcgears.com/resources/technical-information/worm-gears\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
@@ -399,16 +399,19 @@
           "artifact_id": 16711540143,
           "run_id": 49197624232,
           "reason": "CPS 20.12 exceeds strict threshold"
+        },
+        {
+          "artifact_id": 16711092575,
+          "run_id": 49198017736,
+          "reason": "Whisper 'genometry' instead of 'geometry'; simplify speech"
         }
-      ],
-      "run_id": 49198017736,
-      "artifact_id": 16711092575
+      ]
     },
     {
       "id": "cam-followers",
       "title": "How a Cam and Follower Change Motion",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_cam_followers.py",
       "description": "METRICFOUNDRY — Original conceptual engineering schematic.\nSources:\nhttps://www.cs.cmu.edu/~rapidproto/mechanisms/chpt6.html\nhttps://www.roymech.co.uk/Useful_Tables/Cams_Springs/Cams.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
@@ -418,16 +421,19 @@
           "artifact_id": 16710479374,
           "run_id": 49197624232,
           "reason": "Rise/return scenes need direction-specific motion"
+        },
+        {
+          "artifact_id": 16710858699,
+          "run_id": 49198017736,
+          "reason": "Whisper 'terms' instead of 'returns'; clarify return"
         }
-      ],
-      "run_id": 49198017736,
-      "artifact_id": 16710858699
+      ]
     },
     {
       "id": "universal-joints",
       "title": "Why Universal Joints Change Output Speed",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "audiovisual_review_pass",
       "renderer": "render_universal_joints.py",
       "description": "METRICFOUNDRY — Original conceptual engineering schematic.\nSources:\nhttps://mechanics.ju.se/MachineElements/couplings.html\nhttps://www.sdp-si.com/Catalogs/D757-Couplings-Universal-Joints3.php\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
@@ -440,7 +446,25 @@
         }
       ],
       "run_id": 49198017736,
-      "artifact_id": 16710349279
+      "artifact_id": 16710349279,
+      "reviewed_video_sha256": "2cc6c7fd030307cf63032a99a4f587e7211403f2784ea4de938d12d76d63770b",
+      "contains_synthetic_media": true,
+      "review_evidence": {
+        "scope": "AI-assisted editorial assessment, six actual frames, full decode, actual ASR, source cross-check; no human listening or signed V4 ALLOW",
+        "render_run": 49198017736,
+        "speech_run": 49198017736,
+        "speech_artifact": 16710349279,
+        "word_error_rate": 0.014492753623188406,
+        "reference_words": 69,
+        "visual_sample_count": 6,
+        "subtitle_readability": "PASS, no findings",
+        "asr_note": "Angled transcribed as angle; meaning unchanged. Correct phasing and matching shaft angles retained.",
+        "source_urls": [
+          "https://mechanics.ju.se/MachineElements/couplings.html",
+          "https://www.sdp-si.com/Catalogs/D757-Couplings-Universal-Joints3.php"
+        ],
+        "synthetic_disclosure": true
+      }
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"

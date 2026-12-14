@@ -211,7 +211,7 @@
         ],
         [
           "NOT ALWAYS LOCKED",
-          "Some worm gear sets resist being driven backward from the wheel. But self locking depends on geometry and friction, so it is not guaranteed."
+          "Some worm gear sets resist being driven backward from the wheel. But this depends on the shape of the gear teeth and friction. It is not guaranteed."
         ]
       ],
       "sources": [
@@ -243,7 +243,7 @@
         ],
         [
           "TIMING",
-          "The shape of the cam determines the follower movement during each revolution. Designers can use different profiles to control when a mechanism rises, pauses, and returns."
+          "The shape of the cam determines the follower movement during each revolution. Designers can control when it moves up, pauses, and moves back down."
         ]
       ],
       "sources": [
