@@ -185,7 +185,7 @@
       "id": "differential-gears",
       "title": "How Differential Gears Work",
       "format": "short",
-      "status": "audiovisual_review_pass",
+      "status": "public_verified",
       "renderer": "render_differential_gears.py",
       "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 3,
@@ -220,7 +220,9 @@
         ],
         "voice_dataset": "LJ Speech public-domain; Piper model card inspected",
         "synthetic_disclosure": true
-      }
+      },
+      "youtube_id": "QwaK7bAGRsE",
+      "publish_at": null
     },
     {
       "id": "hydraulic-accumulators",
