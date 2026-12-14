@@ -1,0 +1,49 @@
+name: TikTok Audio V3 isolated voice comparison
+on:
+  push:
+    branches: [integration/tiktok-audio-v3-20261214]
+    paths: ['tiktok_v4/**','.github/workflows/tiktok-audio-v3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [piper, kokoro]
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tiktok_v4 -p 'test_*.py' -v
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install 'faster-whisper==1.2.1' soundfile numpy
+          mkdir -p /tmp/mf-models
+          if [ "$ENGINE" = piper ]; then
+            python -m pip install 'piper-tts==1.3.0'
+            BASE=https://huggingface.co/rhasspy/piper-voices/resolve/9f967d15e9ccdf43078586d1476ee70f314401bd/en/en_US/ljspeech/high
+            for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json MODEL_CARD; do curl --fail --location --retry 2 "$BASE/$f" -o "/tmp/mf-models/$f"; done
+            grep -qi 'License: public domain' /tmp/mf-models/MODEL_CARD
+          else
+            python -m pip install 'kokoro-onnx==0.4.9'
+            BASE=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+            for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl --fail --location --retry 2 "$BASE/$f" -o "/tmp/mf-models/$f"; done
+          fi
+      - run: python tiktok_v4/compare_voices.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tiktok-audio-v3-${{ matrix.engine }}
+          path: audio-evidence/
+          if-no-files-found: warn
+          retention-days: 30
