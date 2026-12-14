@@ -26,7 +26,11 @@ def evaluate(root, key, min_runs=10, min_videos=3, trusted_runs=None, require_pr
                 pair_errors.append("record/decision video identity mismatch")
             if decision.get("decision") not in ("ALLOW", "BLOCK") or decision.get("would_block") is not (decision.get("decision") == "BLOCK"):
                 pair_errors.append("invalid decision state")
-            if decision.get("findings") != qp.collect_findings(record):
+            # JSON persistence sorts object keys. Compare exact findings as a
+            # multiset, retaining duplicates but ignoring dimension iteration order.
+            want = sorted(json.dumps(f, sort_keys=True, ensure_ascii=False) for f in qp.collect_findings(record))
+            got = sorted(json.dumps(f, sort_keys=True, ensure_ascii=False) for f in decision.get("findings", []))
+            if got != want:
                 pair_errors.append("record/decision findings mismatch")
             if decision.get("decision") == "ALLOW":
                 allowed, reasons = qp.can_publish(record, key=key, require_signature=True, strict=True)

@@ -41,3 +41,5 @@ jobs:
           path: readiness-evidence/
           if-no-files-found: error
           retention-days: 90
+
+# Recheck after order-invariant findings comparison; all signatures remain mandatory.

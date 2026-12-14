@@ -209,6 +209,18 @@ class Readiness(unittest.TestCase):
         self.assertFalse(cer.evaluate(root, None, min_runs=4, min_videos=3)[0])
         self.assertFalse(cer.evaluate(root, "wrong", min_runs=4, min_videos=3)[0])
 
+    def test_findings_order_only_is_not_tampering(self):
+        root = self.collect(4, lambda d,i: drop_file_from_package(d,"render_manifest"))
+        p = os.path.join(root, "r0", "quality_decision.json")
+        dec = jload(p)
+        dec["findings"] = list(reversed(dec["findings"]))
+        qp.sign_decision(dec,KEY);jdump(dec,p)
+        ok,why,_=cer.evaluate(root,KEY,min_runs=4,min_videos=3)
+        self.assertNotIn("record/decision findings mismatch",why)
+        dec["findings"].append({"code":"fake","severity":"MINOR","message":"tamper"})
+        qp.sign_decision(dec,KEY);jdump(dec,p)
+        self.assertIn("record/decision findings mismatch",cer.evaluate(root,KEY,min_runs=4,min_videos=3)[1])
+
     def test_production_readiness_rejects_fixture_ids_without_api_provenance(self):
         root = self.collect(4)
         ok, why, _ = cer.evaluate(root, KEY, min_runs=4, min_videos=3, require_provenance=True)
