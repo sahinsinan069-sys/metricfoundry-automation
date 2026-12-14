@@ -448,6 +448,70 @@
           "excerpt": "friction between the pulley and the belt"
         }
       ]
+    },
+    "lead-screws": {
+      "title": "How a Lead Screw Turns Rotation into Linear Motion",
+      "heading": "LEAD SCREW",
+      "scenes": [
+        [
+          "ROTATING SCREW",
+          "A lead screw has a threaded shaft and a matching nut. Turning the shaft can move the nut along its axis."
+        ],
+        [
+          "GUIDED NUT",
+          "In this arrangement, a guide stops the nut from rotating. The nut moves along the turning shaft."
+        ],
+        [
+          "REVERSE MOTION",
+          "Reverse the rotation and the nut travels in the opposite direction."
+        ],
+        [
+          "LEAD AND TRAVEL",
+          "The lead is the distance traveled during one full turn. This mechanism converts rotation into controlled linear motion."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.thomsonlinear.com/en/newsroom/20180807-na",
+          "excerpt": "Translating the rotational motion of the motorized lead screw into the axial motion needed to move the load back and forth requires restraining the nut."
+        },
+        {
+          "url": "https://www.thomsonlinear.com/en/products/lead-screws",
+          "excerpt": "Lead Screw and Lead Nut Assembly"
+        }
+      ]
+    },
+    "pneumatic-cylinders": {
+      "title": "How a Double Acting Pneumatic Cylinder Moves",
+      "heading": "PNEUMATIC CYLINDER",
+      "scenes": [
+        [
+          "TWO AIR PORTS",
+          "A double acting air cylinder has a piston, a rod, and two air ports."
+        ],
+        [
+          "EXTENSION",
+          "Compressed air enters the chamber behind the piston. Air leaves the other chamber as the rod extends."
+        ],
+        [
+          "RETRACTION",
+          "Switch the air supply to the other side. The piston moves back and the rod retracts."
+        ],
+        [
+          "CONTROLLED MOTION",
+          "A control valve directs the air supply and exhaust. The cylinder converts air pressure into straight line motion."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.festo.com/gb/en/c/products/actuators/pneumatic-cylinders/piston-rod-cylinder-id_pim215",
+          "excerpt": "Double-acting cylinders, on the other hand, have two supply ports and are only actuated using compressed air."
+        },
+        {
+          "url": "https://www.festo.com/ae/en/c/products/actuators/pneumatic-cylinders-id_pim135",
+          "excerpt": "The double-acting cylinder requires compressed air for every direction of movement."
+        }
+      ]
     }
   }
 }

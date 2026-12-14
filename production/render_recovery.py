@@ -328,6 +328,43 @@ def diagram(d,topic,i,t,p):
         txt(d,c1,600,"FASTER",18,ORANGE);txt(d,c2,600,"SLOWER",18,CYAN)
         txt(d,270,650,"SAME ROTATION DIRECTION",18,WHITE,True)
         txt(d,270,685,"IDEAL NO-SLIP MOTION",16,STEEL)
+    elif topic=="lead-screws":
+        txt(d,270,225,"ROTATING SHAFT / GUIDED NUT",17,CYAN)
+        # Travel and rotation reverse together; cyclic movement is illustrative.
+        pos=[180,180+150*p,330-150*p,180+150*p][i]
+        phase=(pos-180)*math.pi/18
+        d.rounded_rectangle((62,392,478,443),radius=18,fill="#42586a",outline=STEEL,width=4)
+        for j in range(25):
+            x=70+18*j+(phase*18/(2*math.pi))%18
+            if x<460:d.line((x,438,x+13,397),fill=STEEL,width=3)
+        d.rounded_rectangle((int(pos)-39,365,int(pos)+39,470),radius=8,fill="#34495b",outline=CYAN,width=5)
+        d.line((90,520,450,520),fill=STEEL,width=8)
+        d.line((pos,470,pos,520),fill=CYAN,width=10)
+        txt(d,270,550,"ANTI-ROTATION GUIDE",17)
+        txt(d,270,312,"THREADED SHAFT",19,WHITE,True)
+        txt(d,pos,487,"NUT",17,ORANGE,True)
+        if i in (1,2,3):
+            arrow(d,(270,606),(185 if i==2 else 355,606),ORANGE)
+            txt(d,270,650,"REVERSE TRAVEL" if i==2 else "LINEAR TRAVEL",20,CYAN,True)
+        else:txt(d,270,640,"SCREW + NUT",21,CYAN,True)
+        if i==3:txt(d,270,685,"LEAD = TRAVEL PER TURN",17)
+    elif topic=="pneumatic-cylinders":
+        txt(d,270,225,"DOUBLE ACTING AIR CYLINDER",18,CYAN)
+        x=int([210,210+125*p,335-125*p,210+125*p][i])
+        d.rounded_rectangle((65,360,423,520),radius=20,fill="#35495c",outline=STEEL,width=5)
+        d.rectangle((75,375,x-9,505),fill="#197d9a" if i in (1,3) else "#27394b")
+        d.rectangle((x+9,375,413,505),fill="#197d9a" if i==2 else "#27394b")
+        d.rectangle((x-9,375,x+9,505),fill=ORANGE)
+        d.rectangle((x+9,428,x+112,449),fill=STEEL)
+        d.rectangle((417,417,429,461),fill=STEEL)
+        d.line((110,520,110,595),fill=CYAN,width=10)
+        d.line((390,520,390,595),fill=CYAN,width=10)
+        txt(d,110,620,"PORT A",18);txt(d,390,620,"PORT B",18)
+        if i in (1,3):
+            arrow(d,(110,578),(110,532));arrow(d,(390,532),(390,578),ORANGE);arrow(d,(260,300),(340,300))
+        elif i==2:
+            arrow(d,(390,578),(390,532));arrow(d,(110,532),(110,578),ORANGE);arrow(d,(340,300),(260,300))
+        txt(d,270,665,["PISTON / ROD","AIR IN A • EXHAUST B","AIR IN B • EXHAUST A","VALVE DIRECTS THE AIR"][i],17,CYAN,True)
     elif topic=="hydraulic-accumulators":
         txt(d,270,225,"GAS / FLUID SEPARATOR",20,CYAN)
         top,bot=285,620

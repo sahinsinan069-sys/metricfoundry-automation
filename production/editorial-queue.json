@@ -690,6 +690,22 @@
         ],
         "synthetic_disclosure": true
       }
+    },
+    {
+      "id": "lead-screws",
+      "title": "How a Lead Screw Turns Rotation into Linear Motion",
+      "format": "short",
+      "status": "planned",
+      "renderer": "render_lead_screws.py",
+      "description": "METRICFOUNDRY — Original conceptual schematic.\nSources:\nhttps://www.thomsonlinear.com/en/newsroom/20180807-na\nhttps://www.thomsonlinear.com/en/products/lead-screws\nNarration: synthetic Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts"
+    },
+    {
+      "id": "pneumatic-cylinders",
+      "title": "How a Double Acting Pneumatic Cylinder Moves",
+      "format": "short",
+      "status": "planned",
+      "renderer": "render_pneumatic_cylinders.py",
+      "description": "METRICFOUNDRY — Original conceptual schematic.\nSources:\nhttps://www.festo.com/gb/en/c/products/actuators/pneumatic-cylinders/piston-rod-cylinder-id_pim215\nhttps://www.festo.com/ae/en/c/products/actuators/pneumatic-cylinders-id_pim135\nNarration: synthetic Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
