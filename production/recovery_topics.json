@@ -51,7 +51,7 @@
         ],
         [
           "TRACTION LIMIT",
-          "An open differential lets the wheels rotate at different speeds, but a low grip wheel can limit useful drive torque."
+          "If one tire has very little grip, an open differential can limit the driving force available at the other wheel."
         ]
       ],
       "sources": [
