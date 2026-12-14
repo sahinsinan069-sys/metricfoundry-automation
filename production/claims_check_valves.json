@@ -31,7 +31,7 @@
     },
     "pat": {
       "url": "https://patents.google.com/patent/US20160186872A1/en",
-      "excerpt": "allowing fluid to flow through the quadrants described by the first disc check valve guide plate"
+      "excerpt": "creates open areas 1402 allowing fluid to flow through the quadrants described by the first disc check valve guide plate 170 and the second disc check valve guide plate 180, past the insert adapter, and then out and around the disc check valve 1420"
     },
     "dft": {
       "url": "https://www.derex.com/ValveDFTBasicCheck.html",
@@ -40,6 +40,10 @@
     "hat": {
       "url": "https://www.hattersley.com/general-valves/check-valves/",
       "excerpt": "Check valves permit flow in one direction only, and close automatically if flow reverses."
+    },
+    "study": {
+      "url": "https://www.mdpi.com/1996-1073/15/15/5393",
+      "excerpt": "After fluid flow around the disc, its flow direction redistributes"
     }
   },
   "claims": [
@@ -73,9 +77,10 @@
       "text": "The open passage lets fluid move around the disc.",
       "sources": [
         "o",
-        "pat"
+        "pat",
+        "study"
       ],
-      "note": "Disc-type geometry. Patent describes specific geometry; corroboration, not universal proof."
+      "note": "Disc-type geometry. Patent describes specific geometry; corroboration, not universal proof. Nozzle valve study corroborates flow around disc; patent excerpt is a specific disc valve geometry, not a claim that all check valves use it."
     },
     {
       "text": "The spring is compressed.",
