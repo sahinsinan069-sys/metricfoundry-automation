@@ -45,6 +45,10 @@ else:
     if not pairs or last<duration*0.75:
         report["warnings"].append("Insufficient subtitle coverage")
     report["subtitle_cues"]=len(pairs)
+    from whisper_script_match import parse_srt, subtitle_findings, DEFAULTS
+    findings=subtitle_findings(parse_srt(subs[0].read_text(encoding="utf-8-sig")),duration,DEFAULTS)
+    report["subtitle_readability_findings"]=findings
+    report["warnings"].extend(f["code"]+": "+f["message"] for f in findings if f["severity"] in ("MAJOR","CRITICAL"))
 report["requires_human_review"]=True
 report["semantic_review_performed"]=False
 report["automatic_technical_pass"]=not report["warnings"]

@@ -5,6 +5,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 from piper import PiperVoice
+from caption_timing import groups, allocate, fit_audio
 
 W,H=540,960
 BG="#101c29"; WHITE="#eff6ff"; CYAN="#51dce9"; STEEL="#aabccc"; ORANGE="#ffae57"
@@ -230,12 +231,11 @@ def render(topic):
         audio=audio*(0.80/peak)
         if rate is not None and sr!=rate: raise ValueError("Sample rate mismatch")
         rate=sr
+        captions=groups(sentence,max_words=5,max_chars=42)
+        audio=fit_audio(audio,rate,captions)
         audio=np.concatenate([audio,np.zeros(int(rate*.12),dtype=np.float32)])
         start=total;total+=len(audio)/rate;parts.append(audio);ends.append(total)
-        words=sentence.split();cursor=start
-        for j in range(0,len(words),5):
-            group=words[j:j+5];end=cursor+(total-start)*len(group)/len(words)
-            cues.append((cursor,end," ".join(group)));cursor=end
+        cues.extend(allocate(captions,start,total-start))
     if not 15<=total<=180: raise ValueError("Short duration outside limits")
     sf.write(out/(topic+".wav"),np.concatenate(parts),rate)
     (out/(topic+".srt")).write_text("\n\n".join(f"{i+1}\n{stamp(a)} --> {stamp(b)}\n{s}" for i,(a,b,s) in enumerate(cues))+"\n")

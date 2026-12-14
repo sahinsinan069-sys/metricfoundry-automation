@@ -6,6 +6,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image,ImageDraw,ImageFont
 from piper import PiperVoice
+from caption_timing import groups, allocate, fit_audio
 from bisect import bisect_right
 from functools import lru_cache
 W,H,FPS=960,540,24
@@ -114,12 +115,11 @@ def main():
             rate=sr;peak=float(np.max(np.abs(audio)))
             if peak<=0:raise ValueError("empty narration")
             audio=audio*.80/peak
+            captions=groups(sentence,max_words=8,max_chars=62)
+            audio=fit_audio(audio,sr,captions)
             audio=np.concatenate((audio,np.zeros(int(sr*.10),dtype=np.float32)))
             start=total;total+=len(audio)/sr;all_audio.append(audio)
-            words=sentence.split();pos=start
-            for i in range(0,len(words),8):
-                group=words[i:i+8];end=pos+(total-start)*len(group)/len(words)
-                cues.append((pos,end," ".join(group)));pos=end
+            cues.extend(allocate(captions,start,total-start))
         chap_end.append(total)
         chapter_data.append(dict(ch,start=chapter_start,end=total,duration=total-chapter_start))
         print("NARRATION CHAPTER",ch["id"],round(total-chapter_start,2),flush=True)
