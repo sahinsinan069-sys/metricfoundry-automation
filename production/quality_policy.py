@@ -145,6 +145,31 @@ def load_package(package_dir):
         if not p.startswith(root + os.sep):
             raise ValueError(f"paket dışına çıkan yol: {rel}")
         paths[name] = p
+    # Bind source files referenced by the claims document, even when not listed
+    # explicitly by the renderer. Resolve only paths inside the package.
+    if "claims" in paths and os.path.isfile(paths["claims"]):
+        with open(paths["claims"], encoding="utf-8") as f:
+            claims = json.load(f)
+        claim_dir = os.path.dirname(paths["claims"])
+        for claim in claims.get("claims", []):
+            for source in claim.get("sources", []):
+                rel = source.get("snapshot_file")
+                if not isinstance(rel, str) or not rel or os.path.isabs(rel):
+                    raise ValueError("invalid source snapshot path")
+                p = os.path.realpath(os.path.join(claim_dir, rel))
+                if not p.startswith(root + os.sep):
+                    raise ValueError("source snapshot escapes package")
+                name = "source_snapshot:" + os.path.relpath(p, root).replace(os.sep, "/")
+                if name in paths and paths[name] != p:
+                    raise ValueError("conflicting source snapshot binding")
+                paths[name] = p
+    policy = os.path.join(root, "platform_policy.snapshot.json")
+    if os.path.lexists(policy):
+        if os.path.islink(policy) or not os.path.isfile(policy):
+            raise ValueError("invalid platform policy snapshot")
+        if "platform_policy_snapshot" in paths and paths["platform_policy_snapshot"] != policy:
+            raise ValueError("conflicting policy binding")
+        paths["platform_policy_snapshot"] = policy
     return {"video_id": pj.get("video_id"), "paths": paths}
 
 
@@ -168,8 +193,11 @@ def can_publish(record, artifact_path=None, required=DIMENSIONS, max_age_hours=N
         meaningful = {k: v for k, v in (e.get("evidence") or {}).items() if k != "findings"}
         if e.get("checker") not in ALLOWED_CHECKERS[d] or not meaningful:
             reasons.append(f"{d}: PASSED ama denetçi/kanıt geçersiz")
-        if strict and e.get("checker") == "human_review" and not str(e.get("reviewer") or (e.get("evidence") or {}).get("reviewer") or "").strip():
-            reasons.append(f"{d}: human reviewer missing")
+        if strict and e.get("checker") == "human_review":
+            if not str(e.get("reviewer") or "").strip():
+                reasons.append(f"{d}: human reviewer missing")
+            if (e.get("evidence") or {}).get("reviewed_bindings") != record.get("bindings"):
+                reasons.append(f"{d}: human review bindings mismatch")
         if max_age_hours is not None:
             try:
                 age = (now or _now()) - datetime.fromisoformat(e["checked_at"])
@@ -254,6 +282,9 @@ def evaluate_gate(record, mode, package_dir=None, key=None, max_age_hours=None):
         files = pkg["paths"]
     ok, reasons = can_publish(record, files=files, key=key, require_signature=True,
                               strict=True, max_age_hours=max_age_hours)
+    if package_dir and "platform_policy_snapshot" not in files:
+        reasons.append("missing platform policy snapshot")
+        ok = False
     if package_dir and isinstance(record, dict) and pkg["video_id"] != record.get("video_id"):
         reasons.append("package video_id does not match signed record")
         ok = False

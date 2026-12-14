@@ -61,12 +61,18 @@ def run(package_dir, key=None, mode="shadow", policy_path=None, frame_provider=N
     for n in qp.REQUIRED_BINDINGS:
         if n not in paths or not os.path.isfile(paths[n]):
             raise ValueError(f"zorunlu paket dosyası yok: {n}")
+    policy = _json(policy_path or DEFAULT_POLICY)
+    if policy is not None:
+        # Persist exactly the policy object used in this audit. The subsequent
+        # gate rehashes it rather than trusting mutable external configuration.
+        qp.save_json(policy, os.path.join(package_dir, "platform_policy.snapshot.json"))
+    pkg = qp.load_package(package_dir)
+    paths = pkg["paths"]
     bindings = {n: qp.sha256_file(p) for n, p in paths.items() if os.path.isfile(p)}
     vid = pkg["video_id"] or "unknown"
     video = paths["video"]
     scenario, manifest = _json(paths.get("scenario")), _json(paths.get("render_manifest"))
     script, srt = _text(paths["script"]), _text(paths["subtitles"])
-    policy = _json(policy_path or DEFAULT_POLICY)
     dp = duration_provider or vs.probe_duration
     d = _guard("duration", lambda: dp(video))
     dur = d if isinstance(d, (int, float)) else None
@@ -112,6 +118,13 @@ def add_review(record_path, package_dir, dimension, reviewer, note, key):
     for n, h in rec["bindings"].items():
         if qp.sha256_file(pkg["paths"][n]) != h:
             raise ValueError(f"{n} değişmiş; önce yeniden denetim yapın")
+    prior = rec["dimensions"].get(dimension, {})
+    if prior.get("status") == FAILED or any(f.get("severity") in qp.BLOCKING for f in prior.get("evidence", {}).get("findings", [])):
+        raise ValueError("failed or blocking review requires correction and fresh audit")
+    if not str(note or "").strip() or not str(reviewer or "").strip():
+        raise ValueError("reviewer and review note required")
+    if set(pkg["paths"]) != set(rec["bindings"]):
+        raise ValueError("package binding set changed; re-audit required")
     qp.set_result(rec, dimension, PASSED, "human_review", {"note": note, "reviewed_bindings": dict(rec["bindings"])}, reviewer=reviewer)
     qp.sign_record(rec, key, key_id=rec["signature"].get("key_id", "k1"))
     qp.save_json(rec, record_path)

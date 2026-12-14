@@ -28,8 +28,12 @@ def evaluate(root, key, min_runs=10, min_videos=3):
                 pair_errors.append("invalid decision state")
             if decision.get("findings") != qp.collect_findings(record):
                 pair_errors.append("record/decision findings mismatch")
-            if decision.get("decision") == "ALLOW" and any(f["severity"] in qp.BLOCKING for f in qp.collect_findings(record)):
-                pair_errors.append("ALLOW with blocking findings")
+            if decision.get("decision") == "ALLOW":
+                allowed, reasons = qp.can_publish(record, key=key, require_signature=True, strict=True)
+                if not allowed:
+                    pair_errors.append("ALLOW contradicts recomputed signed record: " + "; ".join(reasons))
+                if "platform_policy_snapshot" not in record.get("bindings", {}):
+                    pair_errors.append("ALLOW missing signed policy snapshot")
     why = list(pair_errors)
     run_ids = [str((r.get("run_context") or {}).get("GITHUB_RUN_ID") or "") for r in recs]
     if not all(run_ids) or len(set(run_ids)) != len(run_ids):

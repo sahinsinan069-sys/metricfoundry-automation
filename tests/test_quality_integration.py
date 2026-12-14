@@ -97,6 +97,29 @@ class E2E(unittest.TestCase):
             d = fresh_package(); rec, _, _ = run(d); open(os.path.join(d, name), "a").write(" ")
             self.assertEqual(regate(d, rec)["decision"], "BLOCK", name)
 
+    def test_snapshot_and_policy_tamper_blocks(self):
+        for name in ("sources/src1.txt", "platform_policy.snapshot.json"):
+            d = fresh_package(); rec, dec, _ = run(d)
+            self.assertEqual(dec["decision"], "ALLOW")
+            self.assertIn("platform_policy_snapshot", rec["bindings"])
+            self.assertIn("source_snapshot:sources/src1.txt", rec["bindings"])
+            with open(os.path.join(d, name), "a") as f: f.write(" ")
+            self.assertEqual(regate(d, rec)["decision"], "BLOCK", name)
+
+    def test_source_path_escape_refused(self):
+        d = fresh_package(); p = os.path.join(d, "claims.json")
+        c = jload(p); c["claims"][0]["sources"][0]["snapshot_file"] = "../../outside.txt"; jdump(c, p)
+        with self.assertRaises(ValueError): run(d)
+
+    def test_failed_review_cannot_be_overridden(self):
+        d = fresh_package(); c = jload(os.path.join(d, "claims.json"))
+        c["claims"][0]["sources"][0]["excerpt"] = "unsupported statement"
+        jdump(c, os.path.join(d, "claims.json"))
+        rec, dec, out = run(d)
+        self.assertEqual(rec["dimensions"]["semantic"]["status"], "FAILED")
+        with self.assertRaises(ValueError):
+            qo.add_review(os.path.join(out,"quality_record.json"), d, "semantic", "fixture", "override", KEY)
+
     def test_audio_fix_requires_reaudit(self):
         d = fresh_package(); v = os.path.join(d, "video.mp4"); fixed = os.path.join(d, "fixed.mp4")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", v, "-af", "volume=1.2", "-c:v", "copy", fixed], check=True); os.replace(fixed, v)
@@ -203,6 +226,14 @@ class Readiness(unittest.TestCase):
         dec["would_block"] = not dec["would_block"]
         jdump(dec, p)
         self.assertFalse(cer.evaluate(root, KEY, min_runs=4, min_videos=3)[0])
+
+    def test_signed_allow_cannot_override_failed_dimension(self):
+        root = self.collect(4, lambda d,i: drop_file_from_package(d,"render_manifest") if i==0 else None)
+        p = os.path.join(root,"r0","quality_decision.json")
+        dec = jload(p); dec["decision"]="ALLOW"; dec["would_block"]=False; qp.sign_decision(dec,KEY); jdump(dec,p)
+        ok,why,_ = cer.evaluate(root,KEY,min_runs=4,min_videos=3)
+        self.assertFalse(ok)
+        self.assertTrue(any("contradicts recomputed" in w for w in why),why)
 
     def test_not_ready_when_a_dimension_never_passed_or_crashed(self):
         root = self.collect(4, lambda d, i: drop_file_from_package(d, "render_manifest"))
