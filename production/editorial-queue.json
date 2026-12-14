@@ -203,7 +203,7 @@
       "id": "hydraulic-accumulators",
       "title": "How Hydraulic Accumulators Work",
       "format": "short",
-      "status": "audiovisual_review_pass",
+      "status": "scheduled_verified",
       "renderer": "render_hydraulic_accumulators.py",
       "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
@@ -231,7 +231,9 @@
         "voice_dataset": "LJ Speech public-domain, Piper model card inspected",
         "synthetic_disclosure": true
       },
-      "contains_synthetic_media": true
+      "contains_synthetic_media": true,
+      "youtube_id": "5LKtuLhui-8",
+      "publish_at": "2026-12-14T11:00:00Z"
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
