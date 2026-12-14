@@ -1,0 +1,46 @@
+name: Actual shadow solenoid-valves
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shadow-actual-solenoid-valves.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16708358325'
+          run-id: 49191197118
+          github-token: ${{ github.token }}
+          path: output
+          merge-multiple: true
+      - name: Recheck exact artifact and transcribe actual audio
+        run: |
+          echo 'd430ccd8cd20b8828e9064b22d702e8f890ba7544e25a00a035d4f111309b6c5  output/solenoid-valves.mp4' | sha256sum --check
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install 'faster-whisper==1.2.1' numpy
+          python production/recovery_asr.py
+          python production/quality_check.py
+      - name: Real shadow gate only; no publication permission
+        env:
+          QUALITY_RECORD_KEY: ${{ secrets.QUALITY_RECORD_KEY }}
+        run: python production/shadow_actual.py solenoid-valves
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-shadow-solenoid-valves
+          path: shadow-evidence/
+          if-no-files-found: error
+          retention-days: 90

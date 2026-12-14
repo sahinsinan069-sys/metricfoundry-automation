@@ -1,0 +1,46 @@
+name: Actual shadow hydraulic-accumulators
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shadow-actual-hydraulic-accumulators.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16707181563'
+          run-id: 49187855282
+          github-token: ${{ github.token }}
+          path: output
+          merge-multiple: true
+      - name: Recheck exact artifact and transcribe actual audio
+        run: |
+          echo '4ca1924f56bb160add82cc9a7bbf5556dc76b66e9f4cace476af4ccae5be7555  output/hydraulic-accumulators.mp4' | sha256sum --check
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install 'faster-whisper==1.2.1' numpy
+          python production/recovery_asr.py
+          python production/quality_check.py
+      - name: Real shadow gate only; no publication permission
+        env:
+          QUALITY_RECORD_KEY: ${{ secrets.QUALITY_RECORD_KEY }}
+        run: python production/shadow_actual.py hydraulic-accumulators
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-shadow-hydraulic-accumulators
+          path: shadow-evidence/
+          if-no-files-found: error
+          retention-days: 90
