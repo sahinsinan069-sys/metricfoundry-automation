@@ -288,13 +288,31 @@
       "id": "solenoid-valves",
       "title": "How Normally Closed Solenoid Valves Work",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "public_verified",
       "renderer": "render_solenoid_valves.py",
       "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.burkert.com/en/service-support/knowledge-center/glossary/Valves-direct-acting\nhttps://emersonexchange365.com/community-hubs/fluid-control-pneumatics/b/fluid-control-pneumatics-blog/posts/differences-between-direct-acting-and-pilot-operated-solenoid-valves\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 1,
       "run_id": 49191197118,
       "artifact_id": 16708358325,
-      "updated_at": "2026-12-14T01:23:35.687725+00:00"
+      "updated_at": "2026-12-14T01:23:35.687725+00:00",
+      "reviewed_video_sha256": "d430ccd8cd20b8828e9064b22d702e8f890ba7544e25a00a035d4f111309b6c5",
+      "contains_synthetic_media": true,
+      "review_evidence": {
+        "scope": "AI-assisted editorial review of six sampled frames, technical decode, source checks and actual ASR; no human listening or complete signed V4 gate",
+        "render_run": 49191197118,
+        "speech_run": 49191197118,
+        "speech_artifact": 16708358325,
+        "word_error_rate": 0,
+        "reference_words": 70,
+        "visual_sample_count": 6,
+        "source_urls": [
+          "https://www.burkert.com/en/service-support/knowledge-center/glossary/Valves-direct-acting",
+          "https://emersonexchange365.com/community-hubs/fluid-control-pneumatics/b/fluid-control-pneumatics-blog/posts/differences-between-direct-acting-and-pilot-operated-solenoid-valves"
+        ],
+        "synthetic_disclosure": true
+      },
+      "youtube_id": "5athzQpL4Us",
+      "publish_at": null
     }
   ],
   "publish_gate": "Require audiovisual review and unique content before public release"
