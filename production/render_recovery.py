@@ -1,4 +1,4 @@
-"""Original engineering schematics + local Kokoro narration. Output is NOT an editorial approval."""
+"""Original engineering schematics + local Piper narration. Output is NOT an editorial approval."""
 import json, math, subprocess, io, wave, hashlib
 from pathlib import Path
 import numpy as np
@@ -57,7 +57,72 @@ def diagram(d,topic,i,t,p):
         txt(d,270,560,"GEARSET",19,CYAN,True)
         if i==3: txt(d,270,670,"LOW GRIP CAN LIMIT DRIVE",19,ORANGE)
         else: txt(d,270,670,"WHEEL SPEEDS (ILLUSTRATIVE)",17)
-    else:
+    elif topic=="rack-pinion-steering":
+        txt(d,270,225,"ROTARY INPUT",19,CYAN)
+        a=math.sin(t*1.15)*.6
+        cx,cy=270,335
+        d.ellipse((cx-54,cy-54,cx+54,cy+54),fill="#42586a",outline=STEEL,width=4)
+        for j in range(12):
+            angle=a+j*math.pi/6
+            d.line((cx+48*math.cos(angle),cy+48*math.sin(angle),cx+62*math.cos(angle),cy+62*math.sin(angle)),fill=STEEL,width=9)
+        d.line((cx,cy,cx+42*math.cos(a),cy+42*math.sin(a)),fill=CYAN,width=5)
+        d.line((270,254,270,281),fill=STEEL,width=12)
+        shift=int(-a*58)
+        x=95+shift
+        d.rectangle((x,399,x+350,430),fill="#42586a",outline=STEEL,width=3)
+        for k in range(16): d.rectangle((x+k*22,389,x+k*22+10,401),fill=STEEL)
+        txt(d,270,460,"TOOTHED RACK",19,WHITE,True)
+        arrow(d,(270,490),(270-80 if math.cos(t*1.15)>0 else 350,490),ORANGE)
+        for side,wx in ((-1,100),(1,440)):
+            end=(wx+shift//3,592)
+            d.line((x if side<0 else x+350,420,*end),fill=STEEL,width=8)
+            d.rounded_rectangle((end[0]-25,end[1]-38,end[0]+25,end[1]+38),radius=9,fill="#35495c",outline=CYAN,width=3)
+        txt(d,270,665,"STEERING LINKS / ROAD WHEELS",17)
+    elif topic=="ball-screws":
+        txt(d,270,225,"SCREW AND NON-ROTATING NUT",18,CYAN)
+        d.rounded_rectangle((65,362,475,425),radius=20,fill="#42586a",outline=STEEL,width=3)
+        phase=int(t*65)%35
+        for x in range(43+phase,475,35):
+            if 65<=x<=442: d.line((x,420,x+30,368),fill=STEEL,width=4)
+        nx=270+int(75*math.sin(t*.8))
+        d.rounded_rectangle((nx-90,330,nx+90,462),radius=13,outline=CYAN,width=5)
+        for j in range(5):
+            x=nx-70+int((j*28+t*45)%140)
+            d.ellipse((x-7,340,x+7,354),fill=ORANGE)
+        txt(d,270,300,"NUT TRAVELS ALONG SHAFT",17)
+        arrow(d,(270,482),(350 if math.cos(t*.8)>0 else 190,482),ORANGE)
+        txt(d,270,530,"BALL RETURN • SIMPLIFIED",18,CYAN)
+        d.rounded_rectangle((145,560,395,650),radius=45,outline=STEEL,width=5)
+        for j in range(8):
+            a=t*2+j*math.pi/4
+            x=270+110*math.cos(a);y=605+40*math.sin(a)
+            d.ellipse((x-8,y-8,x+8,y+8),fill=ORANGE)
+        txt(d,270,685,"ROLLING BALLS RECIRCULATE",18)
+    elif topic=="solenoid-valves":
+        txt(d,270,220,"NORMALLY CLOSED • DIRECT ACTING",17,CYAN)
+        energized=i==2
+        lift=48*min(1,p*3) if energized else 0
+        d.rounded_rectangle((145,260,395,452),radius=20,outline=STEEL,width=4)
+        for x in (168,335):
+            for y in range(290,421,17):
+                d.rounded_rectangle((x,y,x+37,y+10),radius=4,fill=ORANGE if energized else "#526779")
+        txt(d,270,275,"COIL",17)
+        spring=[(270,294)]
+        for j in range(8): spring.append((250 if j%2==0 else 290,305+j*(10-lift/16)))
+        spring.append((270,390-lift))
+        d.line(spring,fill=STEEL,width=4)
+        d.rectangle((250,390-lift,290,506-lift),fill=STEEL)
+        d.rounded_rectangle((230,500-lift,310,516-lift),radius=6,fill=ORANGE)
+        d.rectangle((60,516,480,610),fill="#25384a",outline=STEEL,width=4)
+        d.line((65,555,230,555,230,516),fill=CYAN,width=24)
+        d.line((310,516,310,580,475,580),fill=CYAN if energized else "#42586a",width=24)
+        if energized:
+            d.line((230,516,230,490,310,490,310,516),fill=CYAN,width=10)
+            arrow(d,(350,580),(460,580))
+        else: d.line((230,516,310,516),fill=ORANGE,width=7)
+        txt(d,105,635,"INLET",17);txt(d,435,635,"OUTLET",17)
+        txt(d,270,683,"OPEN / COIL ON" if energized else "CLOSED / COIL OFF",20,ORANGE if energized else WHITE,True)
+    elif topic=="hydraulic-accumulators":
         txt(d,270,225,"GAS / FLUID SEPARATOR",20,CYAN)
         top,bot=285,620
         level=450 if i==0 else 500-120*p if i==1 else 380+120*p if i==2 else 450
@@ -70,6 +135,8 @@ def diagram(d,topic,i,t,p):
         if i==1: arrow(d,(420,665),(420,590));txt(d,420,690,"IN",18,CYAN)
         elif i==2: arrow(d,(420,590),(420,665));txt(d,420,690,"OUT",18,CYAN)
         else: txt(d,270,690,"HYDRAULIC CIRCUIT",18)
+    else:
+        raise ValueError("No diagram registered for "+topic)
 def stamp(t):
     ms=round(t*1000);return f"{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}"
 def wrap(d,s,n=24):

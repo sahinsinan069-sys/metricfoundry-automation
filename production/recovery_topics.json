@@ -96,6 +96,102 @@
           "excerpt": "Pressure accumulators use the compressibility of nitrogen to absorb and store energy."
         }
       ]
+    },
+    "rack-pinion-steering": {
+      "title": "How Rack and Pinion Steering Works",
+      "heading": "RACK AND PINION",
+      "scenes": [
+        [
+          "TURN THE WHEEL",
+          "How does a steering wheel turn the front wheels of a car? The key is a rack and pinion mechanism."
+        ],
+        [
+          "ROTATING PINION",
+          "The steering shaft rotates a small gear called the pinion. Its teeth engage a straight toothed rack."
+        ],
+        [
+          "SIDEWAYS MOTION",
+          "As the gear rotates, it moves the rack sideways. Turning the gear the other way reverses that motion."
+        ],
+        [
+          "STEERING LINKAGE",
+          "The rack moves the steering links, which turn the road wheels. Rotation becomes a controlled sideways movement."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.thyssenkrupp-automotive-technology.com/en/stories/steering-gear-past-present-future",
+          "excerpt": "translated the rotary motion of the steering wheel into a linear motion that turned the wheels"
+        },
+        {
+          "url": "https://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/",
+          "excerpt": "are converted to rack axial force to change tire direction"
+        }
+      ]
+    },
+    "ball-screws": {
+      "title": "How Ball Screws Work",
+      "heading": "BALL SCREWS",
+      "scenes": [
+        [
+          "ROTATION TO TRAVEL",
+          "A ball screw turns rotation into precise linear movement. It uses a threaded shaft and a matching nut."
+        ],
+        [
+          "ROLLING CONTACT",
+          "Small steel balls roll in matching grooves between the shaft and the nut. This reduces sliding friction."
+        ],
+        [
+          "BALL RETURN",
+          "A return passage guides the balls back into the loaded groove, so they can circulate repeatedly."
+        ],
+        [
+          "CONTROLLED MOTION",
+          "When the screw rotates and the nut is prevented from rotating, the nut travels along the shaft. Machine tools use this motion for positioning."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.thk.com/eu/en/products/ball_screw/",
+          "excerpt": "balls under a load roll in the raceway cut between the screw shaft and the nut"
+        },
+        {
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112103174/module4/lec4/2.html",
+          "excerpt": "the balls repeat the same recirculation inside the return tube"
+        }
+      ]
+    },
+    "solenoid-valves": {
+      "title": "How Normally Closed Solenoid Valves Work",
+      "heading": "SOLENOID VALVES",
+      "scenes": [
+        [
+          "ELECTRIC FLOW CONTROL",
+          "A normally closed direct acting solenoid valve uses electricity to control the flow of a fluid."
+        ],
+        [
+          "POWER OFF",
+          "Without power, a spring holds the moving seal against its seat. This blocks the flow passage."
+        ],
+        [
+          "POWER ON",
+          "Current through the coil creates a magnetic field. It pulls the moving core away from the seat and opens the passage."
+        ],
+        [
+          "POWER REMOVED",
+          "When power is removed, the spring pushes the seal back onto its seat. The valve closes again."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.burkert.com/en/service-support/knowledge-center/glossary/Valves-direct-acting",
+          "excerpt": "the core is pulled with the seal into the solenoid coil"
+        },
+        {
+          "url": "https://emersonexchange365.com/community-hubs/fluid-control-pneumatics/b/fluid-control-pneumatics-blog/posts/differences-between-direct-acting-and-pilot-operated-solenoid-valves",
+          "excerpt": "a movable core (or plunger), spring and/or fulcrum lever are found inside the valve body"
+        }
+      ]
     }
   }
 }
