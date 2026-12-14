@@ -151,7 +151,7 @@
       "format": "short",
       "status": "scheduled_verified",
       "renderer": "render_disc_brakes.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://www.akebono-brake.com/english/product_technology/product/automotive/disc/\nhttps://mechanics.ju.se/MachineElements/brakes-clutches.html\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828209+00:00",
       "previous_candidate": {
@@ -187,7 +187,7 @@
       "format": "short",
       "status": "public_verified",
       "renderer": "render_differential_gears.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://mechanics.ju.se/MachineElements/transmissions.html\nhttps://pmc.ncbi.nlm.nih.gov/articles/PMC3956495/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 3,
       "updated_at": "2026-12-14T01:12:17.939028+00:00",
       "superseded_candidates": [
@@ -230,7 +230,7 @@
       "format": "short",
       "status": "scheduled_verified",
       "renderer": "render_hydraulic_accumulators.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original educational schematic. Sources:\nhttps://betterfit-us.hydac.com/faq/how-does-an-accumulator-work/\nhttps://www.hansa-flex.co.uk/products/drive-and-control-technology/pressure-accumulators/\n#Engineering #Shorts\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/",
       "render_attempts": 2,
       "updated_at": "2026-12-14T00:53:37.828227+00:00",
       "previous_candidate": {
@@ -264,25 +264,35 @@
       "id": "rack-pinion-steering",
       "title": "How Rack and Pinion Steering Works",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_rack_pinion_steering.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thyssenkrupp-automotive-technology.com/en/stories/steering-gear-past-present-future\nhttps://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thyssenkrupp-automotive-technology.com/en/stories/steering-gear-past-present-future\nhttps://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 1,
-      "run_id": 49191197118,
-      "artifact_id": 16708328585,
-      "updated_at": "2026-12-14T01:23:35.687706+00:00"
+      "updated_at": "2026-12-14T01:23:35.687706+00:00",
+      "superseded_candidates": [
+        {
+          "artifact_id": 16708328585,
+          "run_id": 49191197118,
+          "reason": "Improve road wheel angle representation"
+        }
+      ]
     },
     {
       "id": "ball-screws",
       "title": "How Ball Screws Work",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "planned",
       "renderer": "render_ball_screws.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thk.com/eu/en/products/ball_screw/\nhttps://archive.nptel.ac.in/content/storage2/courses/112103174/module4/lec4/2.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thk.com/eu/en/products/ball_screw/\nhttps://archive.nptel.ac.in/content/storage2/courses/112103174/module4/lec4/2.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 1,
-      "run_id": 49191197118,
-      "artifact_id": 16707419396,
-      "updated_at": "2026-12-14T01:23:35.687722+00:00"
+      "updated_at": "2026-12-14T01:23:35.687722+00:00",
+      "superseded_candidates": [
+        {
+          "artifact_id": 16707419396,
+          "run_id": 49191197118,
+          "reason": "Correct rolling contact and reverse rotation display"
+        }
+      ]
     },
     {
       "id": "solenoid-valves",
@@ -290,7 +300,7 @@
       "format": "short",
       "status": "public_verified",
       "renderer": "render_solenoid_valves.py",
-      "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.burkert.com/en/service-support/knowledge-center/glossary/Valves-direct-acting\nhttps://emersonexchange365.com/community-hubs/fluid-control-pneumatics/b/fluid-control-pneumatics-blog/posts/differences-between-direct-acting-and-pilot-operated-solenoid-valves\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
+      "description": "METRICFOUNDRY — Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.burkert.com/en/service-support/knowledge-center/glossary/Valves-direct-acting\nhttps://emersonexchange365.com/community-hubs/fluid-control-pneumatics/b/fluid-control-pneumatics-blog/posts/differences-between-direct-acting-and-pilot-operated-solenoid-valves\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 1,
       "run_id": 49191197118,
       "artifact_id": 16708358325,

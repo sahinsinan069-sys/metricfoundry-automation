@@ -74,21 +74,27 @@ def diagram(d,topic,i,t,p):
         txt(d,270,460,"TOOTHED RACK",19,WHITE,True)
         arrow(d,(270,490),(270-80 if math.cos(t*1.15)>0 else 350,490),ORANGE)
         for side,wx in ((-1,100),(1,440)):
-            end=(wx+shift//3,592)
-            d.line((x if side<0 else x+350,420,*end),fill=STEEL,width=8)
-            d.rounded_rectangle((end[0]-25,end[1]-38,end[0]+25,end[1]+38),radius=9,fill="#35495c",outline=CYAN,width=3)
+            end=(wx,592)
+            turn=-a*.65
+            arm=(wx+int(26*math.cos(turn)),592+int(26*math.sin(turn)))
+            d.line((x if side<0 else x+350,420,*arm),fill=STEEL,width=8)
+            # Fixed wheel pivot; angle changes with rack travel.
+            corners=[(wx+dx*math.cos(turn)-dy*math.sin(turn),592+dx*math.sin(turn)+dy*math.cos(turn)) for dx,dy in ((-25,-38),(25,-38),(25,38),(-25,38))]
+            d.polygon(corners,fill="#35495c",outline=CYAN,width=3)
+            d.ellipse((wx-4,588,wx+4,596),fill=ORANGE)
         txt(d,270,665,"STEERING LINKS / ROAD WHEELS",17)
     elif topic=="ball-screws":
         txt(d,270,225,"SCREW AND NON-ROTATING NUT",18,CYAN)
         d.rounded_rectangle((65,362,475,425),radius=20,fill="#42586a",outline=STEEL,width=3)
-        phase=int(t*65)%35
+        phase=int(75*math.sin(t*.8))%35
         for x in range(43+phase,475,35):
             if 65<=x<=442: d.line((x,420,x+30,368),fill=STEEL,width=4)
         nx=270+int(75*math.sin(t*.8))
         d.rounded_rectangle((nx-90,330,nx+90,462),radius=13,outline=CYAN,width=5)
         for j in range(5):
             x=nx-70+int((j*28+t*45)%140)
-            d.ellipse((x-7,340,x+7,354),fill=ORANGE)
+            d.ellipse((x-7,355,x+7,369),fill=ORANGE)
+            d.ellipse((x-7,418,x+7,432),fill=ORANGE)
         txt(d,270,300,"NUT TRAVELS ALONG SHAFT",17)
         arrow(d,(270,482),(350 if math.cos(t*.8)>0 else 190,482),ORANGE)
         txt(d,270,530,"BALL RETURN • SIMPLIFIED",18,CYAN)
