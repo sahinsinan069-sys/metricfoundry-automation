@@ -288,6 +288,102 @@
           "excerpt": "the velocity variation induced by one joint can be made to cancel that of the other"
         }
       ]
+    },
+    "check-valves": {
+      "title": "How a Check Valve Stops Reverse Flow",
+      "heading": "CHECK VALVES",
+      "scenes": [
+        [
+          "ONE WAY FLOW",
+          "A check valve lets fluid move in one direction. It closes when the flow tries to reverse."
+        ],
+        [
+          "FORWARD PRESSURE",
+          "In a spring loaded disc valve, forward pressure pushes the disc away from its seat."
+        ],
+        [
+          "PASSAGE OPENS",
+          "The open passage lets fluid move around the disc. The spring is compressed."
+        ],
+        [
+          "CLOSING",
+          "When the pressure difference falls, the spring moves the disc back onto its seat. This helps prevent reverse flow."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.grundfos.com/uk/learn/research-and-insights/non-return-valve",
+          "excerpt": "A non-return valve allows a medium to flow in only one direction"
+        },
+        {
+          "url": "https://www.spiraxsarco.com/learn-about-steam/pipeline-ancillaries/check-valves?sc_lang=en-GB",
+          "excerpt": "the spring forces the disc back onto its seat"
+        }
+      ]
+    },
+    "ratchet-mechanisms": {
+      "title": "How a Ratchet and Pawl Control Motion",
+      "heading": "RATCHET AND PAWL",
+      "scenes": [
+        [
+          "ONE WAY ROTATION",
+          "A ratchet wheel has shaped teeth. A small part called a pawl engages those teeth."
+        ],
+        [
+          "DRIVING STROKE",
+          "A moving lever and its driving pawl can advance the wheel by one or more teeth."
+        ],
+        [
+          "RETURN STROKE",
+          "On the return stroke, the driving pawl slides over the teeth. A holding pawl can stop the wheel from turning backward."
+        ],
+        [
+          "REPEAT",
+          "Repeating this motion advances the wheel in steps. The shape of the teeth and the pawls determines how the mechanism behaves."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/examples.html",
+          "excerpt": "a link designed to engage with the ratchet teeth"
+        },
+        {
+          "url": "https://www.roymech.co.uk/Useful_Tables/Cams_Springs/Mechanism.html",
+          "excerpt": "one-way motion, incremental movement and mechanical indexing"
+        }
+      ]
+    },
+    "geneva-drive": {
+      "title": "How a Geneva Drive Creates Intermittent Motion",
+      "heading": "GENEVA DRIVE",
+      "scenes": [
+        [
+          "CONTINUOUS INPUT",
+          "A Geneva drive converts steady rotation into a series of steps, with pauses between them."
+        ],
+        [
+          "PIN ENTERS SLOT",
+          "A pin on a rotating driver enters a slot in the driven wheel."
+        ],
+        [
+          "INDEXING STEP",
+          "As the driver continues to turn, the pin pushes the slot sideways. This rotates the driven wheel through a fixed step."
+        ],
+        [
+          "DWELL",
+          "When the pin leaves the slot, the wheel pauses until the next engagement. A locking surface can hold its position during this pause."
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt8.html",
+          "excerpt": "An interesting example of intermittent gearing is the Geneva Wheel"
+        },
+        {
+          "url": "https://www.roymech.co.uk/Useful_Tables/Cams_Springs/Mechanism.html",
+          "excerpt": "Geneva, star wheel, cam indexer or other indexing mechanism"
+        }
+      ]
     }
   }
 }

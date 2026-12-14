@@ -212,6 +212,69 @@ def diagram(d,topic,i,t,p):
         d.ellipse((x-6,y-6,x+6,y+6),fill=CYAN)
         txt(d,270,637,"CONSTANT INPUT / VARYING OUTPUT",16)
         txt(d,270,680,"MATCHED DOUBLE JOINTS CAN CANCEL" if i==3 else "SINGLE JOINT AT AN ANGLE",15,ORANGE)
+    elif topic=="check-valves":
+        txt(d,270,220,"SPRING LOADED DISC VALVE",18,CYAN)
+        lift=0 if i==0 else 54*min(1,p*2) if i==1 else 54 if i==2 else 54*max(0,1-p*2)
+        d.rounded_rectangle((55,335,485,570),radius=26,outline=STEEL,width=7)
+        d.line((60,385,182,385,215,430),fill=STEEL,width=8)
+        d.line((60,520,182,520,215,475),fill=STEEL,width=8)
+        d.line((215,430,215,475),fill=ORANGE,width=6)
+        dx=215+lift
+        d.rounded_rectangle((dx-5,408,dx+14,497),radius=5,fill=ORANGE,outline=STEEL,width=2)
+        d.line((dx+14,453,420,453),fill=STEEL,width=5)
+        spring=[(dx+17,453)]
+        for j in range(1,13):spring.append((dx+17+(420-dx-17)*j/13,435 if j%2 else 471))
+        spring.append((420,453));d.line(spring,fill=STEEL,width=4)
+        if lift>18:
+            for y in (405,502):arrow(d,(72,y),(160,y));arrow(d,(326,y),(465,y))
+            txt(d,270,615,"OPEN • FORWARD FLOW",19,CYAN,True)
+        else:
+            arrow(d,(450,453),(380,453),ORANGE);txt(d,270,615,"CLOSED • REVERSE FLOW BLOCKED",17,ORANGE,True)
+        txt(d,110,310,"INLET",17);txt(d,430,310,"OUTLET",17)
+        txt(d,270,675,"SCHEMATIC • NOT TO SCALE",17)
+    elif topic=="ratchet-mechanisms":
+        txt(d,270,220,"DRIVE AND HOLDING PAWLS",18,CYAN)
+        cycle=t%2.4; step=math.floor(t/2.4)
+        a=(step+min(1,cycle/1.2))*math.pi/6
+        cx,cy=270,510;pts=[]
+        for k in range(12):
+            theta=a+k*math.pi/6
+            for r,off in [(88,0),(110,.36),(88,.50)]:
+                pts.append((cx+r*math.cos(theta+off),cy+r*math.sin(theta+off)))
+        d.polygon(pts,fill="#42586a",outline=STEEL,width=3)
+        d.ellipse((cx-25,cy-25,cx+25,cy+25),fill=BG,outline=CYAN,width=4)
+        d.line((cx,cy,cx+60*math.cos(a),cy+60*math.sin(a)),fill=CYAN,width=4)
+        armangle=-math.pi/2+.48*(min(1,cycle/1.2) if cycle<1.2 else max(0,2-cycle/1.2))
+        px=cx+155*math.cos(armangle);py=cy+155*math.sin(armangle)
+        tx=cx+108*math.cos(armangle);ty=cy+108*math.sin(armangle)
+        d.line((cx,cy,px,py),fill=STEEL,width=8)
+        d.polygon([(px-11,py-9),(px+12,py-9),(tx,ty)],fill=ORANGE)
+        d.polygon([(408,520),(408,547),(cx+105,cy+16)],fill=CYAN)
+        txt(d,270,285,"DRIVING LEVER / PAWL",17,ORANGE,True)
+        txt(d,270,660,"HOLDING PAWL LIMITS REVERSE MOTION",16,CYAN)
+    elif topic=="geneva-drive":
+        txt(d,270,220,"EXTERNAL FOUR-SLOT GENEVA",18,CYAN)
+        # Four-slot external Geneva: pin radius = centre distance / sqrt(2).
+        # Output orientation follows pin bearing during engagement; dwell otherwise.
+        x1,x2,y=145,345,470;cd=x2-x1;rad=cd/math.sqrt(2)
+        phase=(t*1.7+math.pi)%(2*math.pi)-math.pi
+        rev=math.floor((t*1.7+math.pi)/(2*math.pi))
+        clamp=max(-math.pi/4,min(math.pi/4,phase))
+        bearing=math.atan2(rad*math.sin(clamp),rad*math.cos(clamp)-cd)
+        if bearing<0:bearing+=2*math.pi
+        wheel_angle=bearing-rev*math.pi/2
+        d.ellipse((x1-50,y-50,x1+50,y+50),fill="#42586a",outline=STEEL,width=4)
+        px=x1+rad*math.cos(phase);py=y+rad*math.sin(phase)
+        d.line((x1,y,px,py),fill=ORANGE,width=9)
+        d.ellipse((x2-137,y-137,x2+137,y+137),fill="#42586a",outline=STEEL,width=4)
+        for k in range(4):
+            a=wheel_angle+k*math.pi/2
+            d.line((x2+27*math.cos(a),y+27*math.sin(a),x2+142*math.cos(a),y+142*math.sin(a)),fill=BG,width=18)
+        d.ellipse((x2-22,y-22,x2+22,y+22),fill=BG,outline=CYAN,width=4)
+        d.ellipse((px-7,py-7,px+7,py+7),fill=ORANGE)
+        txt(d,125,286,"DRIVER",17,ORANGE,True);txt(d,395,286,"SLOTTED WHEEL",17,CYAN,True)
+        txt(d,270,651,"INDEXING" if abs(phase)<=math.pi/4 else "DWELL",21,CYAN,True)
+        txt(d,270,685,"LOCKING SURFACE OMITTED IN DIAGRAM",15)
     elif topic=="hydraulic-accumulators":
         txt(d,270,225,"GAS / FLUID SEPARATOR",20,CYAN)
         top,bot=285,620
@@ -287,4 +350,10 @@ def render(topic):
         rc=proc.wait()
     if rc: raise RuntimeError("FFmpeg encoding failed")
     subprocess.run(["ffmpeg","-v","error","-xerror","-i",str(path),"-f","null","-"],check=True)
+    scenes=[]
+    for i,(title,narration) in enumerate(data["scenes"]):
+        start=ends[i-1] if i else 0
+        scenes.append({"id":f"s{i+1}","duration":ends[i]-start,"narration":narration,"type":"topic_diagram","data":{"label":title,"topic":topic}})
+    (out/"scenario.json").write_text(json.dumps({"video_id":topic,"format":"short","scenes":scenes},indent=2))
+    (out/"render_manifest.json").write_text(json.dumps({"video_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"scope":"renderer declaration; not pixel-level semantic proof","scenes":[{"id":sc["id"],"start":ends[i-1] if i else 0,"end":ends[i],"elements":[{"type":"diagram","topic":topic,"label":data["scenes"][i][0]}]} for i,sc in enumerate(scenes)]},indent=2))
     print("Rendered candidate, editorial review required",topic,total)
