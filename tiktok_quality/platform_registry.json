@@ -1,0 +1,24 @@
+{
+  "project": "METRICFOUNDRY V4",
+  "platforms": {
+    "youtube": {
+      "queue": "production/editorial-queue.json",
+      "publisher": "production/publish_queue.py",
+      "configuration": "production/studio-budget.json",
+      "mode": "unchanged_existing_automation"
+    },
+    "tiktok": {
+      "queue": "tiktok_quality/delivery_ledger.json",
+      "repair_plan": "tiktok_v4/repair_plan.json",
+      "quality_gate": "tiktok_v4/gate.py",
+      "preflight": "tiktok_quality/preflight.py",
+      "mode": "repair_only",
+      "automatic_publish": false
+    }
+  },
+  "shared": {
+    "quality_policy": "production/quality_policy.py",
+    "budget_minor": 0,
+    "notes": "Do not use YouTube uploader for TikTok. Platform-specific approval and delivery records are required. No secrets in registry."
+  }
+}

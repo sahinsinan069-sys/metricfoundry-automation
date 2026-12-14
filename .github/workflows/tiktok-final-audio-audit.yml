@@ -1,0 +1,38 @@
+name: TikTok Audio V3 encoded AAC verification
+on:
+  push:
+    branches: [integration/tiktok-audio-v3-20261214]
+    paths: ['.github/workflows/tiktok-final-audio-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16806660213'
+          run-id: 49383696976
+          github-token: ${{ github.token }}
+          path: piper-evidence
+          merge-multiple: true
+      - run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install 'faster-whisper==1.2.1' numpy
+          python tiktok_quality/encoded_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tiktok-audio-v3-encoded-verified
+          path: encoded-audio-evidence/
+          if-no-files-found: error
+          retention-days: 30

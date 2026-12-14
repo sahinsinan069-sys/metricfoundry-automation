@@ -1,0 +1,95 @@
+{
+  "platform": "TIKTOK",
+  "mode": "repair_only",
+  "automatic_publish": false,
+  "timezone": "Europe/Istanbul",
+  "slots": [
+    "14:00",
+    "19:00",
+    "23:00"
+  ],
+  "history": [
+    {
+      "topic": "airplane-windows",
+      "platform_post_id": "7716685921239895297",
+      "delivery_state": "completed",
+      "evidence": "handoff record, not fresh visibility verification",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "jet-engine-bearings",
+      "platform_post_id": "7717257875495718164",
+      "delivery_state": "completed",
+      "evidence": "handoff record, not fresh visibility verification",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "cnc-machining",
+      "platform_post_id": "7717335443880152326",
+      "delivery_state": "completed",
+      "evidence": "handoff record, not fresh visibility verification",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "turbocharger",
+      "platform_post_id": "7717397163742891284",
+      "delivery_state": "completed",
+      "evidence": "handoff record, not fresh visibility verification",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "turbofan",
+      "platform_post_id": "7718049803363454260",
+      "delivery_state": "completed",
+      "evidence": "handoff record, not fresh visibility verification",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "3d-scanning",
+      "platform_post_id": "7718077922736753972",
+      "delivery_state": "completed",
+      "evidence": "handoff record, not fresh visibility verification",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "turbine-blades",
+      "platform_post_id": "7718139290391186696",
+      "delivery_state": "completed",
+      "evidence": "handoff record, not fresh visibility verification",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "white-spiral-final-v2",
+      "platform_post_id": "7718201830458559764",
+      "delivery_state": "completed",
+      "evidence": "handoff record, not fresh visibility verification",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "cmm",
+      "platform_post_id": "7718970279866666260",
+      "delivery_state": "completed",
+      "evidence": "vidIQ live status readback",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    },
+    {
+      "topic": "planetary",
+      "platform_post_id": "7718970241702743304",
+      "delivery_state": "completed",
+      "evidence": "vidIQ live status readback",
+      "public_visibility": "not_verified",
+      "dedup_lock": true
+    }
+  ],
+  "pending": [],
+  "notes": "Existing deliveries must never be resubmitted by this workflow. New drafts require distinct user approval and platform-specific settings. No credentials stored."
+}

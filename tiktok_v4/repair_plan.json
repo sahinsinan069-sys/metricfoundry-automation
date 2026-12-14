@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "platform": "TIKTOK",
+  "publishing_enabled": false,
+  "budget_minor": 0,
+  "timezone": "Europe/Istanbul",
+  "target_slots": [
+    "14:00",
+    "19:00",
+    "23:00"
+  ],
+  "items": [
+    {
+      "id": "cmm",
+      "original_post_id": "7718970279866666260",
+      "state": "repair_only_existing_delivery",
+      "source_sha256": "d58eeda51b04afb150952da628562d8bd82487e90c1e8af189382854d072c066",
+      "duration": 30.746953,
+      "scene_ends": [
+        7.65,
+        14.25,
+        20.65,
+        30.746953
+      ],
+      "narration": [
+        "A coordinate measuring machine checks the shape of a part by measuring points in three dimensions.",
+        "A touch probe records the position of points along the X, Y and Z axes.",
+        "Software compares the measured features with the intended geometry and its tolerance.",
+        "Accurate measurements depend on calibration and stable temperature. The science of measurement requires controlled conditions and regular checks."
+      ]
+    },
+    {
+      "id": "planetary",
+      "original_post_id": "7718970241702743304",
+      "state": "repair_only_existing_delivery",
+      "source_sha256": "0802e5794893c8298055a44564eca03b032773dd840842b9b8ed37c49216c3a8",
+      "duration": 30.778984,
+      "scene_ends": [
+        7.05,
+        14.05,
+        20.95,
+        30.778984
+      ],
+      "narration": [
+        "A planetary gearbox has a central sun gear, planet gears, and an outer ring gear.",
+        "Each planet gear rotates on a pin. The carrier holds these pins in place.",
+        "Hold the ring gear and drive the sun gear. The carrier turns at a lower speed.",
+        "Multiple gears can share the load. This compact design saves space, but equal load sharing is not guaranteed."
+      ]
+    }
+  ],
+  "revision": "audio-v3.2"
+}
