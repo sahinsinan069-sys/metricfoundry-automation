@@ -1,0 +1,63 @@
+name: Recovery independent speech audit
+on:
+  push:
+    paths: ['.github/workflows/recovery-asr-audit.yml','production/recovery_asr.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  speech:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - topic: disc-brakes
+            artifact: 16706264602
+            sha256: 4603b99f79c4936d91328c61e66332c5fe9974358152a25886260821077bed4b
+          - topic: differential-gears
+            artifact: 16706823267
+            sha256: 1f6c9a0d8f3240f0c612889d5a288de14fd8045499d5e088894bee6f42826319
+          - topic: hydraulic-accumulators
+            artifact: 16707181563
+            sha256: 4ca1924f56bb160add82cc9a7bbf5556dc76b66e9f4cace476af4ccae5be7555
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ matrix.artifact }}
+          run-id: 49187855282
+          github-token: ${{ github.token }}
+          path: output
+      - name: Check reviewed artifact identity
+        env:
+          VIDEO_SHA: ${{ matrix.sha256 }}
+          TOPIC: ${{ matrix.topic }}
+        run: |
+          echo "$VIDEO_SHA  output/$TOPIC.mp4" | sha256sum --check
+          python production/provider_router.py local_ffmpeg
+          python production/provider_router.py local_whisper
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install 'faster-whisper==1.2.1' numpy
+      - run: python production/recovery_asr.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: speech-audit-${{ matrix.topic }}
+          path: output/asr-report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Require actual transcription pass
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("output/asr-report.json"))
+          assert r["status"]=="PASSED",r
+          PY

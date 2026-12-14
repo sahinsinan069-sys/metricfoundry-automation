@@ -61,6 +61,25 @@ for item in q["items"]:
     elif st and not st.get("publishAt"):
         item["status"]="private_upload_needs_review"
 Path("production/editorial-queue.json").write_text(json.dumps(q,indent=2)+"\n")
+# Independent API readback of every known video ID, including entries absent
+# from the uploads playlist. No OAuth fields or non-project videos are exported.
+known_ids=sorted({x["youtube_id"] for x in q["items"] if x.get("youtube_id")})
+known={}
+for start in range(0,len(known_ids),50):
+    response=read(base+"videos?"+p.urlencode(dict(part="snippet,status",id=",".join(known_ids[start:start+50]))),headers=headers)
+    for v in response["items"]:
+        known[v["id"]]=v
+audit=[]
+for x in q["items"]:
+    if not x.get("youtube_id"): continue
+    v=known.get(x["youtube_id"])
+    if not v:
+        audit.append({"topic":x["id"],"youtube_id":x["youtube_id"],"result":"MISSING_FROM_API"})
+        continue
+    snippet,st=v["snippet"],v["status"]
+    audit.append({"topic":x["id"],"youtube_id":v["id"],"title":snippet.get("title"),"channel_match":snippet.get("channelId")==channel[0]["id"],"privacy_status":st.get("privacyStatus"),"publish_at":st.get("publishAt"),"upload_status":st.get("uploadStatus"),"result":"VERIFIED_BY_API"})
+Path("youtube-readback.json").write_text(json.dumps({"checked_at":datetime.now(timezone.utc).isoformat(),"channel_id":channel[0]["id"],"videos":audit},indent=2))
+print("YouTube API readback:",json.dumps(audit,ensure_ascii=False))
 print("Eligible reviewed items:",len(eligible))
 print("Next candidate slots:",next_slots())
 # Fail closed until a reviewed artifact and an unoccupied slot are supplied.

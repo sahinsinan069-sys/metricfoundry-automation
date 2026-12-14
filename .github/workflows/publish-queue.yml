@@ -103,6 +103,13 @@ jobs:
             output/**/quality-report.json
             output/quality-report.json
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: youtube-readback
+          path: youtube-readback.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Persist verified publication result
         if: always()
         run: |
