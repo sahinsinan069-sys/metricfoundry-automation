@@ -34,6 +34,7 @@ jobs:
           run-id: 49187855282
           github-token: ${{ github.token }}
           path: output
+          merge-multiple: true
       - name: Check reviewed artifact identity
         env:
           VIDEO_SHA: ${{ matrix.sha256 }}
