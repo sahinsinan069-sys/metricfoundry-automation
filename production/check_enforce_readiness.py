@@ -1,0 +1,83 @@
+"""Gölge modu kayıtlarına bakıp zorunlu kapıya geçişe hazır olup olmadığımızı söyler.
+Girdi: quality_record.json + quality_decision.json içeren artifact klasörleri (rekürsif aranır).
+Çıkış: 0 = HAZIR, 1 = HAZIR DEĞİL. Etkinleştirmeyi otomatik yapmaz; karar insana aittir.
+"""
+import argparse, json, os, sys
+import quality_policy as qp
+
+
+def evaluate(root, key, min_runs=10, min_videos=3):
+    recs, decs = [], []
+    pair_errors = []
+    for d, _, fs in os.walk(root):
+        if ("quality_record.json" in fs) != ("quality_decision.json" in fs):
+            pair_errors.append("missing colocated record or decision")
+        if "quality_record.json" in fs:
+            recs.append(json.load(open(os.path.join(d, "quality_record.json"), encoding="utf-8")))
+        if "quality_decision.json" in fs:
+            decs.append(json.load(open(os.path.join(d, "quality_decision.json"), encoding="utf-8")))
+        if "quality_record.json" in fs and "quality_decision.json" in fs:
+            record, decision = recs[-1], decs[-1]
+            if not qp.verify_decision(decision, key):
+                pair_errors.append("invalid decision signature")
+            if decision.get("record_sha256") != qp.record_digest(record):
+                pair_errors.append("decision record digest mismatch")
+            if record.get("video_id") != decision.get("video_id"):
+                pair_errors.append("record/decision video identity mismatch")
+            if decision.get("decision") not in ("ALLOW", "BLOCK") or decision.get("would_block") is not (decision.get("decision") == "BLOCK"):
+                pair_errors.append("invalid decision state")
+            if decision.get("findings") != qp.collect_findings(record):
+                pair_errors.append("record/decision findings mismatch")
+            if decision.get("decision") == "ALLOW":
+                allowed, reasons = qp.can_publish(record, key=key, require_signature=True, strict=True)
+                if not allowed:
+                    pair_errors.append("ALLOW contradicts recomputed signed record: " + "; ".join(reasons))
+                if "platform_policy_snapshot" not in record.get("bindings", {}):
+                    pair_errors.append("ALLOW missing signed policy snapshot")
+    why = list(pair_errors)
+    run_ids = [str((r.get("run_context") or {}).get("GITHUB_RUN_ID") or "") for r in recs]
+    if not all(run_ids) or len(set(run_ids)) != len(run_ids):
+        why.append("missing or duplicate independent GitHub run IDs")
+    fingerprints = [json.dumps(r, sort_keys=True) for r in recs]
+    if len(set(fingerprints)) != len(fingerprints):
+        why.append("duplicate quality records")
+    if len(recs) != len(decs):
+        why.append("record/decision count mismatch")
+    if any(d.get("mode") != "shadow" for d in decs):
+        why.append("non-shadow decision present")
+    if len(decs) < min_runs:
+        why.append(f"yetersiz gölge koşusu: {len(decs)}/{min_runs}")
+    if len({r.get("video_id") for r in recs}) < min_videos:
+        why.append(f"yetersiz farklı video: {len({r.get('video_id') for r in recs})}/{min_videos}")
+    if any(d.get("decision") == "ERROR" for d in decs):
+        why.append("kapı ERROR üreten koşu var")
+    crashes = [f for r in recs for f in qp.collect_findings(r) if f["code"] == "CHECKER_CRASH"]
+    if crashes:
+        why.append(f"{len(crashes)} denetçi çökmesi")
+    if not key:
+        why.append("imza anahtarı verilmedi: imzalar doğrulanamadı")
+    else:
+        bad = [r.get("video_id") for r in recs if not qp.verify_signature(r, key)[0]]
+        if bad:
+            why.append(f"imzası geçersiz kayıtlar: {bad}")
+    for dim in qp.DIMENSIONS:
+        if not any(r.get("dimensions", {}).get(dim, {}).get("status") == qp.PASSED for r in recs):
+            why.append(f"{dim} boyutu hiçbir kayıtta PASSED olmadı (denetçi doğrulanmadı)")
+    info = {"runs": len(decs), "would_block": sum(1 for d in decs if d.get("would_block")),
+            "blocking_findings": sum(1 for r in recs for f in qp.collect_findings(r) if f["severity"] in qp.BLOCKING)}
+    return (not why), why, info
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(); p.add_argument("root"); p.add_argument("--min-runs", type=int, default=10)
+    p.add_argument("--min-videos", type=int, default=3)
+    a = p.parse_args(argv)
+    ok, why, info = evaluate(a.root, os.environ.get("QUALITY_RECORD_KEY"), a.min_runs, a.min_videos)
+    print("HAZIR" if ok else "HAZIR DEĞİL", json.dumps(info, ensure_ascii=False))
+    for w in why:
+        print(" -", w)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

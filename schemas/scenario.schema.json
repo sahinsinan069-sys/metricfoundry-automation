@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "video_id",
+    "format",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "video_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "format": {
+      "enum": [
+        "short",
+        "long"
+      ]
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 60
+    },
+    "theme": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "duration"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "title",
+              "bullets",
+              "flow",
+              "bar_chart",
+              "cycle",
+              "callout"
+            ]
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 120
+          },
+          "narration": {
+            "type": "string"
+          },
+          "audio": {
+            "type": "string"
+          },
+          "camera": {
+            "type": "object",
+            "properties": {
+              "move": {
+                "enum": [
+                  "static",
+                  "zoom_in",
+                  "zoom_out",
+                  "pan_left",
+                  "pan_right"
+                ]
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.3
+              }
+            }
+          },
+          "data": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
