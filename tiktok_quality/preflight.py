@@ -2,11 +2,12 @@
 import hashlib,json,subprocess,math,re
 from pathlib import Path
 from tiktok_quality.release_guard import decision as strict_decision
+from tiktok_quality.subtitle_guard import audit as subtitle_audit,PIN
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def run(args):return subprocess.run(args,check=True,capture_output=True,text=True)
 def stream_hash(p,kind):
     return run(["ffmpeg","-v","error","-i",str(p),"-map",f"0:{kind}:0","-c","copy","-f","hash","-hash","sha256","-"]).stdout.strip()
-def preflight(video,source,encoded_report,ledger,topic):
+def preflight(video,source,encoded_report,ledger,topic,subtitles=None,plan=None):
     p=Path(video);s=Path(source);e=encoded_report
     report={"video_sha256":digest(p),"source_video_sha256":digest(s),"technical_pass":False,"asr_pass":False,"voice_license_verified":False}
     if e.get("source_video_sha256")!=report["source_video_sha256"]:raise ValueError("Wrong repair source")
@@ -25,19 +26,23 @@ def preflight(video,source,encoded_report,ledger,topic):
     scenes=e.get("scenes",[])
     report["asr_pass"]=bool(report["asr_stream_bound"] and len(scenes)==4 and all(isinstance(x.get("wer"),(int,float)) and math.isfinite(x["wer"]) and x["wer"]<=.05 for x in scenes))
     provenance=e.get("provenance",{})
-    report["voice_license_verified"]=provenance.get("voice")=="en_US-ljspeech-high" and provenance.get("model_sha256")=="5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a"
+    report["voice_license_verified"]=all(provenance.get(k)==v for k,v in PIN.items())
+    sub=subtitle_audit(Path(subtitles).read_text(),plan,e) if subtitles and plan else {"status":"BLOCK","findings":["subtitle or canonical plan missing"]}
+    report["subtitle_audit"]=sub
+    report["asr_pass"]=bool(report["asr_pass"] and sub["status"]=="PASS")
+    report["technical_pass"]=bool(report["technical_pass"] and sub["status"]=="PASS")
     item={"candidate_sha256":report["video_sha256"],"topic":topic}
     prior=next((x for x in ledger["history"] if x["topic"]==topic),None)
     if prior:item["original_post_id"]=prior["platform_post_id"]
-    report['evidence_sha256']=hashlib.sha256(json.dumps(e,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    report['evidence_sha256']=hashlib.sha256(json.dumps({"encoded_report":e,"subtitle_audit":sub},sort_keys=True,separators=(',',':')).encode()).hexdigest()
     decision=strict_decision(item,report,ledger,review=None,approval=None)
     return {"report":report,"decision":decision,"limitations":"No signed human review or publication authority. Repair-only, preserve existing deliveries."}
 def main():
     import argparse
     a=argparse.ArgumentParser()
-    for name in ("video","source","encoded-report","ledger","topic","out"):a.add_argument("--"+name,required=True)
+    for name in ("video","source","encoded-report","ledger","topic","out","subtitles","plan"):a.add_argument("--"+name,required=True)
     args=a.parse_args()
-    result=preflight(args.video,args.source,json.loads(Path(args.encoded_report).read_text()),json.loads(Path(args.ledger).read_text()),args.topic)
+    result=preflight(args.video,args.source,json.loads(Path(args.encoded_report).read_text()),json.loads(Path(args.ledger).read_text()),args.topic,args.subtitles,next(x for x in json.loads(Path(args.plan).read_text())["items"] if x["id"]==args.topic))
     Path(args.out).write_text(json.dumps(result,indent=2))
     print(json.dumps(result,indent=2))
 if __name__=="__main__":main()
