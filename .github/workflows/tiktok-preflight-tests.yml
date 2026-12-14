@@ -1,0 +1,20 @@
+name: TikTok isolated preflight tests
+on:
+  push:
+    branches: [integration/tiktok-audio-v3-20261214]
+    paths: ['tiktok_quality/**','.github/workflows/tiktok-preflight-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m unittest discover -s tiktok_v4 -p 'test_*.py' -v
+          python -m unittest discover -s tiktok_quality -p 'test_*.py' -v
+          python -m compileall -q tiktok_v4 tiktok_quality
