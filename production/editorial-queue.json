@@ -264,7 +264,7 @@
       "id": "rack-pinion-steering",
       "title": "How Rack and Pinion Steering Works",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "public_verified",
       "renderer": "render_rack_pinion_steering.py",
       "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thyssenkrupp-automotive-technology.com/en/stories/steering-gear-past-present-future\nhttps://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
@@ -277,13 +277,31 @@
         }
       ],
       "run_id": 49191726667,
-      "artifact_id": 16707943421
+      "artifact_id": 16707943421,
+      "reviewed_video_sha256": "41c7a44df346815cf20ef706836dd4ad397395faef4b666b25b70921e34550c5",
+      "contains_synthetic_media": true,
+      "review_evidence": {
+        "scope": "AI-assisted review of six actual video frames, independent full decode, actual ASR and source cross-check; not human listening or full signed V4 gate",
+        "render_run": 49191726667,
+        "speech_run": 49191726667,
+        "speech_artifact": 16707943421,
+        "word_error_rate": 0,
+        "reference_words": 72,
+        "visual_sample_count": 6,
+        "source_urls": [
+          "https://www.thyssenkrupp-automotive-technology.com/en/stories/steering-gear-past-present-future",
+          "https://www.jtekt.co.jp/products/bearing/en/p/field/automotive-aftermarket/steering/"
+        ],
+        "synthetic_disclosure": true
+      },
+      "youtube_id": "DGLBniVvl8o",
+      "publish_at": null
     },
     {
       "id": "ball-screws",
       "title": "How Ball Screws Work",
       "format": "short",
-      "status": "rendered_technical_qc_pass",
+      "status": "public_verified",
       "renderer": "render_ball_screws.py",
       "description": "METRICFOUNDRY \u2014 Engineering Behind Everything. Original conceptual schematic. Sources:\nhttps://www.thk.com/eu/en/products/ball_screw/\nhttps://archive.nptel.ac.in/content/storage2/courses/112103174/module4/lec4/2.html\nNarration: synthetic speech using Piper LJSpeech; dataset: https://keithito.com/LJ-Speech-Dataset/\n#Engineering #Shorts",
       "render_attempts": 2,
@@ -296,7 +314,25 @@
         }
       ],
       "run_id": 49191726667,
-      "artifact_id": 16708253667
+      "artifact_id": 16708253667,
+      "reviewed_video_sha256": "f8a19c41aec0c2611726d1ac5952a723a474c54166023bbe4304b6c24d2aa574",
+      "contains_synthetic_media": true,
+      "review_evidence": {
+        "scope": "AI-assisted review of six actual video frames, independent full decode, actual ASR and source cross-check; not human listening or full signed V4 gate",
+        "render_run": 49191726667,
+        "speech_run": 49191726667,
+        "speech_artifact": 16708253667,
+        "word_error_rate": 0,
+        "reference_words": 75,
+        "visual_sample_count": 6,
+        "source_urls": [
+          "https://www.thk.com/eu/en/products/ball_screw/",
+          "https://archive.nptel.ac.in/content/storage2/courses/112103174/module4/lec4/2.html"
+        ],
+        "synthetic_disclosure": true
+      },
+      "youtube_id": "GHpCd2rGJF0",
+      "publish_at": null
     },
     {
       "id": "solenoid-valves",
