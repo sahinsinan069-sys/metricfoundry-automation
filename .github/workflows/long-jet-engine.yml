@@ -40,8 +40,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: jet-engine-long-candidate
+          name: jet-engine-long-candidate-v2
           path: |
             output/
           if-no-files-found: error
           retention-days: 30
+
+# V2: bounded character-weighted caption timing and strict readability diagnostics.

@@ -88,7 +88,7 @@ def animate(d,kind,t):
         x=75+(j*61+t*115)%840
         for sy in (-1,1):
             y=265+sy*(100 if x>210 else 70)
-            if x>740:y=265+sy*(100-(x-740)*.15)
+            if x>740:y=265+sy*(100-(x-740)*.32)
             d.ellipse((x-3,y-3,x+3,y+3),fill=BLUE)
     for j in range(12):
         x=75+(j*70+t*100)%840
