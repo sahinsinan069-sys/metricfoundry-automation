@@ -1,0 +1,59 @@
+name: V5.7 source shot and crop qualification
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/real-footage-source-scout.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg python3-pil
+          mkdir -p evidence source
+          url=https://svs.gsfc.nasa.gov/vis/a010000/a014600/a014610/Machine_Shop_B-roll_-_Part_1.webm
+          printf '%s\n' "$url" > evidence/source-url.txt
+          curl -fL --retry 5 --retry-delay 8 --retry-max-time 120 --connect-timeout 15 --max-time 180 --max-filesize 85000000 "$url" -o source/nasa.webm 2>evidence/download.log
+          echo 'b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180  source/nasa.webm' | sha256sum -c -
+          ffprobe -v error -show_streams -show_format -of json source/nasa.webm > evidence/source-probe.json
+      - name: Inspect real source framing, including completed-part intervals
+        run: |
+          python3 - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          import json,subprocess,hashlib,re
+          p=Path('evidence');src=Path('source/nasa.webm')
+          groups={'cutting':[49,49.25,49.5,50,51,53,55,55.5,56],'finished_early':[211,212,213,215,217,219,221,225,229],'finished_late':[265,266,268,270,272,274,276]}
+          out=[]
+          for name,times in groups.items():
+              sheet=Image.new('RGB',(1080,((len(times)+2)//3)*400),'#202020');d=ImageDraw.Draw(sheet)
+              for i,t in enumerate(times):
+                  f=p/f'{name}-{t}.jpg'
+                  subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',str(src),'-frames:v','1','-vf','scale=960:540',str(f)],check=True)
+                  im=Image.open(f);assert im.size==(960,540)
+                  # Show full landscape above its exact center crop; no claim of semantic clearance.
+                  landscape=im.resize((350,197));crop=im.crop((328,0,632,540)).resize((106,188))
+                  x=i%3*360;y=i//3*400
+                  sheet.paste(landscape,(x+5,y+5));sheet.paste(crop,(x+127,y+204))
+                  d.text((x+8,y+208),f'{t:.2f}s',fill='white')
+                  out.append(dict(group=name,source_time=t,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+              sheet.save(p/f'{name}-contact.jpg',quality=88)
+          intervals=[(49,7),(50,5.5),(211,20),(213,8),(265,12)]
+          changes=[]
+          for start,duration in intervals:
+              r=subprocess.run(['ffmpeg','-hide_banner','-ss',str(start),'-i',str(src),'-t',str(duration),'-an','-vf',"scale=480:270,select='gt(scene,0.30)',showinfo",'-f','null','-'],capture_output=True,text=True,check=True)
+              cuts=[float(x) for x in re.findall(r'pts_time:([0-9.]+)',r.stderr)]
+              changes.append(dict(source_start=start,duration=duration,relative_scene_change_candidates=cuts))
+          (p/'scout.json').write_text(json.dumps(dict(source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),frames=out,intervals=changes,scope='sampled frame contact sheets and low-resolution scene change candidates; visual selection and rights review required',release='BLOCK'),indent=2))
+          print(json.dumps(changes,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v57-source-shot-scout
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: warn
