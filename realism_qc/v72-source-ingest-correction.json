@@ -1,0 +1,73 @@
+{
+  "schema": "mf-source-ingest-correction-v1",
+  "verified_date": "2026-12-15",
+  "source": "https://svs.gsfc.nasa.gov/14603",
+  "correction": "Earlier 1.9 GB figure refers to MP4; lower-size WebM exists for locking mechanism and caddy, not for all single-component footage.",
+  "assets": [
+    {
+      "id": "lock",
+      "url": "https://svs.gsfc.nasa.gov/vis/a010000/a014600/a014603/NICER_-_Patch_locking_mechanism_-_Studio_Shoot_all.webm",
+      "advertised_size_mb": 34.4,
+      "dimensions": [
+        4096,
+        2160
+      ],
+      "credit": "NASA/Sophia Roberts and Scott Wiessinger",
+      "candidate_intervals": [
+        [
+          0,
+          12
+        ],
+        [
+          43,
+          55
+        ],
+        [
+          85,
+          100
+        ]
+      ],
+      "scope": "studio demonstration, not actual orbital installation",
+      "local_download": "FAILED",
+      "exact_bytes": "PENDING"
+    },
+    {
+      "id": "caddy",
+      "page": "https://svs.gsfc.nasa.gov/14603",
+      "filename": "NICER_-_All_patches_in_Caddy.webm",
+      "advertised_size_mb": 23.7,
+      "dimensions": [
+        4096,
+        2160
+      ],
+      "credit": "NASA/Sophia Roberts and Scott Wiessinger",
+      "candidate_intervals": [
+        [
+          0,
+          12
+        ],
+        [
+          21,
+          32
+        ],
+        [
+          70,
+          78
+        ]
+      ],
+      "scope": "12 packed patches, distinct from nine installed",
+      "exact_bytes": "PENDING"
+    }
+  ],
+  "rights": {
+    "source": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "status": "INDIVIDUAL_ASSET_REVIEW_PENDING",
+    "rules": [
+      "Source attribution per asset",
+      "No implied endorsement",
+      "Check third-party rights and identifiable people, particularly for commercial use",
+      "No branding use of NASA marks"
+    ]
+  },
+  "release": "BLOCK"
+}
