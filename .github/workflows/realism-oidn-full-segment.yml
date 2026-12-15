@@ -77,7 +77,7 @@ jobs:
           sys.path.insert(0,'realism_qc')
           import segment_recovery as sr
           p=Path('evidence');m=json.loads((p/'native-manifest.json').read_text());rows=m['rows']
-          assert [r['frame'] for r in rows]==list(range(91,103))
+          assert [r['frame'] for r in rows]==list(range(73,109)),[r['frame'] for r in rows]
           assert all(sr.sha(Path(f"frames/frame_{r['frame']:04d}.png"))==r['sha256'] for r in rows)
           result=sr.encode('frames',73,108,'recovery')
           vals=[]
@@ -92,6 +92,7 @@ jobs:
           if min(x['ssim'] for x in vals)<.96:findings.append('8 versus 12 sample reference failed')
           summary=dict(frames=36,cameras=sorted({x['camera'] for x in rows}),mean_render_seconds=sum(x['seconds'] for x in rows)/36,minimum_encoding_ssim=attempt.get('minimum_ssim'),bytes=attempt.get('bytes'),actual_36_frame_bytes=projected,reference_comparison=vals,chosen_profile=result.get('chosen_profile'),findings=findings,diagnostic='PASS' if not findings else 'BLOCK',scope='actual consecutive 1.5s failed range; 12-sample reference is not independent 96-sample truth; actual size measurement; visual motion review outstanding',release='BLOCK')
           (p/'qualification.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2))
+          assert summary['diagnostic']=='PASS',summary
           PY
       - uses: actions/upload-artifact@v4
         if: always()
