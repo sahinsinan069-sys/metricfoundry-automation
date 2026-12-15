@@ -1,0 +1,74 @@
+{
+  "schema": "mf-native-story-plan-v1",
+  "source_run": 49443915970,
+  "source_artifact": 16834828467,
+  "source_narration_sha256": "b55ea24cbfe890f8e7337cbb9b843aad94dc44b98e188452ac77620223f2c4c7",
+  "fps": 24,
+  "frame_count": 816,
+  "duration": 34,
+  "scene_seconds": [
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    5.5,
+    6.5
+  ],
+  "speech_seconds": [
+    3.80390022675737,
+    3.3313378684807256,
+    2.6675736961451246,
+    3.323083900226757,
+    3.476598639455782,
+    4.150249433106576
+  ],
+  "lead_seconds": 0.35,
+  "tail_seconds": [
+    1.3460997732426305,
+    1.8186621315192748,
+    2.4824263038548757,
+    1.8269160997732432,
+    1.6734013605442182,
+    1.9997505668934243
+  ],
+  "cue_sha256": [
+    "d0ecf67d3a3c4b3b7539998a0ba03606444a248e2986d5db03519ade69c48bc3",
+    "c16ea57115e3d11191e97317e67ef11e6dfe68ebf4d7c7d4d6eeeb6f2246660f",
+    "8d03768274eb583a338f645fbec659cc3afc73533504f00aa9a18058596721e8",
+    "2af5ec6ed396e9f14a357ce8719e2f9b3d9a01bca47742d888873de1ef1d82f3",
+    "1a18144633df5cb23dcbab49c3b7f5dc3ec9b72aa7b991b91fee6f6a97fe9677",
+    "935e46338d6f7ca6091c940e886605482c72bf51f3e5f1fa132eb441cfa95040"
+  ],
+  "continuous_camera_shots": [
+    {
+      "camera_id": "overview",
+      "start_frame": 1,
+      "end_frame": 132
+    },
+    {
+      "camera_id": "crank_detail",
+      "start_frame": 133,
+      "end_frame": 396
+    },
+    {
+      "camera_id": "piston_detail",
+      "start_frame": 397,
+      "end_frame": 528
+    },
+    {
+      "camera_id": "overview",
+      "start_frame": 529,
+      "end_frame": 816
+    }
+  ],
+  "render_samples": 8,
+  "denoiser": "OPENIMAGEDENOISE",
+  "geometry_run": 49443699280,
+  "diagnostic_runs": [
+    49469000517,
+    49490198754
+  ],
+  "estimated_cpu_hours_at_36_878_seconds_per_frame": 8.36,
+  "scope": "Verified actual cue lengths and source narration hash locally. Four continuous camera shots instead of resetting camera at same-camera narration boundaries. New final audio, motion profile and storage quota must be verified. No full render scheduled by this file.",
+  "release": "BLOCK"
+}
