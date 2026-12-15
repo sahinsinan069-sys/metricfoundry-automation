@@ -1,0 +1,2 @@
+# V4.2 realistic rendering pilot
+Original procedural slider-crank with metal materials and cutaway geometry. The 360×640 six-second silent prototype is not suitable for publication. Analytical rod length is validated, not photorealism or physical contact. Existing YouTube/TikTok production untouched. Review rendered frames before expanding. Benchmark 20–35s vs 60–80s and 2D vs 3D, without copying competitors.

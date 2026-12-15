@@ -1,0 +1,53 @@
+{
+  "version": "4.2-experimental",
+  "publish_enabled": false,
+  "production_queue_write": false,
+  "asset_policy": "original procedural geometry only; no competitor media reuse",
+  "source_urls": [
+    "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt5.html",
+    "https://docs.blender.org/manual/en/latest/advanced/command_line/render.html"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 640,
+    "fps": 12,
+    "duration": 6,
+    "mode": "silent visual-only prototype"
+  },
+  "release_requirements": {
+    "width": 1080,
+    "height": 1920,
+    "fps_min": 24,
+    "short_duration_seconds": [
+      15,
+      180
+    ],
+    "visual_review_required": true,
+    "mechanical_geometry_review_required": true,
+    "script_source_review_required": true,
+    "originality_review_required": true,
+    "platform_approval_required": true
+  },
+  "experiment": {
+    "control": "existing 2D editorial format",
+    "variant": "original 3D cutaway",
+    "duration_groups_seconds": [
+      [
+        20,
+        35
+      ],
+      [
+        60,
+        80
+      ]
+    ],
+    "primary_metrics": [
+      "engaged_views",
+      "average_percentage_viewed",
+      "stayed_to_watch",
+      "shares"
+    ],
+    "comparison": "same platform, matched publication age and topic family; private metrics remain private; unavailable=null; no automatic promotion"
+  },
+  "limits": "Preview is not a released video. No new paid provider, no publishing changes, no license assumptions for external models."
+}
