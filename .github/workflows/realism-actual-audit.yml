@@ -21,6 +21,7 @@ jobs:
           run-id: 49427651557
           github-token: ${{ github.token }}
           path: preview
+          merge-multiple: true
       - run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
           echo '74cb38c24cc67785488b7a700c896e6bf7213c2101bd59bf32e82570e3e87dec  preview/crank-slider-preview.mp4' | sha256sum -c -

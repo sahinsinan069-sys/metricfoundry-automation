@@ -21,6 +21,7 @@ jobs:
           run-id: 49427651557
           github-token: ${{ github.token }}
           path: input
+          merge-multiple: true
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y blender
