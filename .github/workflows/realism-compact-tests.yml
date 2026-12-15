@@ -1,0 +1,72 @@
+name: V4.8 compact evidence contract tests
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-compact-tests.yml','realism_qc/compact_review.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834284239'
+          run-id: 49444944931
+          github-token: ${{ github.token }}
+          path: actual-plan
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834357830'
+          run-id: 49443699280
+          github-token: ${{ github.token }}
+          path: actual-geometry
+          merge-multiple: true
+      - name: Validate actual input plan and reject adversarial fixture evidence
+        run: |
+          python3 - <<'PY'
+          import sys,copy,hashlib,json
+          from pathlib import Path
+          sys.path.insert(0,'realism_qc')
+          from compact_review import evaluate,digest
+          h=lambda x:hashlib.sha256(str(x).encode()).hexdigest()
+          plan=json.loads(Path('actual-plan/plan.json').read_text())
+          geometry=json.loads(Path('actual-geometry/exact-geometry.json').read_text())
+          model=digest('actual-geometry/crank-slider-v47.blend')
+          n=plan['frame_count'];assert n==524
+          video=h('synthetic fixture, NOT actual MP4')
+          frames=[dict(frame=i,phase=1+(i-1)%72,width=1080,height=1920,method='native_3d_render',sha256=h(i),camera_id=next(s['camera_id'] for s in plan['shots'] if s['start_frame']<=i<=s['end_frame'])) for i in range(1,n+1)]
+          m=dict(plan=plan,model_sha256=model,final_video_sha256=video,frames=frames,sampled_segment_ssim=[dict(frame=f,ssim=.98) for c in plan['chunks'] for f in (c['start'],c['end'])],raw_frames_retained=False)
+          final=dict(video_sha256=video,technical_diagnostic='PASS',findings=[],word_error_rate=0,critical_terms={x:True for x in ('shaft','piston','crank','rod','cylinder','combustion')})
+          probe=dict(streams=[dict(codec_type='video',width=1080,height=1920,codec_name='h264',pix_fmt='yuv420p',avg_frame_rate='24/1',nb_read_frames=str(n)),dict(codec_type='audio',codec_name='aac',sample_rate='48000')],format=dict(duration=str(n/24)))
+          base=(m,final,probe,geometry,model,video)
+          good=evaluate(*base);assert good['technical']=='PASS' and good['release']=='BLOCK',good
+          cases=[
+            ('missing_frame',lambda t:t[0]['frames'].pop()),
+            ('duplicate_frame',lambda t:t[0]['frames'][1].update(sha256=t[0]['frames'][0]['sha256'])),
+            ('fake_native',lambda t:t[0]['frames'][0].update(method='upscaled')),
+            ('wrong_phase',lambda t:t[0]['frames'][0].update(phase=2)),
+            ('camera_mismatch',lambda t:t[0]['frames'][0].update(camera_id='crank_detail')),
+            ('wrong_model',lambda t:t[0].update(model_sha256=h('wrong'))),
+            ('geometry_intersection',lambda t:t[3].update(intersection_pairs=1)),
+            ('bad_alignment',lambda t:t[3].update(max_endpoint_error=.001)),
+            ('stale_video',lambda t:t[1].update(video_sha256=h('wrong'))),
+            ('bad_ssim',lambda t:t[0]['sampled_segment_ssim'][0].update(ssim=.7)),
+            ('missing_segment_check',lambda t:t[0]['sampled_segment_ssim'].pop()),
+            ('wrong_fps',lambda t:t[2]['streams'][0].update(avg_frame_rate='12/1')),
+            ('missing_audio',lambda t:t[2]['streams'].pop()),
+            ('bad_asr',lambda t:t[1].update(word_error_rate=.25)),
+            ('missing_term',lambda t:t[1]['critical_terms'].update(rod=False)),
+            ('fabricated_replay',lambda t:t[0].update(raw_frames_retained=True))]
+          out=[]
+          for name,mut in cases:
+              t=copy.deepcopy(base);mut(t);r=evaluate(*t);assert r['technical']=='BLOCK' and r['release']=='BLOCK',(name,r);out.append(dict(case=name,findings=r['findings']))
+          print(json.dumps(dict(actual_plan_frames=n,actual_geometry_status=geometry['geometry_status'],synthetic_positive_fixture=good,negative_fixtures=len(out),negative_results=out,scope='actual input plan and geometry; synthetic final media reports only, not final video proof'),indent=2))
+          PY
