@@ -1,0 +1,751 @@
+{
+  "schema": "mf-longform-visual-coverage-v1",
+  "cue_revision": "realism_qc/v68-longform-cue-revision.json",
+  "source_page_verified_date": "2026-12-15",
+  "rows": [
+    {
+      "chapter": 1,
+      "sentence": 1,
+      "text": "How can a small piece of aluminum help an X-ray telescope in orbit?",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "From aluminum stock to orbital repair — opening question",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 1,
+      "sentence": 2,
+      "text": "The answer begins with a problem that has nothing to do with the telescope's mirrors.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Separate focusing optics and protective shields",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 1,
+      "sentence": 3,
+      "text": "The NICER telescope, on the International Space Station, measures X-rays from distant objects.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "ISS context and incoming X-ray signal",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 1,
+      "sentence": 4,
+      "text": "In May 2023, damage to its thin protective shields allowed sunlight to reach sensitive detectors.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Damaged shield permits visible light path",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 1,
+      "sentence": 5,
+      "text": "During orbital daylight, that unwanted light interfered with scientific measurements.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Daylight interference versus nighttime measurement",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 1,
+      "sentence": 6,
+      "text": "The repair team needed to reduce the interference without replacing the entire instrument.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Local repair rather than instrument replacement",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 1,
+      "text": "The solution starts on Earth, in a workshop.",
+      "visual": {
+        "type": "verified_source_interval",
+        "name": "Raw aluminum stock",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "source_seconds": [
+          0,
+          5.5
+        ],
+        "source_sha256": "b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180",
+        "status": "SOURCE_INTERVAL_PREVIOUSLY_VERIFIED; LONGFORM_COMPOSITION_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 2,
+      "text": "A cutting tool removes material from a solid aluminum block.",
+      "visual": {
+        "type": "verified_source_interval",
+        "name": "Cutter removes aluminum",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "source_seconds": [
+          50,
+          55.5
+        ],
+        "source_sha256": "b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180",
+        "status": "SOURCE_INTERVAL_PREVIOUSLY_VERIFIED; LONGFORM_COMPOSITION_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 3,
+      "text": "Rather than building the wedge out of separate flat pieces, machining shapes the body by subtracting material.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Subtract material from solid stock to wedge",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 4,
+      "text": "Coolant helps carry heat away from the cutting region.",
+      "visual": {
+        "type": "verified_source_interval",
+        "name": "Coolant around cutter",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "source_seconds": [
+          50,
+          55.5
+        ],
+        "source_sha256": "b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180",
+        "status": "SOURCE_INTERVAL_PREVIOUSLY_VERIFIED; LONGFORM_COMPOSITION_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 5,
+      "text": "Notice the chips: they are the material that no longer belongs to the finished part.",
+      "visual": {
+        "type": "verified_source_interval",
+        "name": "Chips surrounding wedge",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "source_seconds": [
+          85.5,
+          91.5
+        ],
+        "source_sha256": "b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180",
+        "status": "SOURCE_INTERVAL_PREVIOUSLY_VERIFIED; LONGFORM_COMPOSITION_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 6,
+      "text": "A later operation removes material from the center.",
+      "visual": {
+        "type": "verified_source_interval",
+        "name": "Hollow center operation",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "source_seconds": [
+          105,
+          111.25
+        ],
+        "source_sha256": "b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180",
+        "status": "SOURCE_INTERVAL_PREVIOUSLY_VERIFIED; LONGFORM_COMPOSITION_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 7,
+      "text": "Leaving a wall around an open interior is a different engineering task from cutting the outer outline.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Outer contour versus internal pocket",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 8,
+      "text": "The body must fit inside the existing hardware, so shape and clearance matter.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Illustrative fit and clearance without invented dimensions",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 9,
+      "text": "The footage shows a machined body, not a complete assembly ready for space.",
+      "visual": {
+        "type": "verified_source_interval",
+        "name": "Bare machined body, not complete assembly",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "source_seconds": [
+          265.25,
+          272
+        ],
+        "source_sha256": "b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180",
+        "status": "SOURCE_INTERVAL_PREVIOUSLY_VERIFIED; LONGFORM_COMPOSITION_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 10,
+      "text": "At this stage, the metal shape alone does not demonstrate how the part will lock into the telescope.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Bare body versus lock and assembled patch",
+        "source": "https://svs.gsfc.nasa.gov/14679/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 2,
+      "sentence": 11,
+      "text": "That requires additional preparation.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Transition from geometry to surface preparation",
+        "source": "https://svs.gsfc.nasa.gov/14609/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 3,
+      "sentence": 1,
+      "text": "The next stage changes the surface rather than the overall shape.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Surface versus bulk geometry",
+        "source": "https://svs.gsfc.nasa.gov/14609/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 3,
+      "sentence": 2,
+      "text": "In the plating laboratory, the aluminum components undergo anodizing and black coloring.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Anodizing bath",
+        "source": "https://svs.gsfc.nasa.gov/14609/",
+        "source_seconds": [
+          84,
+          88
+        ],
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 3,
+      "sentence": 3,
+      "text": "Anodizing is an electrochemical process that builds an oxide layer on aluminum.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Conceptual oxide layer on bulk aluminum",
+        "source": "https://svs.gsfc.nasa.gov/14609/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 3,
+      "sentence": 4,
+      "text": "A surface treatment can change properties such as durability and appearance without requiring a completely different bulk material.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Material versus surface-property comparison",
+        "source": "https://svs.gsfc.nasa.gov/14609/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 3,
+      "sentence": 5,
+      "text": "A dark finish also helps reduce unwanted reflections in optical hardware.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Black coloring and rinse",
+        "source": "https://svs.gsfc.nasa.gov/14609/",
+        "source_seconds": [
+          94,
+          114
+        ],
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 3,
+      "sentence": 6,
+      "text": "This is an important distinction: a metal component can have the correct dimensions but still need a suitable surface for its intended environment.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Correct geometry plus appropriate surface finish",
+        "source": "https://svs.gsfc.nasa.gov/14609/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 3,
+      "sentence": 7,
+      "text": "The exact treatment specifications are not inferred from these pictures.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Dyed pieces; no implied process specification",
+        "source": "https://svs.gsfc.nasa.gov/14609/",
+        "source_seconds": [
+          222,
+          238
+        ],
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 4,
+      "sentence": 1,
+      "text": "A spacecraft repair cannot depend on a technician having an ordinary workbench.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Workbench versus constrained astronaut workspace",
+        "source": "https://svs.gsfc.nasa.gov/14679/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 4,
+      "sentence": 2,
+      "text": "The finished patch must be carried to the instrument and positioned using equipment suitable for an astronaut.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Assembled patch and handling tab",
+        "source": "https://svs.gsfc.nasa.gov/14679/",
+        "source_seconds": null,
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 4,
+      "sentence": 3,
+      "text": "The repair hardware was designed to fit into the existing circular sunshades and lock in place.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Conceptual insert and lock interface",
+        "source": "https://svs.gsfc.nasa.gov/14679/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 4,
+      "sentence": 4,
+      "text": "A dedicated tool helps handle the patch.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Handling tool and patch interface",
+        "source": "https://svs.gsfc.nasa.gov/14679/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 4,
+      "sentence": 5,
+      "text": "The transport system keeps the components organized before installation.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Packed transport caddy",
+        "source": "https://svs.gsfc.nasa.gov/14679/",
+        "source_seconds": null,
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 4,
+      "sentence": 6,
+      "text": "NASA shows test hardware and spare parts. Not every part in these images flew in space.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Test/spare hardware, explicitly labeled as such",
+        "source": "https://svs.gsfc.nasa.gov/14603/",
+        "source_seconds": null,
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 4,
+      "sentence": 7,
+      "text": "The engineering lesson is that the repair is a system: the component, its attachment, the handling tool, and the packaging all contribute to the operation.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "System: patch, attachment, tool, packaging",
+        "source": "https://svs.gsfc.nasa.gov/14679/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 5,
+      "sentence": 1,
+      "text": "Before the orbital repair, astronauts practiced with a model of the instrument in a training pool.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Pool rehearsal, Earth",
+        "source": "https://svs.gsfc.nasa.gov/14678/",
+        "source_seconds": [
+          43,
+          63
+        ],
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 5,
+      "sentence": 2,
+      "text": "Underwater training helps crews rehearse movements and tool handling in a setting that can approximate some aspects of working outside a spacecraft.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Neutral buoyancy training: tool control and rehearsal",
+        "source": "https://svs.gsfc.nasa.gov/14678/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 5,
+      "sentence": 3,
+      "text": "The footage is a rehearsal on Earth, not a recording of the actual repair in orbit.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Training footage — mandatory persistent label",
+        "source": "https://svs.gsfc.nasa.gov/14678/",
+        "source_seconds": [
+          43,
+          63
+        ],
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 5,
+      "sentence": 4,
+      "text": "Notice how the placement sequence depends on access, orientation, and the ability to control the tool.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Access, orientation and tool-control concept",
+        "source": "https://svs.gsfc.nasa.gov/14678/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 5,
+      "sentence": 5,
+      "text": "A small repair part can be straightforward to manufacture yet difficult to install in the field.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Manufacturing versus installation constraint",
+        "source": "https://svs.gsfc.nasa.gov/14678/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 5,
+      "sentence": 6,
+      "text": "Rehearsal gives the team a chance to discover handling problems before the real task.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Second installation rehearsal",
+        "source": "https://svs.gsfc.nasa.gov/14678/",
+        "source_seconds": [
+          186,
+          200
+        ],
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 6,
+      "sentence": 1,
+      "text": "On January 16, 2025, the repair moved from rehearsal to reality.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Dated timeline: January 16, 2025",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20250116.html",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 6,
+      "sentence": 2,
+      "text": "During a spacewalk, nine patches were installed across eight sunshades on the telescope.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Nine patches across eight sunshades, count only; no invented placement map",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20250116.html",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 6,
+      "sentence": 3,
+      "text": "The initial goal was to cover five major light leaks.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Initial target: five major leaks",
+        "source": "https://svs.gsfc.nasa.gov/14678/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 6,
+      "sentence": 4,
+      "text": "That planned count is not the final number of pieces actually installed.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Separate initial goal and installed pieces",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20250116.html",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 6,
+      "sentence": 5,
+      "text": "The patch sits above the damaged region to reduce unwanted light reaching the detector.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Illustrative light blocking by local patch",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 6,
+      "sentence": 6,
+      "text": "This is a targeted repair rather than a replacement telescope.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Targeted repair, not a replacement instrument",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20250116.html",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 6,
+      "sentence": 7,
+      "text": "Photos from orbit show the installed patches.",
+      "visual": {
+        "type": "source_footage_candidate",
+        "name": "Actual post-installation orbital photo — must verify asset and credit",
+        "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20250116.html",
+        "source_seconds": null,
+        "status": "MEDIA_AND_RIGHTS_PENDING"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 6,
+      "sentence": 8,
+      "text": "The next question was not whether the hardware looked correct, but whether the scientific measurements improved.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "From installed hardware to measured observation",
+        "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 7,
+      "sentence": 1,
+      "text": "The team evaluated the instrument after the repair and adjusted detector settings.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Evaluate detector response and adjust settings",
+        "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 7,
+      "sentence": 2,
+      "text": "By April 2025, NASA reported that the telescope had recovered additional capability to observe in daylight.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "April 2025: additional daylight capability, no invented percentage",
+        "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 7,
+      "sentence": 3,
+      "text": "Both the mechanical repair and the detector reconfiguration contributed.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Physical patch plus detector reconfiguration",
+        "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 7,
+      "sentence": 4,
+      "text": "This does not mean that every observation was restored, or that all later instrument issues disappeared.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Partial recovery and remaining limitations",
+        "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 7,
+      "sentence": 5,
+      "text": "The result illustrates a broader principle of engineering: solve the physical problem, measure the response, and then adapt the operating strategy.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Engineering cycle: repair, measure, adapt",
+        "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 7,
+      "sentence": 6,
+      "text": "From an aluminum block to an installed patch, each stage served a purpose.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Recap: stock to installed component",
+        "source": "https://svs.gsfc.nasa.gov/14610/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 7,
+      "sentence": 7,
+      "text": "Manufacturing made the shape, surface treatment prepared it, rehearsal tested handling, and scientific measurements assessed the result.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Manufacture, treat, rehearse, assess",
+        "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    },
+    {
+      "chapter": 7,
+      "sentence": 8,
+      "text": "That is what turns a small component into a useful repair.",
+      "visual": {
+        "type": "original_explanatory_graphic",
+        "name": "Closing statement with factual source credit",
+        "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+        "status": "TO_CREATE",
+        "disclosure": "Illustration — not to scale; no invented performance measurements"
+      },
+      "edit_rule": "retain narration continuity; change visual only when semantic purpose changes; final measured timing from V6.8 required"
+    }
+  ],
+  "counts": {
+    "total": 53,
+    "verified_intervals": 6,
+    "original_graphics": 37,
+    "unverified_media": 10
+  },
+  "rules": [
+    "All NASA asset credits verified at individual asset level before release",
+    "Never use still/footage of spare hardware as installed part; distinguish pool rehearsal from orbital repair",
+    "Actual source shot intervals are not approved final compositions",
+    "No release permission, media downloads or artifact upload through this plan"
+  ],
+  "release": "BLOCK"
+}
