@@ -1,0 +1,64 @@
+name: V4.9 real native segment recovery regression
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-segment-recovery-test.yml','realism_qc/segment_recovery.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16835160099'
+          run-id: 49441777415
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Verify real original PNGs and exercise normal and rejected recovery paths
+        run: |
+          python3 - <<'PY'
+          import sys,json
+          from pathlib import Path
+          sys.path.insert(0,'realism_qc')
+          import segment_recovery as sr
+          p=Path('input')
+          m=json.loads((p/'shard_0.json').read_text())
+          assert [r['frame'] for r in m['frames']]==list(range(1,7))
+          before=[sr.sha(p/f"frame_{r['frame']:04d}.png") for r in m['frames']]
+          assert before==[r['sha256'] for r in m['frames']]
+          good=sr.encode(p,1,6,'normal')
+          assert good['release']=='BLOCK'
+          assert good['status']=='PASS',good
+          assert len(good['attempts'][-1]['scores'])==6
+          assert all(x['ssim']>=.95 for x in good['attempts'][-1]['scores'])
+          assert (Path('normal')/'clip.mp4').stat().st_size<=6_000_000
+          # Deliberately impossible synthetic storage limit, not a production change.
+          sr.MAX_BYTES=1
+          bad=sr.encode(p,1,6,'rejected',profiles=sr.PROFILES[:1])
+          assert bad['status']=='BLOCK' and bad['release']=='BLOCK'
+          assert not (Path('rejected')/'clip.mp4').exists()
+          assert (Path('rejected')/'encoding-audit.json').is_file()
+          assert (Path('rejected')/'worst-original.png').is_file()
+          assert before==[sr.sha(p/f'frame_{i:04d}.png') for i in range(1,7)]
+          summary=dict(real_native_frames=6,normal_status=good['status'],chosen_profile=good['chosen_profile'],minimum_ssim=good['attempts'][-1]['minimum_ssim'],encoded_bytes=good['attempts'][-1]['bytes'],impossible_limit_rejected=True,originals_unchanged=True,scope='actual previous overview frames only; impossible cap test synthetic; no full-length output or release',release='BLOCK')
+          Path('summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v49-segment-recovery-regression
+          path: |
+            summary.json
+            normal/encoding-audit.json
+            rejected/encoding-audit.json
+          retention-days: 7
+          if-no-files-found: error
