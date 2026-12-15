@@ -1,0 +1,106 @@
+{
+  "schema": "mf-longform-script-v1",
+  "language": "en-US",
+  "duration_target_seconds": 360,
+  "chapters": [
+    {
+      "start": 0,
+      "end": 35,
+      "title": "The problem",
+      "sources": [
+        "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/"
+      ],
+      "visual": "Original labeled ray diagram, illustrative not to scale. Show desired X-rays separately from stray visible light.",
+      "narration": "How can a small piece of aluminum help an X-ray telescope in orbit? The answer begins with a problem that has nothing to do with the telescope's mirrors. NICER, on the International Space Station, measures X-rays from distant objects. In May 2023, damage to its thin protective shields allowed sunlight to reach sensitive detectors. During orbital daylight, that unwanted light interfered with scientific measurements. The repair team needed to reduce the interference without replacing the entire instrument.",
+      "words": 77,
+      "target_wpm": 132
+    },
+    {
+      "start": 35,
+      "end": 100,
+      "title": "Machining the repair body",
+      "sources": [
+        "https://svs.gsfc.nasa.gov/14610"
+      ],
+      "visual": "Use V6.0 verified shot intervals as selected excerpts, not the entire short. Add original labeled diagrams for tool path and stock removal; do not portray exact unverified tool geometry.",
+      "narration": "The solution starts on Earth, in a machine shop. A cutting tool removes material from a solid aluminum block. Rather than building the wedge out of separate flat pieces, machining shapes the body by subtracting material. Coolant helps carry heat away from the cutting region. Notice the chips: they are the material that no longer belongs to the finished part. A later operation removes material from the center. Leaving a wall around an open interior is a different engineering task from cutting the outer outline. The body must fit inside the existing hardware, so shape and clearance matter. The footage shows a machined body, not a complete flight-ready assembly. At this stage, the metal shape alone does not demonstrate how the part will lock into the telescope. That requires additional preparation.",
+      "words": 131,
+      "target_wpm": 120.9
+    },
+    {
+      "start": 100,
+      "end": 150,
+      "title": "Surface preparation",
+      "sources": [
+        "https://svs.gsfc.nasa.gov/14609"
+      ],
+      "visual": "NASA anodizing source, not yet ingested. Original cross-section labeled illustrative, distinguish oxide layer from bulk aluminum.",
+      "narration": "The next stage changes the surface rather than the overall shape. In the plating laboratory, the aluminum components undergo anodizing and black coloring. Anodizing is an electrochemical process that builds an oxide layer on aluminum. A surface treatment can change properties such as durability and appearance without requiring a completely different bulk material. A dark finish also helps reduce unwanted reflections in optical hardware. This is an important distinction: a metal component can have the correct dimensions but still need a suitable surface for its intended environment. The exact treatment specifications are not inferred from these pictures.",
+      "words": 97,
+      "target_wpm": 116.4
+    },
+    {
+      "start": 150,
+      "end": 205,
+      "title": "The locking mechanism and transport",
+      "sources": [
+        "https://svs.gsfc.nasa.gov/14603",
+        "https://svs.gsfc.nasa.gov/14679/"
+      ],
+      "visual": "Original schematic showing insert, engage, retain; source hardware stills only after review. Label spare hardware as spare.",
+      "narration": "A spacecraft repair cannot depend on a technician having an ordinary workbench. The finished patch must be carried to the instrument and positioned using equipment suitable for an astronaut. NICER's repair hardware was designed to fit into the existing circular sunshades and lock in place. A dedicated tool helps handle the patch. The transport system keeps the components organized before installation. NASA's preparation footage includes demonstration hardware and spare parts, so we should not confuse every photographed component with hardware that actually flew. The engineering lesson is that the repair is a system: the component, its attachment, the handling tool, and the packaging all contribute to the operation.",
+      "words": 108,
+      "target_wpm": 117.8
+    },
+    {
+      "start": 205,
+      "end": 255,
+      "title": "Practicing the installation",
+      "sources": [
+        "https://svs.gsfc.nasa.gov/14678/",
+        "https://svs.gsfc.nasa.gov/14680"
+      ],
+      "visual": "Use explicit TRAINING — EARTH label for entire pool sequence. Do not present rehearsal as spacewalk.",
+      "narration": "Before the orbital repair, astronauts practiced with a model of the instrument in a training pool. Underwater training helps crews rehearse movements and tool handling in a setting that can approximate some aspects of working outside a spacecraft. The footage is a rehearsal on Earth, not a recording of the actual repair in orbit. Notice how the placement sequence depends on access, orientation, and the ability to control the tool. A small repair part can be straightforward to manufacture yet difficult to install in the field. Rehearsal gives the team a chance to discover handling problems before the real task.",
+      "words": 100,
+      "target_wpm": 120
+    },
+    {
+      "start": 255,
+      "end": 305,
+      "title": "The repair in orbit",
+      "sources": [
+        "https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20250116.html",
+        "https://heasarc.gsfc.nasa.gov/docs/heasarc/whatsnew.html"
+      ],
+      "visual": "Original timeline and schematic map marked not to scale; use actual EVA still only after asset verification.",
+      "narration": "On January sixteenth, twenty twenty-five, the repair moved from rehearsal to reality. During a spacewalk, nine patches were installed across eight sunshades on NICER. Earlier preparation material described a plan to address five major sources of light leakage. That planned count is not the final number of pieces actually installed. The patch sits above the damaged region to reduce unwanted light reaching the detector. This is a targeted repair rather than a replacement telescope. NASA's post-spacewalk images document the installed pieces. The next question was not whether the hardware looked correct, but whether the scientific measurements improved.",
+      "words": 97,
+      "target_wpm": 116.4
+    },
+    {
+      "start": 305,
+      "end": 360,
+      "title": "Measured result and limitations",
+      "sources": [
+        "https://heasarc.gsfc.nasa.gov/docs/nicer/news/releases/patching_nicer_2025.html",
+        "https://heasarc.gsfc.nasa.gov/docs/nicer/nicer_timelines.html",
+        "https://www.nasa.gov/missions/station/nicer-status-updates/"
+      ],
+      "visual": "Original dated timeline; compare night/day as qualitative schematic, no invented percentages; closing graphic stock → machining → treatment → rehearsal → installation → measurement.",
+      "narration": "The team evaluated the instrument after the repair and adjusted detector settings. By April twenty twenty-five, NASA reported that NICER had recovered additional capability to observe in daylight. Both the mechanical repair and the detector reconfiguration contributed. This does not mean that every observation was restored, or that all later instrument issues disappeared. The result illustrates a broader principle of engineering: solve the physical problem, measure the response, and then adapt the operating strategy. From an aluminum block to an installed patch, each stage served a purpose. Manufacturing made the shape, surface treatment prepared it, rehearsal tested handling, and scientific measurements assessed the result. That is what turns a small component into a useful repair.",
+      "words": 115,
+      "target_wpm": 125.5
+    }
+  ],
+  "word_count": 725,
+  "status": "SCRIPT_DRAFT",
+  "requirements": [
+    "Measure actual cue durations before edit; no forced speedup",
+    "All media except existing verified machining segments require exact asset byte/rights review",
+    "Original explanatory diagrams must be labeled illustrative",
+    "Independent educational edit; synthetic narration disclosed; no endorsement",
+    "No new large artifacts until budget verified"
+  ],
+  "release": "BLOCK"
+}
