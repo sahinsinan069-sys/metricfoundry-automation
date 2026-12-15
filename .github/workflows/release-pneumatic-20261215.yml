@@ -1,0 +1,95 @@
+name: Approved pneumatic cylinder immediate release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-pneumatic-20261215.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: metricfoundry-publish
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Confirm exact reviewed candidate
+        id: candidate
+        run: |
+          python3 - <<'PY'
+          import json,os
+          i=next(x for x in json.load(open("production/editorial-queue.json"))["items"] if x["id"]=="pneumatic-cylinders")
+          if i.get("youtube_id"):
+              print("Existing queue ID; no repeat upload")
+              ready=False
+          else:
+              assert i["status"]=="audiovisual_review_pass"
+              assert i["artifact_id"]==16825974048 and i["run_id"]==49427963909
+              assert i["reviewed_video_sha256"]=="7e1e3ad7109de7449b7a74e8b6e59257e3b2c8d38595350c2bc9efff5a8ae9bc"
+              assert i["contains_synthetic_media"] is True
+              assert i["review_evidence"]["word_error_rate"]==0
+              ready=True
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f: print("ready="+str(ready).lower(),file=f)
+          PY
+      - uses: actions/download-artifact@v4
+        if: steps.candidate.outputs.ready == 'true'
+        with:
+          artifact-ids: '16825974048'
+          run-id: 49427963909
+          github-token: ${{ github.token }}
+          path: output
+          merge-multiple: true
+      - name: Existing publication gates and immediate approved upload
+        if: steps.candidate.outputs.ready == 'true'
+        env:
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+          TOPIC_ID: pneumatic-cylinders
+          UPLOAD_ENABLED: 'true'
+          PUBLISH_IMMEDIATELY: 'true'
+          VIDEO_FILE: output/pneumatic-cylinders.mp4
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          test "$(find output -type f -name '*.mp4' | wc -l)" -eq 1
+          echo '7e1e3ad7109de7449b7a74e8b6e59257e3b2c8d38595350c2bc9efff5a8ae9bc  output/pneumatic-cylinders.mp4' | sha256sum -c -
+          python3 production/publish_queue.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pneumatic-release-readback
+          path: |
+            publication-result.json
+            youtube-readback.json
+            output/quality-report.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Record actual API result without overwriting unrelated queue changes
+        if: always() && steps.candidate.outputs.ready == 'true'
+        run: |
+          if [ ! -f publication-result.json ]; then exit 1; fi
+          git restore production/editorial-queue.json
+          git pull --ff-only origin main
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("production/editorial-queue.json")
+          q=json.loads(p.read_text())
+          r=json.load(open("publication-result.json"))
+          assert r["topic"]=="pneumatic-cylinders"
+          i=next(x for x in q["items"] if x["id"]==r["topic"])
+          assert not i.get("youtube_id") or i["youtube_id"]==r["youtube_id"]
+          assert i["reviewed_video_sha256"]=="7e1e3ad7109de7449b7a74e8b6e59257e3b2c8d38595350c2bc9efff5a8ae9bc"
+          st=r["status"]
+          i["youtube_id"]=r["youtube_id"]
+          i["publish_at"]=st.get("publishAt")
+          i["status"]="public_verified" if st.get("privacyStatus")=="public" else "scheduled_verified" if i["publish_at"] else "private_upload_needs_review"
+          p.write_text(json.dumps(q,indent=2)+"\n")
+          print("VERIFIED RESULT",r["youtube_id"],st.get("privacyStatus"))
+          PY
+          git config user.name metricfoundry-publisher
+          git config user.email metricfoundry-publisher@users.noreply.github.com
+          git add production/editorial-queue.json
+          git diff --cached --quiet || (git commit -m "Record pneumatic cylinder publication readback" && git push origin HEAD:main)
