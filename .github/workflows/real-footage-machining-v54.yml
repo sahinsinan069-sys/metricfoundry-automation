@@ -1,0 +1,117 @@
+name: V5.4 authentic machining pronunciation repair
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/real-footage-machining-v54.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve exact primary-source authentic footage and pinned speech model
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          pip install 'piper-tts==1.3.0' 'faster-whisper==1.2.1' numpy
+          mkdir -p voice source output
+          url=https://svs.gsfc.nasa.gov/vis/a010000/a014600/a014610/Machine_Shop_B-roll_-_Part_1.webm
+          curl -fL --retry 2 --max-time 180 --max-filesize 85000000 "$url" -o source/nasa.webm
+          sha256sum source/nasa.webm | tee output/source.sha256
+          echo 'b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180  source/nasa.webm' | sha256sum -c -
+          ffprobe -v error -show_streams -show_format -of json source/nasa.webm > output/source-probe.json
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/9f967d15e9ccdf43078586d1476ee70f314401bd/en/en_US/ljspeech/high
+          for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json MODEL_CARD; do
+            curl -fsSL --retry 2 "$base/$f" -o "voice/$f"
+          done
+          grep -qi 'License: public domain' voice/MODEL_CARD
+          grep -qi 'Trained from scratch' voice/MODEL_CARD
+          cp voice/MODEL_CARD output/voice-model-card.txt
+      - name: Create original educational narration and source-specific 4K crop plan
+        run: |
+          cat > produce.py <<'PY'
+          import json,hashlib,wave,math,subprocess
+          from pathlib import Path
+          from piper import PiperVoice
+          p=Path('output');q=json.loads((p/'source-probe.json').read_text())
+          src=Path('source/nasa.webm')
+          v=next(s for s in q['streams'] if s['codec_type']=='video')
+          assert (v['width'],v['height'])==(3840,2160)
+          assert float(q['format']['duration'])>=115
+          # Source timings selected from the primary page's shot description.
+          # Actual visual rights/person/logo and crop review remain mandatory.
+          scenes=[
+            (50.0,5.0,'A cutting tool removes aluminum from a solid block.'),
+            (59.0,7.0,'Coolant helps carry heat away from the cutting tool.'),
+            (82.0,12.0,'Chips of aluminum collect around the triangular repair patch.'),
+            (105.0,10.0,'The mill hollows out a patch for an X-ray telescope in orbit.')]
+          voice=PiperVoice.load('voice/en_US-ljspeech-high.onnx')
+          def ts(t):
+              ms=round(t*1000);h,ms=divmod(ms,3600000);m,ms=divmod(ms,60000);s,ms=divmod(ms,1000);return f'{h:02}:{m:02}:{s:02},{ms:03}'
+          rows=[];pieces=[];frames=0
+          for i,(source_start,max_duration,line) in enumerate(scenes,1):
+              raw=Path(f'raw{i}.wav');wav=Path(f'cue{i}.wav')
+              with wave.open(str(raw),'wb') as w:voice.synthesize_wav(line,w)
+              subprocess.run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','atempo=0.90','-ar','48000','-ac','1','-c:a','pcm_s16le',str(wav)],check=True)
+              with wave.open(str(wav),'rb') as w:d=w.getnframes()/w.getframerate();data=w.readframes(w.getnframes())
+              n=math.ceil((d+.18)*24);duration=n/24
+              assert duration<=max_duration and len(line)/d<=20
+              start=frames/24;end=start+d
+              # 1214x2160 center crop, then downscale; no source upscaling.
+              # The original 4K recording is landscape, not native vertical.
+              clip=Path(f'clip{i}.mp4')
+              subprocess.run(['ffmpeg','-v','error','-y','-ss',str(source_start),'-i',str(src),'-an','-vf','crop=1214:2160:(iw-ow)/2:0,scale=1080:1920:flags=lanczos,fps=24,setsar=1','-frames:v',str(n),'-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p',str(clip)],check=True)
+              actual=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(clip)]))['streams'][0]
+              assert int(actual['nb_read_frames'])==n
+              words=line.split();mid=len(words)//2;caption=' '.join(words[:mid])+'\n'+' '.join(words[mid:])
+              rows.append(dict(source_start=source_start,source_end=source_start+duration,output_start=start,output_end=end,frame_count=n,text=line,caption=caption,caption_cps=len(line)/d,clip_sha256=hashlib.sha256(clip.read_bytes()).hexdigest()))
+              pieces.append(data+b'\0'*(n*2000*2-len(data)));frames+=n
+          with wave.open('narration-raw.wav','wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(48000);w.writeframes(b''.join(pieces))
+          (p/'script.txt').write_text('\n'.join(x['text'] for x in rows)+'\n')
+          (p/'captions.srt').write_text('\n\n'.join(f"{i}\n{ts(x['output_start'])} --> {ts(x['output_end'])}\n{x['caption']}" for i,x in enumerate(rows,1))+'\n')
+          Path('concat.txt').write_text('\n'.join(f"file 'clip{i}.mp4'" for i in range(1,len(rows)+1))+'\n')
+          plan=dict(title='How a metal repair patch for an X-ray telescope is machined',source_page='https://svs.gsfc.nasa.gov/14610',credit='NASA/Sophia Roberts and Scott Wiessinger',media_policy='https://www.nasa.gov/nasa-brand-center/images-and-media/',source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),source_resolution=[3840,2160],edit='center crop and downscale; frame-rate normalization; synthetic original narration; no source audio or endorsement',scenes=rows,frame_count=frames,duration=frames/24,rights_review='PENDING exact frame review and intended-use approval',release='BLOCK')
+          (p/'edit-plan.json').write_text(json.dumps(plan,indent=2));print(json.dumps(plan,indent=2))
+          PY
+          python produce.py
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy visual.mp4
+          ffmpeg -v error -y -i visual.mp4 -i narration-raw.wav -vf "subtitles=output/captions.srt:force_style='FontName=DejaVu Sans,FontSize=13,Alignment=2,MarginV=74,MarginL=18,MarginR=34,Outline=2,Shadow=0',drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='NASA / Sophia Roberts and Scott Wiessinger':fontsize=25:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=8:x=(w-tw)/2:y=105" -af loudnorm=I=-16:TP=-2:LRA=7 -ar 48000 -c:a aac -b:a 160k -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -movflags +faststart -shortest output/candidate.mp4
+          ffmpeg -v error -xerror -i output/candidate.mp4 -f null -
+          ffprobe -v error -count_frames -show_streams -show_format -of json output/candidate.mp4 > output/probe.json
+      - name: Audit final media and actual speech without publishing
+        run: |
+          python - <<'PY'
+          import json,hashlib,re,subprocess
+          import numpy as np
+          from pathlib import Path
+          from faster_whisper import WhisperModel
+          p=Path('output');m=json.loads((p/'edit-plan.json').read_text());v=p/'candidate.mp4';q=json.loads((p/'probe.json').read_text())
+          vs=next(s for s in q['streams'] if s['codec_type']=='video')
+          assert (vs['width'],vs['height'],vs['avg_frame_rate'],int(vs['nb_read_frames']))==(1080,1920,'24/1',m['frame_count'])
+          raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(v),'-f','f32le','-ac','1','-ar','16000','-'])
+          model=WhisperModel('base.en',device='cpu',compute_type='int8');segments,_=model.transcribe(np.frombuffer(raw,dtype='<f4').copy(),beam_size=5,language='en',vad_filter=False)
+          heard=' '.join(s.text.strip() for s in segments)
+          tok=lambda s:re.findall('[a-z]+',s.lower());ref=tok((p/'script.txt').read_text());hyp=tok(heard);dp=list(range(len(hyp)+1))
+          for i,x in enumerate(ref,1):
+              nxt=[i]
+              for j,y in enumerate(hyp,1):nxt.append(min(dp[j]+1,nxt[j-1]+1,dp[j-1]+(x!=y)))
+              dp=nxt
+          wer=dp[-1]/len(ref);terms={x:x in hyp for x in ('cutting','aluminum','coolant','chips','triangular','patch','telescope','hollows')}
+          report=dict(video_sha256=hashlib.sha256(v.read_bytes()).hexdigest(),duration=m['duration'],frames=m['frame_count'],source_sha256=m['source_sha256'],wer=wer,critical_terms=terms,transcript=heard,technical='PASS' if wer<=.10 and all(terms.values()) else 'BLOCK',release='BLOCK',scope='actual footage draft, final rights and visual crop review pending, no publication')
+          (p/'audit.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+          for i,s in enumerate(m['scenes'],1):
+              subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s['output_start']+.5),'-i',str(v),'-frames:v','1',str(p/f'review-{i}.jpg')],check=True)
+          assert v.stat().st_size<=30_000_000
+          assert report['technical']=='PASS',report
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v54-authentic-machining-draft
+          path: output/
+          retention-days: 3
+          if-no-files-found: error
