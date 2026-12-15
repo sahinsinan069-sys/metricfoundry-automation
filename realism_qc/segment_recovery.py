@@ -8,6 +8,8 @@ from pathlib import Path
 
 PROFILES=[
     ('crf18_capped',['-crf','18','-maxrate','16M','-bufsize','24M']),
+    ('crf16_slow',['-preset','slow','-crf','16']),
+    ('crf14_slow',['-preset','slow','-crf','14']),
     ('crf12_uncapped',['-crf','12']),
     ('crf8_uncapped',['-crf','8']),
     ('lossless420',['-crf','0']),
