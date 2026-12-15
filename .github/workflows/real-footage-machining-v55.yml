@@ -11,6 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -41,7 +44,7 @@ jobs:
           src=Path('source/nasa.webm')
           v=next(s for s in q['streams'] if s['codec_type']=='video')
           assert (v['width'],v['height'])==(3840,2160)
-          assert float(q['format']['duration'])>=280
+          source_duration=float(q['format']['duration'])
           # Source timings selected from the primary page's shot description.
           # Actual visual rights/person/logo and crop review remain mandatory.
           scenes=[
@@ -50,6 +53,7 @@ jobs:
             (82.0,6.5,'The triangular shape appears as chips collect around the repair patch.'),
             (105.0,7.0,'The mill hollows out the center, leaving a thin outer wall.'),
             (265.5,8.0,'The finished patch is designed to block unwanted sunlight in the X-ray telescope.')]
+          assert all(a>=0 and a+b<=source_duration for a,b,_ in scenes),(source_duration,scenes)
           voice=PiperVoice.load('voice/en_US-ljspeech-high.onnx')
           def ts(t):
               ms=round(t*1000);h,ms=divmod(ms,3600000);m,ms=divmod(ms,60000);s,ms=divmod(ms,1000);return f'{h:02}:{m:02}:{s:02},{ms:03}'
@@ -113,6 +117,17 @@ jobs:
           assert m['duration']==33.75 and abs(float(q['format']['duration'])-m['duration'])<.1
           assert v.stat().st_size<=30_000_000
           assert report['technical']=='PASS',report
+          PY
+      - name: Independent pacing check of actual final file
+        if: always()
+        run: |
+          test -s output/candidate.mp4
+          test -s output/edit-plan.json
+          python3 realism_qc/pacing_audit.py output/candidate.mp4 output/edit-plan.json output/pacing.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('output/pacing.json'))
+          assert r['diagnostic']=='PASS',r
           PY
       - uses: actions/upload-artifact@v4
         if: always()
