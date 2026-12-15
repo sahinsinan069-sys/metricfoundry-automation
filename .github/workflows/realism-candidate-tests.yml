@@ -1,0 +1,55 @@
+name: V4.7 candidate gate adversarial tests
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-candidate-tests.yml','realism_qc/candidate_guard.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test positive fixture and adversarial cases
+        run: |
+          python - <<'PY'
+          import sys,copy,hashlib,json
+          sys.path.insert(0,'realism_qc')
+          from candidate_guard import contract
+          h=lambda v:hashlib.sha256(str(v).encode()).hexdigest()
+          shots=[dict(camera_id=c,start_frame=i*160+1,end_frame=(i+1)*160) for i,c in enumerate(('overview','piston','crank'))]
+          m=dict(model_sha256=h('model'),final_video_sha256=h('video'),shots=shots,frames=[dict(frame=i,width=1080,height=1920,sha256=h(i),method='native_3d_render',camera_id=shots[(i-1)//160]['camera_id']) for i in range(1,481)])
+          p=dict(streams=[dict(codec_type='video',width=1080,height=1920,codec_name='h264',pix_fmt='yuv420p',avg_frame_rate='24/1',nb_read_frames='480'),dict(codec_type='audio',codec_name='aac',sample_rate='48000')],format=dict(duration='20'))
+          a=dict(video_sha256=h('video'),status='PASSED',word_error_rate=.01,max_caption_cps=16)
+          g=dict(output_model_sha256=h('model'),geometry_status='PASS',fps=24)
+          base=(m,p,a,g)
+          assert contract(*base)==[]
+          cases=[
+            ('missing_audio',lambda t:t[1]['streams'].pop()),
+            ('upscaled_frame',lambda t:t[0]['frames'][0].update(width=540)),
+            ('interpolation',lambda t:t[0]['frames'][0].update(method='interpolated')),
+            ('reused_frame',lambda t:t[0]['frames'][1].update(sha256=t[0]['frames'][0]['sha256'])),
+            ('frame_gap',lambda t:t[0]['frames'][0].update(frame=2)),
+            ('fake_fps',lambda t:t[1]['streams'][0].update(avg_frame_rate='12/1')),
+            ('stale_geometry',lambda t:t[3].update(output_model_sha256=h('other'))),
+            ('geometry_fail',lambda t:t[3].update(geometry_status='BLOCK')),
+            ('stale_asr',lambda t:t[2].update(video_sha256=h('other'))),
+            ('bad_speech',lambda t:t[2].update(word_error_rate=.4)),
+            ('fast_captions',lambda t:t[2].update(max_caption_cps=30)),
+            ('camera_gap',lambda t:t[0]['shots'][1].update(start_frame=162)),
+            ('wrong_camera',lambda t:t[0]['frames'][0].update(camera_id='wrong')),
+            ('insufficient_cameras',lambda t:t[0]['shots'][1].update(camera_id='overview')),
+            ('short_preview',lambda t:t[1]['format'].update(duration='3')),
+            ('nonfinite_wer',lambda t:t[2].update(word_error_rate=float('nan')))]
+          results=[]
+          for name,mut in cases:
+              t=copy.deepcopy(base);mut(t);f=contract(*t);assert f,name;results.append(dict(case=name,findings=f))
+          print(json.dumps(dict(positive_fixture='PASS',negative_fixtures=len(results),rejected=results,scope='synthetic contract tests only; no real candidate or release'),indent=2))
+          PY
