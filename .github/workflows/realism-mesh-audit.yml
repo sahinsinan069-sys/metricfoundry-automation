@@ -1,0 +1,35 @@
+name: V4.4 actual mesh intersection audit and correction
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-mesh-audit.yml','realism_mesh/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16829087213'
+          run-id: 49430195210
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender
+          blender -b input/crank-slider-v43.blend --python-exit-code 1 --python realism_mesh/correct_and_audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v44-mesh-evidence
+          path: geometry-output/
+          if-no-files-found: error
+          retention-days: 30
