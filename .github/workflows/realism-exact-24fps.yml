@@ -1,0 +1,80 @@
+name: V4.7 exact 24fps linkage geometry
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-exact-24fps.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16830203146'
+          run-id: 49432909349
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y blender
+          cat > exact.py <<'PY'
+          import bpy, math, json, hashlib
+          from pathlib import Path
+          from mathutils import Vector
+          from math import pi,sin,cos,sqrt
+          # Reuse the prior actual surface-pair audit only, not the destructive geometry edits.
+          source=Path('realism_mesh/correct_and_audit.py').read_text()
+          assert source.count('baseline=audit()')==1
+          exec(compile(source.split('baseline=audit()')[0], 'retained_surface_audit', 'exec'))
+          summary=json.loads(Path('input/geometry-summary.json').read_text())
+          assert summary['selected_surface_check']=='PASS'
+          d=bpy.data.objects;s=bpy.context.scene
+          rod=d['Connecting rod'];pin=d['Crank pin'];wrist=d['Wrist pin']
+          webs=sorted([o for o in d if o.name.startswith('Crank web')],key=lambda o:o.name)
+          rings=sorted([o for o in d if o.name.startswith('Piston ring')],key=lambda o:o.name)
+          assert len(webs)==2 and len(rings)==3
+          moving=[rod,pin,wrist,d['Big end'],d['Small end'],d['Piston skirt']]+webs+rings
+          for o in moving:o.animation_data_clear()
+          R=.62;L=2.25
+          s.render.fps=24;s.frame_start=1;s.frame_end=72
+          for f in range(1,73):
+              t=2*pi*(f-1)/72
+              x=R*sin(t);z=R*cos(t);top=z+sqrt(L*L-x*x)
+              for w,y in zip(webs,(-.42,.42)):
+                  w.location=(x/2,y,z/2);w.rotation_euler=(0,t,0)
+                  w.keyframe_insert('location',frame=f);w.keyframe_insert('rotation_euler',frame=f)
+              for o,loc in [(pin,(x,0,z)),(d['Big end'],(x,0,z)),(d['Small end'],(0,0,top)),(rod,(x/2,0,(z+top)/2)),(d['Piston skirt'],(0,0,top+.34)),(wrist,(0,0,top))]+[(o,(0,0,top+.45+j*.075)) for j,o in enumerate(rings)]:
+                  o.location=loc;o.keyframe_insert('location',frame=f)
+              rod.rotation_euler=(0,math.atan2(-x,top-z),0);rod.keyframe_insert('rotation_euler',frame=f)
+          for o in moving:
+              for fc in o.animation_data.action.fcurves:
+                  for k in fc.keyframe_points:k.interpolation='LINEAR'
+          rows=[]
+          for f in range(1,73):
+              s.frame_set(f)
+              a=rod.matrix_world@Vector((0,0,-L/2));b=rod.matrix_world@Vector((0,0,L/2))
+              rows.append({'frame':f,'error':max((a-pin.matrix_world.translation).length,(b-wrist.matrix_world.translation).length),'pin_z':float(pin.location.z),'piston_z':float(wrist.location.z)})
+          report=audit();mx=max(r['error'] for r in rows)
+          result=dict(source_sha256=source_sha,frames=72,fps=24,max_endpoint_error=mx,intersection_pairs=len(report['intersection_pairs']),tested_object_pairs=report['tested_object_pairs'],geometry_status='PASS' if mx<=1e-5 and not report['intersection_pairs'] else 'BLOCK',release='BLOCK',scope='exact integer render frames, selected surface pairs only; subframes/motion blur and full physical validation not certified')
+          out=Path('geometry-output');(out/'exact-geometry.json').write_text(json.dumps(result,indent=2));(out/'exact-frames.json').write_text(json.dumps(rows,indent=2));(out/'exact-surface.json').write_text(json.dumps(report,indent=2))
+          s.frame_set(1);s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=100;s.cycles.samples=24;s.cycles.use_denoising=False
+          s.render.use_motion_blur=False
+          bpy.ops.wm.save_as_mainfile(filepath=str((out/'crank-slider-v47.blend').resolve()))
+          print(json.dumps(result,indent=2),flush=True)
+          assert result['geometry_status']=='PASS'
+          PY
+          blender -b input/crank-slider-v44.blend --python-exit-code 1 --python exact.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v47-exact-24fps-geometry
+          path: geometry-output/
+          if-no-files-found: error
+          retention-days: 30
