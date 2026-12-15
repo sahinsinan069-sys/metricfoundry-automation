@@ -1,0 +1,92 @@
+name: V4.6 native detail and camera qualification
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-camera-profile.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: realism-camera-profile
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16830203146'
+          run-id: 49432909349
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - name: Install bounded free local renderer
+        run: sudo apt-get update -qq && sudo apt-get install -y blender ffmpeg
+      - name: Compare exact native frames and three distinct compositions
+        run: |
+          mkdir -p evidence
+          cat > render.py <<'PY'
+          import bpy, math, json, hashlib, time
+          from pathlib import Path
+          from mathutils import Vector
+          s=bpy.context.scene
+          report=json.loads(Path('input/geometry-summary.json').read_text())
+          assert report['selected_surface_check']=='PASS' and report['corrected_intersection_pair_count']==0
+          s.render.engine='CYCLES';s.cycles.device='CPU'
+          s.cycles.use_denoising=False;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.035
+          s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=100
+          s.render.image_settings.file_format='PNG'
+          c=s.camera
+          shots=[('overview',10,(5,-10.5,3.7),(0,0,1.55),6.8),
+                 ('piston_detail',19,(4,-8,4.8),(0,0,2.8),3.9),
+                 ('crank_detail',28,(6,-9,1.9),(0,0,.35),3.8)]
+          rows=[]
+          for shot,frame,pos,target,scale in shots:
+              s.frame_set(frame)
+              c.location=pos;c.rotation_euler=(Vector(target)-c.location).to_track_quat('-Z','Y').to_euler()
+              c.data.ortho_scale=scale
+              for n in (8,24):
+                  s.cycles.samples=n
+                  p=Path(f'evidence/{shot}_s{n}.png')
+                  s.render.filepath=str(p.resolve())
+                  t=time.perf_counter();bpy.ops.render.render(write_still=True)
+                  rows.append(dict(shot=shot,frame=frame,samples=n,width=1080,height=1920,seconds=time.perf_counter()-t,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),camera_position=pos,camera_target=target,orthographic_scale=scale))
+          # Exact analytical linkage at 24 fps by auditing actual half-frame transforms.
+          # A failed alignment finding is evidence, not a crash or a forced pass.
+          d=bpy.data.objects;rod=d['Connecting rod'];pin=d['Crank pin'];wrist=d['Wrist pin']
+          errs=[]
+          for k in range(71):
+              f=1+k//2;sub=(k%2)*.5
+              s.frame_set(f,subframe=sub)
+              a=rod.matrix_world@Vector((0,0,-2.25/2))
+              b=rod.matrix_world@Vector((0,0,2.25/2))
+              errs.append(dict(frame=f,subframe=sub,error=max((a-pin.matrix_world.translation).length,(b-wrist.matrix_world.translation).length)))
+          Path('evidence/render.json').write_text(json.dumps(dict(blender=bpy.app.version_string,source_sha256=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest(),rows=rows,half_frame_alignment=errs,scope='three stills per sample setting, no temporal or human visual approval; sampled endpoint audit only',release='BLOCK'),indent=2))
+          PY
+          blender -b input/crank-slider-v44.blend --python-exit-code 1 --python render.py
+      - name: Quantify render speed and reference similarity
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,re,math
+          from pathlib import Path
+          e=Path('evidence');d=json.loads((e/'render.json').read_text());rows=[]
+          for shot in ('overview','piston_detail','crank_detail'):
+              a,b=[next(r for r in d['rows'] if r['shot']==shot and r['samples']==n) for n in (8,24)]
+              p=subprocess.run(['ffmpeg','-hide_banner','-i',str(e/(shot+'_s8.png')),'-i',str(e/(shot+'_s24.png')),'-lavfi','ssim','-f','null','-'],capture_output=True,text=True,check=True)
+              m=re.search(r'All:([0-9.]+)',p.stderr);assert m
+              score=float(m.group(1))
+              rows.append(dict(shot=shot,ssim=score,speedup=b['seconds']/a['seconds'],seconds_8=a['seconds'],seconds_24=b['seconds'],diagnostic_pass=score>=.96))
+          errs=d['half_frame_alignment'];assert len(errs)==71
+          mx=max(r['error'] for r in errs);assert math.isfinite(mx)
+          result=dict(profiles=rows,half_frame_max_endpoint_error=mx,half_frame_alignment='PASS' if mx<=1e-5 else 'BLOCK',lower_samples_candidate=all(r['diagnostic_pass'] for r in rows),scope='same-shot 24-sample reference not ground truth; SSIM threshold internal; no frame interpolation or human realism certification',release='BLOCK')
+          (e/'qualification.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v46-camera-profile-evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 7
