@@ -1,0 +1,16 @@
+{
+  "scope": "local rendered illustrative audio prototype, original deterministic synthesis; not real engine recording, not human listening or audio physics validation",
+  "source_preview_sha256": "74cb38c24cc67785488b7a700c896e6bf7213c2101bd59bf32e82570e3e87dec",
+  "candidate_sha256": "4c6c61c3255dea97f4d65f8ddf22c587ca0723b77303dfcdae35c240596ac3e9",
+  "wav_sha256": "c8e1eb914e4611853c0749c66455a692619563aa871690aa62f45ca1e771688e",
+  "picture_stream_sha256": "e923af06b588d2f3c33fa587b88ef01a61977ce018485bc09e8a1256f48a686b",
+  "picture_stream_preserved": true,
+  "duration_video": 6,
+  "duration_audio": 6,
+  "decoded_frames": 72,
+  "audio_rate": 48000,
+  "lufs": -23.27,
+  "true_peak_dbtp": -12.1,
+  "release": "BLOCK",
+  "limitations": "No human listening, low resolution 6-second prototype, no combustion simulation, no publication approval"
+}
