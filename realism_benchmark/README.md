@@ -1,0 +1,1 @@
+Compare exact reference scene at native 1080/24 samples, 720/32, 540/48. SSIM after scaling is only a diagnostic; native output size, timings, visual and temporal review remain independent. Standard public runner only, bounded timeout. Do not auto select or release.
