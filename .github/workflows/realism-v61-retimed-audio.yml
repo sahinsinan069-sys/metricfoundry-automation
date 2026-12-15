@@ -44,6 +44,9 @@ jobs:
               with wave.open(str(f),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(rate);w.writeframes(np.round(np.clip(x,-1,32767/32768)*32768).astype('<i2').tobytes())
           def ts(t):
               m=round(t*1000);h,m=divmod(m,3600000);a,m=divmod(m,60000);s,m=divmod(m,1000);return f'{h:02}:{a:02}:{s:02},{m:03}'
+          provenance=[dict(cue=i,expected=h,observed=sha(p/f'cue-{i}.wav')) for i,h in enumerate(hashes,1)]
+          print(json.dumps(dict(cue_provenance=provenance),indent=2),flush=True)
+          assert all(x['observed']==x['expected'] for x in provenance),'source cue bytes mismatch; do not substitute or repin'
           for i,(start,stop) in enumerate(zip([0,5.5,11,16.5,22,27.5],[5.5,11,16.5,22,27.5,34]),1):
               f=p/f'cue-{i}.wav';assert sha(f)==hashes[i-1]
               with wave.open(str(f)) as w:
@@ -84,10 +87,8 @@ jobs:
           (o/'audit.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))
           assert results['narration.wav']['status']=='PASS'
           PY
-      - uses: actions/upload-artifact@v4
+      - name: Keep diagnostic in job logs only
         if: always()
-        with:
-          name: v61-retimed-audio-evidence
-          path: output/
-          retention-days: 3
-          if-no-files-found: warn
+        run: |
+          if [ -f output/audit.json ]; then cat output/audit.json; fi
+          echo 'No artifact upload; account-level storage budget not verified.'
