@@ -1,0 +1,36 @@
+name: V4.2.1 independent actual preview audit
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-actual-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16825494814'
+          run-id: 49427651557
+          github-token: ${{ github.token }}
+          path: preview
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          echo '74cb38c24cc67785488b7a700c896e6bf7213c2101bd59bf32e82570e3e87dec  preview/crank-slider-preview.mp4' | sha256sum -c -
+          mkdir evidence
+          python realism_qc/preview_guard.py preview > evidence/actual-preview.json
+          python -c 'import json; d=json.load(open("evidence/actual-preview.json")); print(d); assert d["technical_preview_status"]=="PASS" and d["release_decision"]=="BLOCK"'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v421-actual-preview-audit
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
