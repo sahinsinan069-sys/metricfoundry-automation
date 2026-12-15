@@ -1,0 +1,35 @@
+name: Independently verify combined shadow retention boundary
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-combined-boundary.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16829973566'
+          run-id: 49433151202
+          github-token: ${{ github.token }}
+          path: combined-diagnostic
+          merge-multiple: true
+      - name: Verify HMAC, external run, and reject incomplete replay
+        env:
+          QUALITY_RECORD_KEY: ${{ secrets.QUALITY_RECORD_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python production/verify_combined_boundary.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: combined-boundary-verification
+          path: combined-verification/
+          retention-days: 30
+          if-no-files-found: error

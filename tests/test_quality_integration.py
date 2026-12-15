@@ -200,6 +200,26 @@ class Readiness(unittest.TestCase):
             out = os.path.join(root, f"r{i}"); qo.run(d, KEY, "shadow", out_dir=out, policy_path=fixture_policy(d), run_context={"GITHUB_RUN_ID": str(i+1)})
         return root
 
+    def test_replayable_allow_rejects_missing_signed_source(self):
+        d = fresh_package(); rec, dec, _ = run(d, mode="shadow")
+        self.assertTrue(cer.replayable_allow(rec, dec, d, KEY))
+        pkg = qp.load_package(d)
+        source = next(p for n,p in pkg["paths"].items() if n.startswith("source_snapshot:"))
+        os.remove(source)
+        self.assertFalse(cer.replayable_allow(rec, dec, d, KEY))
+
+    def test_transient_diagnostic_never_counts_as_replayable(self):
+        d = fresh_package(); rec, dec, _ = run(d, mode="shadow")
+        jdump({"deployment_allowed": False}, os.path.join(d, "retention-boundary.json"))
+        self.assertFalse(cer.replayable_allow(rec, dec, d, KEY))
+
+    def test_production_readiness_rejects_record_only_allow(self):
+        root = self.collect(4)
+        ok, why, info = cer.evaluate(root, KEY, min_runs=4, min_videos=3, require_provenance=True)
+        self.assertFalse(ok)
+        self.assertEqual(info["replayable_allow"], 0)
+        self.assertTrue(any("replayable ALLOW" in x for x in why))
+
     def test_not_ready_when_few_runs(self):
         ok, why, _ = cer.evaluate(self.collect(2), KEY); self.assertFalse(ok); self.assertTrue(any("yetersiz" in w for w in why))
 

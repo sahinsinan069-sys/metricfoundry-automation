@@ -6,9 +6,30 @@ import argparse, json, os, sys
 import quality_policy as qp
 
 
+def replayable_allow(record, decision, folder, key):
+    """Require every signed package byte, not merely a signed diagnostic ALLOW."""
+    if not key or decision.get("mode") != "shadow" or decision.get("decision") != "ALLOW":
+        return False
+    try:
+        if not qp.verify_signature(record,key)[0] or not qp.verify_decision(decision,key):
+            return False
+        if decision.get("record_sha256") != qp.record_digest(record) or decision.get("video_id") != record.get("video_id"):
+            return False
+        boundary=os.path.join(folder,"retention-boundary.json")
+        if os.path.exists(boundary):
+            with open(boundary,encoding="utf-8") as f:
+                if json.load(f).get("deployment_allowed") is False:
+                    return False
+        replay=qp.evaluate_gate(record,"shadow",folder,key)
+        return replay.get("decision")=="ALLOW"
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        return False
+
+
 def evaluate(root, key, min_runs=10, min_videos=3, trusted_runs=None, require_provenance=False):
     recs, decs = [], []
     pair_errors = []
+    replayable = 0
     for d, _, fs in os.walk(root):
         if ("quality_record.json" in fs) != ("quality_decision.json" in fs):
             pair_errors.append("missing colocated record or decision")
@@ -33,6 +54,8 @@ def evaluate(root, key, min_runs=10, min_videos=3, trusted_runs=None, require_pr
             if got != want:
                 pair_errors.append("record/decision findings mismatch")
             if decision.get("decision") == "ALLOW":
+                if require_provenance and replayable_allow(record, decision, d, key):
+                    replayable += 1
                 allowed, reasons = qp.can_publish(record, key=key, require_signature=True, strict=True)
                 if not allowed:
                     pair_errors.append("ALLOW contradicts recomputed signed record: " + "; ".join(reasons))
@@ -51,6 +74,10 @@ def evaluate(root, key, min_runs=10, min_videos=3, trusted_runs=None, require_pr
             p = (trusted_runs or {}).get(rid)
             if not p or p.get("status") != "completed" or p.get("conclusion") != "success" or p.get("head_branch") != "main" or p.get("head_sha") != ctx.get("GITHUB_SHA") or p.get("run_attempt") != ctx.get("GITHUB_RUN_ATTEMPT") or p.get("workflow") != ctx.get("GITHUB_WORKFLOW") or p.get("record_sha256") != qp.record_digest(r):
                 why.append("unverified external run provenance: " + rid)
+        if replayable < 1:
+            why.append("no independently proven replayable ALLOW with every signed package byte retained")
+        if not any(d.get("decision")=="BLOCK" for d in decs):
+            why.append("no real BLOCK example in independent shadow inventory")
         if not trusted_runs:
             why.append("trusted external GitHub run inventory missing")
         if len({r.get("artifact_sha256") for r in recs}) != len(recs):
@@ -80,7 +107,7 @@ def evaluate(root, key, min_runs=10, min_videos=3, trusted_runs=None, require_pr
     for dim in qp.DIMENSIONS:
         if not any(r.get("dimensions", {}).get(dim, {}).get("status") == qp.PASSED for r in recs):
             why.append(f"{dim} boyutu hiçbir kayıtta PASSED olmadı (denetçi doğrulanmadı)")
-    info = {"runs": len(decs), "would_block": sum(1 for d in decs if d.get("would_block")),
+    info = {"replayable_allow": replayable if require_provenance else None, "runs": len(decs), "would_block": sum(1 for d in decs if d.get("would_block")),
             "blocking_findings": sum(1 for r in recs for f in qp.collect_findings(r) if f["severity"] in qp.BLOCKING)}
     return (not why), why, info
 
