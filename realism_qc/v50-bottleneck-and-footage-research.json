@@ -1,0 +1,129 @@
+{
+  "schema": "mf-realism-diagnostic-v1",
+  "recorded": "2026-12-15",
+  "failed_contiguous_run": 49452637295,
+  "failed_contiguous_artifact": 16840867928,
+  "thresholds": {
+    "min_ssim": 0.95,
+    "max_segment_bytes": 6000000
+  },
+  "actual_36_frame_profiles": [
+    {
+      "profile": "crf18_capped",
+      "bytes": 4070866,
+      "min_ssim": 0.810184,
+      "passes_both": false
+    },
+    {
+      "profile": "crf16_slow",
+      "bytes": 10944795,
+      "min_ssim": 0.947123,
+      "passes_both": false
+    },
+    {
+      "profile": "crf14_slow",
+      "bytes": 14212269,
+      "min_ssim": 0.959569,
+      "passes_both": false
+    },
+    {
+      "profile": "crf12_uncapped",
+      "bytes": 18038220,
+      "min_ssim": 0.968039,
+      "passes_both": false
+    },
+    {
+      "profile": "crf8_uncapped",
+      "bytes": 26054391,
+      "min_ssim": 0.977044,
+      "passes_both": false
+    },
+    {
+      "profile": "lossless420",
+      "bytes": 39292486,
+      "min_ssim": 0.985198,
+      "passes_both": false
+    }
+  ],
+  "local_spatial_diagnostic": {
+    "source_artifact": 16838193396,
+    "source_frame_ids": [
+      73,
+      106,
+      107,
+      108,
+      249,
+      250
+    ],
+    "source_hashes_verified": true,
+    "comparison": "SSIM in yuv420p against same original source; not directly comparable with prior RGB decoded PNG measurement or higher sample reference",
+    "encoder": "libx264 fast CRF16, native 1080x1920, each frame independently filtered",
+    "results": [
+      {
+        "profile": "baseline16",
+        "bytes": 2104102,
+        "min_original_ssim": 0.975967
+      },
+      {
+        "profile": "spatial4",
+        "filter": "hqdn3d=4:3:0:0",
+        "bytes": 1997835,
+        "min_original_ssim": 0.973232
+      },
+      {
+        "profile": "spatial8",
+        "filter": "hqdn3d=8:6:0:0",
+        "bytes": 1919236,
+        "min_original_ssim": 0.969829
+      }
+    ],
+    "decision": "BLOCK; only six discontinuous frames, linear size projection exceeds cap, not temporal or reference qualification"
+  },
+  "real_footage_candidates": [
+    {
+      "topic": "cnc-turning",
+      "source": "https://commons.wikimedia.org/wiki/File:CNC_lathe.webm",
+      "author": "Vandurit inserti",
+      "license": "CC-BY-3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "duration_seconds": 10,
+      "source_license_review": "Commons records Vimeo license review 2020-08-19; independent underlying rights and actual bytes not verified",
+      "status": "CANDIDATE_ONLY",
+      "editorial_limit": "CNC turning only; not crankshaft footage; no native vertical 1080p claim"
+    },
+    {
+      "topic": "aerospace-machining",
+      "source": "https://svs.gsfc.nasa.gov/14610",
+      "secondary_source": "https://commons.wikimedia.org/wiki/File:Machining_NICER%E2%80%99s_Patches_(SVS14610_-_Machine_Shop_B-roll_Part_2_Slow_Motion).webm",
+      "credit": "NASA/Sophia Roberts and Scott Wiessinger",
+      "license": "public-domain candidate in US, Commons PD-NASA tag; primary source terms, third-party rights and personal likeness must be checked",
+      "dimensions": [
+        3840,
+        2160
+      ],
+      "duration_seconds": 136,
+      "status": "CANDIDATE_ONLY",
+      "editorial_limit": "NICER patch machining only; no piston or crankshaft claim"
+    },
+    {
+      "topic": "historical-pumping-engine",
+      "source": "https://commons.wikimedia.org/wiki/File:Worth_McKenzie_return_connecting_rod.ogv",
+      "author": "Andy Dingley",
+      "license": "CC-BY-SA-3.0",
+      "dimensions": [
+        854,
+        480
+      ],
+      "duration_seconds": 7.8,
+      "status": "BLOCKED_BY_CURRENT_ALLOWLIST",
+      "editorial_limit": "Share-alike terms and low native resolution; do not ingest"
+    }
+  ],
+  "official_oidn_run": 49458431534,
+  "release": "BLOCK",
+  "notes": "No external footage downloaded or approved; no change to budget, publication state, or original evidence. All source license candidates require actual media hashing, rights and editorial verification before ingestion."
+}
