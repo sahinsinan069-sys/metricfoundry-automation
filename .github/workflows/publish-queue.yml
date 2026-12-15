@@ -33,7 +33,9 @@ jobs:
           python3 - <<'PY'
           import json,os
           q=json.load(open("production/editorial-queue.json"))
-          items=[i for i in q["items"] if i["status"] in ("audiovisual_review_pass",) and not i.get("youtube_id") and i.get("artifact_id") and i.get("run_id")]
+          legacy=[i for i in q["items"] if i["status"]=="audiovisual_review_pass" and not i.get("youtube_id")]
+          print("REALISM_TRANSITION_HOLD: "+str(len(legacy))+" legacy candidates retained, no new uploads")
+          items=[] # New real 3D publication integration must pass separate qualification first.
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
               print("ready="+str(bool(items)).lower(),file=f)
               if items:
