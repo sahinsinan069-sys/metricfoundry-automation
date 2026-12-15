@@ -1,0 +1,89 @@
+name: V5 original industrial material and lighting proof
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-industrial-look.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834357830'
+          run-id: 49443699280
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y blender ffmpeg
+      - name: Render matched original and industrial surface treatment
+        run: |
+          mkdir -p evidence
+          test -s input/crank-slider-v47.blend
+          cat > look.py <<'PY'
+          import bpy,math,json,hashlib,time
+          from pathlib import Path
+          from mathutils import Vector
+          s=bpy.context.scene;p=Path('evidence')
+          original=Path(bpy.data.filepath)
+          source_sha=hashlib.sha256(original.read_bytes()).hexdigest()
+          g=json.loads(Path('input/exact-geometry.json').read_text())
+          assert g['geometry_status']=='PASS'
+          def geometry():
+              data=[]
+              for o in sorted(bpy.data.objects,key=lambda o:o.name):
+                  if o.type=='MESH':
+                      data.append((o.name,tuple(tuple(float(x) for x in v.co) for v in o.data.vertices),tuple(tuple(float(x) for x in row) for row in o.matrix_world)))
+              return hashlib.sha256(repr(data).encode()).hexdigest()
+          s.frame_set(35);c=s.camera;c.location=(5,-10.5,3.7);c.rotation_euler=(Vector((0,0,1.55))-c.location).to_track_quat('-Z','Y').to_euler();c.data.ortho_scale=6.8
+          s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=24;s.cycles.use_denoising=False;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.035;s.cycles.seed=35
+          s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=100;s.render.image_settings.file_format='PNG'
+          before=geometry()
+          rows=[]
+          def render(name):
+              f=p/(name+'.png');s.render.filepath=str(f.resolve());t=time.perf_counter();bpy.ops.render.render(write_still=True)
+              rows.append(dict(name=name,seconds=time.perf_counter()-t,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+          render('baseline')
+          changed=[]
+          for name,rough,strength,scale in [('Satin steel',.27,.11,95),('Machined aluminum',.30,.09,115),('Honed cylinder interior',.29,.07,140),('Bearing bronze',.32,.08,80)]:
+              m=bpy.data.materials.get(name)
+              if m is None:continue
+              m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;bs=n.get('Principled BSDF');assert bs
+              tex=n.new('ShaderNodeTexCoord');mapping=n.new('ShaderNodeVectorMath');mapping.operation='MULTIPLY';mapping.inputs[1].default_value=(2,2,18)
+              noise=n.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=scale;noise.inputs['Detail'].default_value=2
+              remap=n.new('ShaderNodeMapRange');remap.inputs['To Min'].default_value=max(.05,rough-.075);remap.inputs['To Max'].default_value=rough+.075
+              bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=strength;bump.inputs['Distance'].default_value=.008
+              l.new(tex.outputs['Object'],mapping.inputs[0]);l.new(mapping.outputs['Vector'],noise.inputs['Vector'])
+              l.new(noise.outputs['Fac'],remap.inputs['Value']);l.new(remap.outputs['Result'],bs.inputs['Roughness'])
+              l.new(noise.outputs['Fac'],bump.inputs['Height']);l.new(bump.outputs['Normal'],bs.inputs['Normal'])
+              changed.append(dict(material=name,roughness_center=rough,bump_strength=strength,noise_scale=scale))
+          assert len(changed)>=3
+          light_changes=[]
+          for name,energy,color,size in [('Large key',1500,(.97,.97,1),5),('Warm rim',950,(1,.91,.78),3),('Fill',850,(.86,.93,1),5)]:
+              o=bpy.data.objects.get(name)
+              if o and o.type=='LIGHT':
+                  o.data.energy=energy;o.data.color=color;o.data.size=size;light_changes.append(name)
+          assert len(light_changes)>=2
+          if s.world and s.world.use_nodes:
+              bg=s.world.node_tree.nodes.get('Background')
+              if bg:bg.inputs[0].default_value=(.24,.25,.26,1);bg.inputs[1].default_value=.50
+          assert before==geometry(),'mesh or transform changed'
+          render('industrial-treatment')
+          assert before==geometry()
+          # Save look-only derivative. No new external textures, models or footage.
+          bpy.ops.wm.save_as_mainfile(filepath=str((p/'industrial-look.blend').resolve()))
+          report=dict(source_model_sha256=source_sha,output_model_sha256=hashlib.sha256((p/'industrial-look.blend').read_bytes()).hexdigest(),mesh_transform_sha256=before,mesh_and_transform_unchanged=True,materials=changed,lights=light_changes,renders=rows,scope='original procedural material roughness/bump and light variations; same geometry and camera; studio model not factory footage, no claim of improved realism until visual review',release='BLOCK')
+          (p/'look.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+          PY
+          blender -b input/crank-slider-v47.blend --python-exit-code 1 --python look.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v50-industrial-look-evidence
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: error
