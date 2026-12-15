@@ -1,0 +1,104 @@
+name: V5.4 OIDN full failed segment recovery
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-oidn-full-segment.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834357830'
+          run-id: 49443699280
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - name: Install official pinned Blender distribution and verify upstream checksum
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg python3-pil libxi6 libxrender1 libxxf86vm1 libgl1 libxkbcommon0
+          mkdir -p renderer evidence
+          cd renderer
+          base=https://download.blender.org/release/Blender4.2
+          archive=blender-4.2.16-linux-x64.tar.xz
+          curl -fL --retry 2 --max-time 300 "$base/$archive" -o "$archive"
+          curl -fsSL --retry 2 "$base/blender-4.2.16.sha256" -o SHA256SUMS
+          grep -E "^[0-9a-fA-F]{64} [ *]$archive$" SHA256SUMS > selected.sha256
+          test "$(wc -l < selected.sha256)" -eq 1
+          sha256sum -c selected.sha256
+          cp selected.sha256 ../evidence/renderer.sha256
+          tar -xf "$archive"
+          test -x blender-4.2.16-linux-x64/blender
+          echo "$PWD/blender-4.2.16-linux-x64" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834284239'
+          run-id: 49444944931
+          github-token: ${{ github.token }}
+          path: plan
+          merge-multiple: true
+      - name: Render all 36 previously rejected frames using exact OIDN configuration
+        run: |
+          mkdir -p frames evidence
+          cat > motion.py <<'PY'
+          import bpy,math,time,json,hashlib
+          from pathlib import Path
+          from mathutils import Vector
+          p=json.loads(Path('plan/plan.json').read_text());assert p['frame_count']==524
+          s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.use_denoising=True;s.cycles.denoiser='OPENIMAGEDENOISE';s.cycles.denoising_input_passes='RGB_ALBEDO_NORMAL'
+          s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.035;s.cycles.samples=8
+          s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=100;s.render.fps=24;s.render.use_motion_blur=False;s.render.image_settings.file_format='PNG'
+          cameras={'overview':((5,-10.5,3.7),(0,0,1.55),6.8),'crank_detail':((6,-9,1.9),(0,0,.35),3.8)}
+          rows=[]
+          for f in range(73,109):
+              shot=next(x for x in p['shots'] if x['start_frame']<=f<=x['end_frame']);camera=shot['camera_id'];pos,target,scale=cameras[camera]
+              progress=(f-shot['start_frame'])/max(1,shot['end_frame']-shot['start_frame']);theta=.045*math.sin(2*math.pi*f/p['frame_count'])+.07*(progress-.5)
+              x,y,z=pos;s.frame_set(1+(f-1)%72);c=s.camera;c.location=(x*math.cos(theta)-y*math.sin(theta),x*math.sin(theta)+y*math.cos(theta),z);c.rotation_euler=(Vector(target)-c.location).to_track_quat('-Z','Y').to_euler();c.data.ortho_scale=scale*(1-.035*progress)
+              s.cycles.seed=f;file=Path(f'frames/frame_{f:04d}.png');s.render.filepath=str(file.resolve());t=time.perf_counter();bpy.ops.render.render(write_still=True)
+              rows.append(dict(frame=f,camera=camera,seconds=time.perf_counter()-t,sha256=hashlib.sha256(file.read_bytes()).hexdigest()))
+              if f in (73,96,97,108):
+                  s.cycles.samples=12;s.render.filepath=str(Path(f'evidence/reference12_{f:04d}.png').resolve());bpy.ops.render.render(write_still=True);s.cycles.samples=8
+          Path('evidence/native-manifest.json').write_text(json.dumps(dict(rows=rows,samples=8,model_sha256=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest(),blender=bpy.app.version_string,release='BLOCK'),indent=2))
+          PY
+          blender -b input/crank-slider-v47.blend --python-exit-code 1 --python motion.py
+      - name: Verify all frames, storage bound and sampled higher-render reference
+        run: |
+          python3 - <<'PY'
+          import sys,json,subprocess,re
+          from pathlib import Path
+          sys.path.insert(0,'realism_qc')
+          import segment_recovery as sr
+          p=Path('evidence');m=json.loads((p/'native-manifest.json').read_text());rows=m['rows']
+          assert [r['frame'] for r in rows]==list(range(91,103))
+          assert all(sr.sha(Path(f"frames/frame_{r['frame']:04d}.png"))==r['sha256'] for r in rows)
+          result=sr.encode('frames',73,108,'recovery')
+          vals=[]
+          for f in (73,96,97,108):
+              x=subprocess.run(['ffmpeg','-hide_banner','-i',f'frames/frame_{f:04d}.png','-i',str(p/f'reference12_{f:04d}.png'),'-lavfi','ssim','-f','null','-'],capture_output=True,text=True,check=True)
+              vals.append(dict(frame=f,ssim=float(re.search(r'All:([0-9.]+)',x.stderr).group(1))))
+          attempt=result['attempts'][-1]
+          projected=attempt.get('bytes',10**12)
+          findings=[]
+          if result['status']!='PASS':findings.append('segment encoding failed')
+          if projected>6_000_000:findings.append('actual 36-frame clip size above cap')
+          if min(x['ssim'] for x in vals)<.96:findings.append('8 versus 12 sample reference failed')
+          summary=dict(frames=36,cameras=sorted({x['camera'] for x in rows}),mean_render_seconds=sum(x['seconds'] for x in rows)/36,minimum_encoding_ssim=attempt.get('minimum_ssim'),bytes=attempt.get('bytes'),actual_36_frame_bytes=projected,reference_comparison=vals,chosen_profile=result.get('chosen_profile'),findings=findings,diagnostic='PASS' if not findings else 'BLOCK',scope='actual consecutive 1.5s failed range; 12-sample reference is not independent 96-sample truth; actual size measurement; visual motion review outstanding',release='BLOCK')
+          (p/'qualification.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v54-oidn-full-segment-evidence
+          path: |
+            evidence/
+            recovery/
+          retention-days: 3
+          if-no-files-found: error
