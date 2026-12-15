@@ -29,8 +29,12 @@ jobs:
           cd renderer
           base=https://download.blender.org/release/Blender4.2
           archive=blender-4.2.16-linux-x64.tar.xz
-          curl -fL --retry 2 --max-time 300 "$base/$archive" -o "$archive"
-          curl -fsSL --retry 2 "$base/blender-4.2.16.sha256" -o SHA256SUMS
+          printf "%s\n" "$base/$archive" > ../evidence/renderer-url.txt
+          if ! curl -fL --retry 4 --retry-delay 8 --retry-max-time 120 --connect-timeout 15 --max-time 300 "$base/$archive" -o "$archive" 2>../evidence/renderer-download.log; then
+            cat ../evidence/renderer-download.log
+            exit 1
+          fi
+          curl -fsSL --retry 4 --retry-delay 5 --max-time 90 "$base/blender-4.2.16.sha256" -o SHA256SUMS
           grep -E "^[0-9a-fA-F]{64} [ *]$archive$" SHA256SUMS > selected.sha256
           test "$(wc -l < selected.sha256)" -eq 1
           sha256sum -c selected.sha256
