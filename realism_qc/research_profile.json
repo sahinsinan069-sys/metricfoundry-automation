@@ -1,0 +1,51 @@
+{
+  "version": "4.2.1",
+  "mode": "research_only",
+  "publish_enabled": false,
+  "geometry_gate": "verify evaluated transforms, then manual collision and mechanical review",
+  "format_experiment": {
+    "control": "existing 2D",
+    "variant": "3D",
+    "duration_strata_seconds": [
+      [
+        20,
+        35
+      ],
+      [
+        60,
+        80
+      ]
+    ],
+    "design": "Matched topic family, comparable publish age and slot; do not post two variants of same video to same account; randomize distinct topics within matched blocks. 30-day exploratory trial, no causal claim without enough observations.",
+    "measurements": [
+      "official engaged views where accessible",
+      "average percentage viewed where accessible",
+      "shares",
+      "retention by segment where available"
+    ],
+    "missing_values": null
+  },
+  "safe_area": {
+    "scope": "conservative internal prototype guide, not official organic UI coordinates; verify on actual mobile previews",
+    "normalized": {
+      "left": 0.08,
+      "right": 0.22,
+      "top": 0.15,
+      "bottom": 0.35
+    }
+  },
+  "visual_checks": [
+    "metal reflectance and roughness",
+    "silhouette and contrast",
+    "camera clipping and focus",
+    "first frame reveals subject",
+    "critical details not occluded by platform UI",
+    "mechanical part continuity",
+    "no copied media"
+  ],
+  "sources": [
+    "https://docs.blender.org/manual/en/4.0/render/shader_nodes/shader/principled.html",
+    "https://www.cs.cmu.edu/~rapidproto/mechanisms/chpt5.html",
+    "https://ads.tiktok.com/resources/help/article/creative-best-practices"
+  ]
+}

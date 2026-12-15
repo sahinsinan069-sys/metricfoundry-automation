@@ -1,0 +1,17 @@
+name: V4.2 preview quality guard tests
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['realism_qc/**','.github/workflows/realism-qc-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s realism_qc -p 'test_*.py' -v
