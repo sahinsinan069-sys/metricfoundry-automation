@@ -17,7 +17,8 @@ for item in q["items"]:
     if not (pathlib.Path("production")/script).is_file():
         continue
     items.append({"topic":ident,"script":script})
-items=items[:3]
+print("REALISM_TRANSITION_HOLD: legacy render candidates retained:",len(items))
+items=[] # Do not produce more legacy 2D stock while the 3D lane is qualified.
 print("Eligible topics:",items)
 with open(os.environ["GITHUB_OUTPUT"],"a") as out:
     print("matrix="+json.dumps({"include":items}),file=out)
