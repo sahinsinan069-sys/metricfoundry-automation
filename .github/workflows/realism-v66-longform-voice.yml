@@ -1,0 +1,80 @@
+name: V6.6 deterministic voice and longform timing qualification
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-v66-longform-voice.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng
+          pip install 'piper-tts==1.3.0' 'faster-whisper==1.2.1' numpy
+          mkdir -p voice output
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/9f967d15e9ccdf43078586d1476ee70f314401bd/en/en_US/ljspeech/high
+          for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json MODEL_CARD; do
+            curl -fsSL --retry 3 --max-time 120 "$base/$f" -o "voice/$f"
+          done
+          echo '5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a  voice/en_US-ljspeech-high.onnx' | sha256sum -c -
+          grep -qi 'License: public domain' voice/MODEL_CARD
+          grep -qi 'Trained from scratch' voice/MODEL_CARD
+          pip freeze
+      - name: Compare repeatability across fresh voice sessions and measure actual longform narration
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,subprocess,wave
+          from pathlib import Path
+          import numpy as np
+          from piper import PiperVoice,SynthesisConfig
+          from faster_whisper import WhisperModel
+          p=Path('output')
+          model='voice/en_US-ljspeech-high.onnx'
+          sha=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          def synth(text,path,config):
+              voice=PiperVoice.load(model)
+              with wave.open(str(path),'wb') as w:voice.synthesize_wav(text,w,syn_config=config)
+              with wave.open(str(path)) as w:
+                  return dict(wav_sha256=sha(path),pcm_sha256=hashlib.sha256(w.readframes(w.getnframes())).hexdigest(),seconds=w.getnframes()/w.getframerate())
+          config=SynthesisConfig(noise_scale=0.0,noise_w_scale=0.0,length_scale=1.0)
+          asr=WhisperModel('base.en',device='cpu',compute_type='int8')
+          def audit(path,text):
+              data=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-f','f32le','-ac','1','-ar','16000','-'])
+              seg,_=asr.transcribe(np.frombuffer(data,dtype='<f4').copy(),beam_size=5,language='en',vad_filter=True,condition_on_previous_text=False)
+              heard=' '.join(x.text.strip() for x in seg)
+              tok=lambda s:re.findall(r"[a-z0-9]+",s.lower())
+              a,b=tok(text),tok(heard);dp=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1):nxt.append(min(dp[j]+1,nxt[j-1]+1,dp[j-1]+(x!=y)))
+                  dp=nxt
+              return dict(wer=dp[-1]/len(a),heard=heard,reference_words=len(a))
+          text='A rotating shaft moves the piston up and down.'
+          repeat=[]
+          for i in range(3):
+              f=p/f'opening-{i}.wav';repeat.append(dict(**synth(text,f,config),**audit(f,text)))
+          replay=dict(attempts=repeat,pcm_match=len({r['pcm_sha256'] for r in repeat})==1,wav_match=len({r['wav_sha256'] for r in repeat})==1,all_zero_wer=all(r['wer']==0 for r in repeat),scope='three fresh model sessions in one runner, not cross-run proof')
+          print(json.dumps(dict(determinism=replay),indent=2),flush=True)
+          script=Path('realism_qc/v65-nicer-longform-script.json')
+          plan=json.loads(script.read_text());rows=[]
+          for i,c in enumerate(plan['chapters'],1):
+              f=p/f'chapter-{i}.wav'
+              m=synth(c['narration'],f,config);a=audit(f,c['narration'])
+              slot=c['end']-c['start']
+              # No speedup to fit the slot; preserve 0.35s lead and >=1.25s ending.
+              margin=slot-m['seconds']-.35
+              r=dict(chapter=i,title=c['title'],slot_seconds=slot,actual_seconds=m['seconds'],remaining_tail=margin,**m,**a,timing='PASS' if margin>=1.25 else 'BLOCK')
+              rows.append(r);print(json.dumps(r),flush=True)
+          report=dict(script_sha256=sha(script),repeatability=replay,chapters=rows,actual_speech_seconds=sum(x['actual_seconds'] for x in rows),timing_pass=sum(x['timing']=='PASS' for x in rows),scope='actual generated chapter audio and ASR; not final mix, no human review, numeric/date ASR differences need review',render='BLOCK',release='BLOCK')
+          print(json.dumps(report,indent=2),flush=True)
+          print('V66_MEASUREMENT_COMPLETE; no artifacts uploaded')
+          PY
