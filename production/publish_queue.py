@@ -103,6 +103,11 @@ if matches or item["title"] in existing:
     Path("publication-result.json").write_text(json.dumps({"topic":ident,"youtube_id":vid,"requested_slot":status.get("publishAt"),"status":status},indent=2))
     print("Existing upload reconciled",vid)
     sys.exit(0)
+# Visual-quality transition: no new legacy schematic upload while the corrected
+# 3D production pipeline is being independently qualified. Readback and exact
+# existing-upload reconciliation above remain available. Do not remove until a
+# native-resolution realistic release package and publish integration are tested.
+raise RuntimeError("REALISM_TRANSITION_HOLD: new uploads blocked; existing videos unchanged")
 immediate=os.environ.get("PUBLISH_IMMEDIATELY")=="true"
 slot=None if immediate else next((x for x in next_slots() if x not in occupied),None)
 if not immediate:
