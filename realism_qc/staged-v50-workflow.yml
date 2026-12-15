@@ -1,0 +1,262 @@
+name: V5 staged resumable native candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: realism-full-candidate
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834828467'
+          run-id: 49443915970
+          github-token: ${{ github.token }}
+          path: speech
+          merge-multiple: true
+      - id: plan
+        name: Validate exact narration and bound total native render count
+        run: |
+          mkdir -p plan
+          python3 - <<'PY'
+          import json,hashlib,math,os
+          from pathlib import Path
+          p=Path('speech');a=json.loads((p/'audio-audit.json').read_text());s=json.loads((p/'shot-plan.json').read_text())
+          assert a['audio_diagnostic']=='PASS' and a['word_error_rate']==0 and all(a['critical_terms'].values())
+          assert hashlib.sha256((p/'narration.wav').read_bytes()).hexdigest()==a['audio_sha256']=='b55ea24cbfe890f8e7337cbb9b843aad94dc44b98e188452ac77620223f2c4c7'
+          assert len(s['scenes'])==6 and all(x['characters_per_second']<=20 for x in s['scenes'])
+          duration=s['duration_seconds'];assert 20<=duration<=30
+          n=math.ceil(duration*24)
+          shots=[]
+          for i,x in enumerate(s['scenes']):
+              start=1 if i==0 else round(x['start']*24)+1
+              end=n if i==len(s['scenes'])-1 else round(s['scenes'][i+1]['start']*24)
+              assert end-start+1>=24
+              shots.append(dict(camera_id=x['shot'],start_frame=start,end_frame=end))
+          assert len({x['camera_id'] for x in shots})==3
+          assert shots[0]['start_frame']==1 and shots[-1]['end_frame']==n
+          assert all(x['end_frame']+1==y['start_frame'] for x,y in zip(shots,shots[1:]))
+          chunks=[dict(index=i,start=f,end=min(f+35,n)) for i,f in enumerate(range(1,n+1,36))]
+          assert len(chunks)<=20
+          result=dict(frame_count=n,fps=24,duration_seconds=n/24,shots=shots,chunks=chunks,audio_sha256=a['audio_sha256'],render_samples=24,release='BLOCK')
+          Path('plan/plan.json').write_text(json.dumps(result,indent=2))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('matrix='+json.dumps({'include':chunks},separators=(',',':')),file=f)
+              print('count='+str(n),file=f)
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v50-production-plan
+          path: plan/
+          retention-days: 2
+          if-no-files-found: error
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834357830'
+          run-id: 49443699280
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: v50-production-plan
+          path: plan
+      - run: sudo apt-get update -qq && sudo apt-get install -y blender ffmpeg python3-pil
+      - name: Render exact native frames, scene-specific camera motion
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+          INDEX: ${{ matrix.index }}
+        run: |
+          mkdir -p frames segment
+          cat > render.py <<'PY'
+          import bpy, math, hashlib, json, os, time
+          from pathlib import Path
+          from mathutils import Vector
+          p=json.loads(Path('plan/plan.json').read_text());g=json.loads(Path('input/exact-geometry.json').read_text())
+          assert g['geometry_status']=='PASS' and g['frames']==72 and g['fps']==24 and g['intersection_pairs']==0
+          s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.device='CPU';s.cycles.samples=24
+          s.cycles.use_denoising=False;s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.035
+          s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=100
+          s.render.image_settings.file_format='PNG';s.render.fps=24;s.render.use_motion_blur=False
+          cameras={'overview':((5,-10.5,3.7),(0,0,1.55),6.8),'piston_detail':((4,-8,4.8),(0,0,2.8),3.9),'crank_detail':((6,-9,1.9),(0,0,.35),3.8)}
+          model=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()
+          rows=[];start=int(os.environ['START']);end=int(os.environ['END']);idx=int(os.environ['INDEX'])
+          for f in range(start,end+1):
+              shot=next(x for x in p['shots'] if x['start_frame']<=f<=x['end_frame'])
+              camera=shot['camera_id'];pos,target,scale=cameras[camera]
+              progress=(f-shot['start_frame'])/max(1,shot['end_frame']-shot['start_frame'])
+              # Continuous global micro-orbit, no artificial frame interpolation.
+              theta=.045*math.sin(2*math.pi*f/p['frame_count'])+.07*(progress-.5)
+              x,y,z=pos;loc=(x*math.cos(theta)-y*math.sin(theta),x*math.sin(theta)+y*math.cos(theta),z)
+              phase=1+(f-1)%72;s.frame_set(phase)
+              c=s.camera;c.location=loc;c.rotation_euler=(Vector(target)-c.location).to_track_quat('-Z','Y').to_euler();c.data.ortho_scale=scale*(1-.035*progress)
+              s.cycles.seed=f
+              file=Path(f'frames/frame_{f:04d}.png');s.render.filepath=str(file.resolve())
+              t=time.perf_counter();bpy.ops.render.render(write_still=True)
+              rows.append(dict(frame=f,phase=phase,camera_id=camera,width=1080,height=1920,method='native_3d_render',sha256=hashlib.sha256(file.read_bytes()).hexdigest(),seconds=time.perf_counter()-t))
+          Path('segment/manifest.json').write_text(json.dumps(dict(index=idx,model_sha256=model,frames=rows,samples=24,scope='native render; raw frames verified before segment compression'),indent=2))
+          PY
+          blender -b input/crank-slider-v47.blend --python-exit-code 1 --python render.py
+      - name: Verify original native frames, encode and constrain archive size
+        env:
+          START: ${{ matrix.start }}
+          END: ${{ matrix.end }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          from PIL import Image
+          m=json.loads(Path('segment/manifest.json').read_text())
+          assert len({r['sha256'] for r in m['frames']})==len(m['frames'])
+          for r in m['frames']:
+              f=Path(f"frames/frame_{r['frame']:04d}.png")
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
+              with Image.open(f) as im: assert im.size==(1080,1920);im.verify()
+          PY
+          python3 realism_qc/segment_recovery.py frames "$START" "$END" recovery
+          python3 - <<'PY'
+          import json,hashlib,shutil
+          from pathlib import Path
+          p=Path('segment');m=json.loads((p/'manifest.json').read_text());r=json.loads(Path('recovery/encoding-audit.json').read_text())
+          assert r['status']=='PASS' and r['release']=='BLOCK'
+          assert r['source_sha256']==[x['sha256'] for x in m['frames']]
+          checks=r['attempts'][-1]['scores']
+          assert [x['frame'] for x in checks]==[x['frame'] for x in m['frames']]
+          assert all(x['ssim']>=.95 for x in checks)
+          shutil.copy2('recovery/clip.mp4',p/'clip.mp4')
+          shutil.copy2('recovery/encoding-audit.json',p/'encoding-audit.json')
+          h=hashlib.sha256((p/'clip.mp4').read_bytes()).hexdigest()
+          assert h==r['clip_sha256']
+          m.update(clip_sha256=h,all_frame_encoding_ssim=checks,sampled_encoding_ssim=[checks[0],checks[-1]],raw_frames_retained=False)
+          (p/'manifest.json').write_text(json.dumps(m,indent=2))
+          assert sum(f.stat().st_size for f in p.iterdir())<=6_000_000
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v50-segment-${{ matrix.index }}
+          path: segment/
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: v50-failure-${{ matrix.index }}
+          path: |
+            recovery/encoding-audit.json
+            segment/manifest.json
+          retention-days: 2
+          if-no-files-found: ignore
+  assemble:
+    needs: [plan,render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v50-segment-*
+          path: segments
+          merge-multiple: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: v50-production-plan
+          path: plan
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834828467'
+          run-id: 49443915970
+          github-token: ${{ github.token }}
+          path: speech
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install 'faster-whisper==1.2.1' numpy
+      - name: Verify every segment and assemble captions and exact speech
+        run: |
+          mkdir -p output
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=json.loads(Path('plan/plan.json').read_text());rows=[];models=set();files=[];checks=[]
+          for c in p['chunks']:
+              d=Path('segments')/f"v50-segment-{c['index']}"
+              m=json.loads((d/'manifest.json').read_text());v=d/'clip.mp4'
+              assert m['index']==c['index'] and hashlib.sha256(v.read_bytes()).hexdigest()==m['clip_sha256']
+              assert [r['frame'] for r in m['frames']]==list(range(c['start'],c['end']+1))
+              assert [x['frame'] for x in m['all_frame_encoding_ssim']]==list(range(c['start'],c['end']+1))
+              assert all(x['ssim']>=.95 for x in m['all_frame_encoding_ssim'])
+              models.add(m['model_sha256']);rows.extend(m['frames']);checks.extend(m['sampled_encoding_ssim']);files.append("file '"+str(v.resolve())+"'")
+          assert len(models)==1 and len(rows)==p['frame_count'] and len({r['sha256'] for r in rows})==len(rows)
+          assert all(r['camera_id']==next(s['camera_id'] for s in p['shots'] if s['start_frame']<=r['frame']<=s['end_frame']) for r in rows)
+          assert hashlib.sha256(Path('speech/narration.wav').read_bytes()).hexdigest()==p['audio_sha256']
+          Path('concat.txt').write_text('\n'.join(files)+'\n')
+          Path('output/frame-manifest.json').write_text(json.dumps(dict(plan=p,model_sha256=next(iter(models)),frames=rows,sampled_segment_ssim=checks,raw_frames_retained=False,release='BLOCK'),indent=2))
+          PY
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy visual.mp4
+          ffmpeg -v error -y -i visual.mp4 -i speech/narration.wav -vf "subtitles=speech/captions.srt:force_style='FontName=DejaVu Sans,FontSize=13,Alignment=2,MarginV=74,MarginL=18,MarginR=34,Outline=2,Shadow=0'" -c:v libx264 -preset fast -crf 18 -maxrate 16M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 160k -ar 48000 -af apad -t "$(python -c 'import json;print(json.load(open("plan/plan.json"))["duration_seconds"])')" -movflags +faststart output/candidate.mp4
+          ffmpeg -v error -xerror -i output/candidate.mp4 -f null -
+          ffprobe -v error -count_frames -show_streams -show_format -of json output/candidate.mp4 > output/probe.json
+          cp speech/captions.srt speech/script.txt speech/voice-model-card.txt output/
+      - name: Independent final MP4 speech and technical audit
+        run: |
+          python - <<'PY'
+          import json,hashlib,re,subprocess
+          from pathlib import Path
+          import numpy as np
+          from faster_whisper import WhisperModel
+          p=Path('output');v=p/'candidate.mp4';m=json.loads((p/'frame-manifest.json').read_text());probe=json.loads((p/'probe.json').read_text());plan=m['plan']
+          streams=probe['streams'];vs=[s for s in streams if s['codec_type']=='video'];au=[s for s in streams if s['codec_type']=='audio'];assert len(vs)==len(au)==1
+          s=vs[0];assert (s['width'],s['height'],s['avg_frame_rate'],s['pix_fmt'],s['codec_name'])==(1080,1920,'24/1','yuv420p','h264')
+          assert int(s['nb_read_frames'])==plan['frame_count'] and abs(float(probe['format']['duration'])-plan['duration_seconds'])<.15
+          assert au[0]['codec_name']=='aac' and au[0]['sample_rate']=='48000'
+          raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(v),'-f','f32le','-ac','1','-ar','16000','-']);samples=np.frombuffer(raw,dtype='<f4').copy()
+          model=WhisperModel('base.en',device='cpu',compute_type='int8');seg,_=model.transcribe(samples,beam_size=5,language='en',vad_filter=False)
+          heard=' '.join(x.text.strip() for x in seg)
+          tok=lambda s:re.findall(r'[a-z]+',s.lower());ref=tok((p/'script.txt').read_text());hyp=tok(heard);dp=list(range(len(hyp)+1))
+          for i,x in enumerate(ref,1):
+              nxt=[i]
+              for j,y in enumerate(hyp,1):nxt.append(min(dp[j]+1,nxt[j-1]+1,dp[j-1]+(x!=y)))
+              dp=nxt
+          wer=dp[-1]/len(ref);terms={x:x in hyp for x in ('shaft','piston','crank','rod','cylinder','combustion')}
+          log=subprocess.run(['ffmpeg','-hide_banner','-xerror','-i',str(v),'-vf','blackdetect=d=0.25:pix_th=0.10,freezedetect=n=-60dB:d=0.25','-f','null','-'],capture_output=True,text=True,check=True)
+          findings=[]
+          if wer>.10 or not all(terms.values()):findings.append('final speech failed')
+          if 'black_start:' in log.stderr or 'freeze_start:' in log.stderr:findings.append('black/frozen interval')
+          digest=hashlib.sha256(v.read_bytes()).hexdigest();m['final_video_sha256']=digest;(p/'frame-manifest.json').write_text(json.dumps(m,indent=2))
+          result=dict(video_sha256=digest,frame_count=plan['frame_count'],duration_seconds=plan['duration_seconds'],width=1080,height=1920,fps=24,word_error_rate=wer,critical_terms=terms,transcript=heard,findings=findings,technical_diagnostic='BLOCK' if findings else 'PASS',release='BLOCK',scope='native full-length production candidate; originals validated per shard, not retained; human visual/audio review, final caption safe-area review, source-package replay and signed release gate not complete')
+          (p/'final-audit.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+          assert v.stat().st_size<=60_000_000,'final archive budget exceeded'
+          assert not findings
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v50-full-native-candidate
+          path: output/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
