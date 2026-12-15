@@ -24,6 +24,7 @@ while True:
         print("Duplicate title: upload skipped");sys.exit(0)
     page=result.get("nextPageToken")
     if not page: break
+raise RuntimeError("REALISM_TRANSITION_HOLD: legacy bearings uploader disabled for new uploads")
 file=Path("output/bearings.mp4")
 assert file.stat().st_size>100000
 meta={"snippet":{"title":title,"description":"How bearings support rotating jet engine shafts, and how oil circulation removes heat. Original simplified engineering schematics. METRICFOUNDRY — Engineering Behind Everything. #Engineering #JetEngine #Shorts","categoryId":"28","defaultLanguage":"en","tags":["engineering","jet engine","bearings"]},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False}}
