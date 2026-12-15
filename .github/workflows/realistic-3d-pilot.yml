@@ -1,4 +1,4 @@
-name: V4.2 original realistic 3D crank-slider pilot
+name: V4.2.1 compatible Cycles realistic pilot
 on:
   push:
     branches: [experiment/v42-realistic-3d-pilot]
@@ -9,7 +9,7 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v42-realistic-3d-pilot
+          name: v421-realistic-3d-pilot
           path: realism-output/
           retention-days: 14
           if-no-files-found: error

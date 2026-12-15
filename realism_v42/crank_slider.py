@@ -23,6 +23,7 @@ def finish(o,name,m,bevel=.025,smooth=True):
         for p in o.data.polygons:p.use_smooth=True
     if bevel:
         mod=o.modifiers.new("Machined edge highlights","BEVEL");mod.width=bevel;mod.segments=3
+        if hasattr(o.data,"use_auto_smooth"):o.data.use_auto_smooth=True
         mod=o.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
     return o
 def cyl(name,r,d,loc,m,axis="z",bevel=.025):
@@ -72,7 +73,7 @@ for f in range(1,73):
     rod.rotation_euler=(0,angle,0);rod.keyframe_insert("rotation_euler",frame=f)
     checks.append({"frame":f,"rod_length":math.hypot(x,top-z),"piston_x":0,"piston_pin_z":top})
 assert max(abs(a["rod_length"]-L) for a in checks)<1e-9
-box("Stage",(0,0,-.88),(200,200,.2),floor)
+box("Stage",(0,0,-1.35),(200,200,.2),floor)
 def aim(o,p):o.rotation_euler=(Vector(p)-o.location).to_track_quat("-Z","Y").to_euler()
 bpy.ops.object.camera_add(location=(6.3,-10.0,4.8));cam=bpy.context.object;cam.data.type="ORTHO";cam.data.ortho_scale=6.6;aim(cam,(0,0,1.7));bpy.context.scene.camera=cam
 def light(name,loc,energy,color,size):
@@ -80,13 +81,24 @@ def light(name,loc,energy,color,size):
 light("Large key",(-4,-5,7),1000,(.85,.93,1),5)
 light("Warm rim",(3,4,6),1300,(1,.78,.5),4)
 light("Fill",(5,-3,3),650,(.62,.8,1),4)
-scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=8;scene.cycles.use_denoising=True;scene.render.threads_mode="FIXED";scene.render.threads=4
+scene=bpy.context.scene;scene.render.engine="CYCLES";scene.cycles.device="CPU";scene.cycles.samples=32;scene.cycles.use_denoising=False;scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=.06;scene.render.threads_mode="FIXED";scene.render.threads=4
 scene.world=bpy.data.worlds.new("Studio world");scene.world.use_nodes=True;scene.world.node_tree.nodes["Background"].inputs[0].default_value=(.12,.15,.2,1);scene.world.node_tree.nodes["Background"].inputs[1].default_value=.35
 scene.render.resolution_x=360;scene.render.resolution_y=640;scene.render.resolution_percentage=100;scene.render.fps=12
 scene.frame_start=1;scene.frame_end=72
 scene.render.image_settings.file_format="PNG";scene.render.filepath=str((out/"frame_").resolve())
+# Evaluate real keyed transforms, not only the generating equation.
+evaluated=[]
+for f in range(1,73):
+    scene.frame_set(f)
+    lower=rod.matrix_world @ Vector((0,0,-L/2))
+    upper=rod.matrix_world @ Vector((0,0,L/2))
+    err=max((lower-pin.location).length,(upper-wrist.location).length)
+    evaluated.append({"frame":f,"endpoint_error":err,"ring_radial_clearance":.89-.858,"floor_clearance":float(min(pin.location.z-.185,big.location.z-.34)+1.25)})
+assert max(x["endpoint_error"] for x in evaluated)<1e-5
+assert min(x["floor_clearance"] for x in evaluated)>0
+(out/"evaluated_geometry.json").write_text(json.dumps({"blender_version":bpy.app.version_string,"render_samples":32,"denoise":False,"scope":"keyed endpoint alignment, nominal ring radial and pin/big-end floor clearance; not general collision or stress validation","frames":evaluated,"max_endpoint_error":max(x["endpoint_error"] for x in evaluated)},indent=2))
 scene.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=str((out/"crank-slider.blend").resolve()))
 (out/"kinematics.json").write_text(json.dumps({"scope":"analytical geometry only; no combustion or stress simulation","crank_radius":R,"rod_length":L,"frames":checks,"max_rod_length_error":max(abs(a["rod_length"]-L) for a in checks)},indent=2))
-# Six keyframes first, then all preview frames if render succeeds.
+# Render the complete preview; disable unsupported OIDN in distro builds.
 for f in range(1,73):
     scene.frame_set(f);scene.render.filepath=str((out/f"frame_{f:04d}.png").resolve());bpy.ops.render.render(write_still=True)

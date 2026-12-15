@@ -1,5 +1,5 @@
 {
-  "version": "4.2-experimental",
+  "version": "4.2.1-experimental",
   "publish_enabled": false,
   "production_queue_write": false,
   "asset_policy": "original procedural geometry only; no competitor media reuse",
@@ -12,7 +12,10 @@
     "height": 640,
     "fps": 12,
     "duration": 6,
-    "mode": "silent visual-only prototype"
+    "mode": "silent visual-only prototype",
+    "cycles_samples": 32,
+    "denoise": false,
+    "scope": "CPU compatibility; no OpenImageDenoise, not final visual standard"
   },
   "release_requirements": {
     "width": 1080,
