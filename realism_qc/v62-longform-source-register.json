@@ -1,0 +1,126 @@
+{
+  "schema": "mf-longform-source-register-v2",
+  "date": "2026-12-15",
+  "status": "SOURCE_PAGE_VERIFIED_MEDIA_PENDING",
+  "sources": [
+    {
+      "id": 14610,
+      "page": "https://svs.gsfc.nasa.gov/14610",
+      "published": "2024-07-30",
+      "credit": "NASA/Sophia Roberts and Scott Wiessinger",
+      "file": "Machine_Shop_B-roll_-_Part_1.webm",
+      "reported_size_mb": 74.7,
+      "media_status": "prior exact bytes verified in V6.0 source workflow",
+      "usable_intervals": [
+        [
+          0,
+          5.5
+        ],
+        [
+          50,
+          55.5
+        ],
+        [
+          85.5,
+          91.5
+        ],
+        [
+          105,
+          111.25
+        ],
+        [
+          265.25,
+          272
+        ]
+      ],
+      "scope": "machining only; bare body, not fully assembled flight-ready patch"
+    },
+    {
+      "id": 14609,
+      "page": "https://svs.gsfc.nasa.gov/14609",
+      "published": "2024-07-30",
+      "credit": "NASA/Sophia Roberts and Scott Wiessinger",
+      "file": "Anondizing_Patches_at_4k.webm",
+      "reported_size_mb": 99.1,
+      "media_status": "not downloaded",
+      "candidate_intervals": [
+        [
+          84,
+          88
+        ],
+        [
+          94,
+          114
+        ],
+        [
+          142,
+          155
+        ],
+        [
+          222,
+          238
+        ]
+      ],
+      "scope": "anodizing and black dye; visual intervals require crop and rights review"
+    },
+    {
+      "id": 14603,
+      "page": "https://svs.gsfc.nasa.gov/14603",
+      "published": "2024-07-30",
+      "credit": "NASA/Sophia Roberts and Scott Wiessinger",
+      "reported_smallest_video_gb": 1.9,
+      "media_status": "not downloaded; exceeds conservative ingest target; use source still or original diagram after verification",
+      "scope": "hardware; damaged thermal shield pictured is flight spare, not actual flight hardware"
+    },
+    {
+      "id": 14678,
+      "page": "https://svs.gsfc.nasa.gov/14678/",
+      "published": "2025-01-07",
+      "event": "2024-05-16",
+      "credit": "NASA/NBL Dive Team",
+      "file": "4_-_EV1-PETTIT_In_NBL_Pool_Single_View.webm",
+      "reported_size_mb": 31.1,
+      "media_status": "not downloaded",
+      "candidate_intervals": [
+        [
+          43,
+          63
+        ],
+        [
+          186,
+          200
+        ]
+      ],
+      "scope": "pool training only; not spacewalk; mute original dialogue; identifiable persons and third-party rights review"
+    },
+    {
+      "id": 14679,
+      "page": "https://svs.gsfc.nasa.gov/14679/",
+      "published": "2024-12-13",
+      "credit": "NASA/Sophia Roberts for caddy images; per-asset credits required",
+      "media_status": "still image source candidate, not downloaded",
+      "scope": "assembled black patches and transport caddy; planned five locations not final installed count"
+    }
+  ],
+  "fact_checks": [
+    {
+      "claim": "May 2023 damage to thermal shields enabled sunlight to interfere with daytime X-ray measurement",
+      "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/"
+    },
+    {
+      "claim": "January 16, 2025 repair installed nine patches in eight sunshades",
+      "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/nicer_timelines.html"
+    },
+    {
+      "claim": "April 23, 2025 update describes regained additional daytime capability, not full recovery",
+      "source": "https://www.nasa.gov/missions/station/nicer-status-updates/"
+    }
+  ],
+  "rules": [
+    "Separate rehearsal, flight spare, bare machined body, completed patch and actual installation",
+    "Do not imply all light leaks fixed or telescope fully recovered",
+    "No automatic downloading large videos or archive uploading until zero-budget guard verified",
+    "Use original educational analysis rather than simple compilation; exact per-asset rights and approval pending"
+  ],
+  "release": "BLOCK"
+}
