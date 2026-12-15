@@ -1,0 +1,92 @@
+name: V6 exact audio and explicit caption positioning
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/real-footage-machining-v60.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16855217464'
+          run-id: 49490142716
+          github-token: ${{ github.token }}
+          path: previous
+          merge-multiple: true
+      - name: Verify source and previous technical-pass audio
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          mkdir -p output source
+          echo '16e1703055054b60ec3e493ecda0cf9241ee9f23a7684cb316a6fe6c11da341c  previous/candidate.mp4' | sha256sum -c -
+          url=https://svs.gsfc.nasa.gov/vis/a010000/a014600/a014610/Machine_Shop_B-roll_-_Part_1.webm
+          printf '%s\n' "$url" > output/source-url.txt
+          curl -fL --retry 5 --retry-delay 8 --retry-max-time 120 --connect-timeout 15 --max-time 180 --max-filesize 85000000 "$url" -o source/nasa.webm 2>output/source-download.log
+          echo 'b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180  source/nasa.webm' | sha256sum -c -
+      - name: Recreate exact shots with explicit absolute ASS caption placement
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          p=Path('output');m=json.loads(Path('previous/edit-plan.json').read_text())
+          assert m['duration']==30 and m['frame_count']==720 and len(m['scenes'])==5
+          for i,s in enumerate(m['scenes'],1):
+              assert s['crop_x'] in (1312,2100) and s['crop_width']==1214
+              vf=f"crop=1214:2160:{s['crop_x']}:0,scale=1080:1920:flags=lanczos,fps=24,setsar=1"
+              subprocess.run(['ffmpeg','-v','error','-y','-ss',str(s['source_start']),'-i','source/nasa.webm','-an','-vf',vf,'-frames:v',str(s['frame_count']),'-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p',f'clip{i}.mp4'],check=True)
+          Path('concat.txt').write_text('\n'.join(f"file 'clip{i}.mp4'" for i in range(1,6))+'\n')
+          header='\n'.join(['[Script Info]','ScriptType: v4.00+','PlayResX: 1080','PlayResY: 1920','WrapStyle: 0','ScaledBorderAndShadow: yes','[V4+ Styles]','Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding','Style: Main,DejaVu Sans,55,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0,2,70,110,310,1','Style: Ending,DejaVu Sans,52,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,4,0,8,70,110,240,1','[Events]','Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text'])
+          def t(x):
+              n=round(x*100);h,n=divmod(n,360000);mi,n=divmod(n,6000);s,n=divmod(n,100)
+              return f'{h}:{mi:02}:{s:02}.{n:02}'
+          lines=[]
+          for i,s in enumerate(m['scenes']):
+              text=s['caption'].replace('\n',r'\N')
+              if i==4:
+                  text=r'{\an8\pos(540,240)}The finished patch is designed\Nto block unwanted sunlight.'
+              else:
+                  text=r'{\an2\pos(500,1550)}'+text
+              lines.append(f"Dialogue: 0,{t(s['output_start'])},{t(s['output_end'])},{'Ending' if i==4 else 'Main'},,0,0,0,,{text}")
+          (p/'captions.ass').write_text(header+'\n'+'\n'.join(lines)+'\n')
+          m.update(revision='v60',audio_reuse='exact V5.8 AAC stream, no new synthesis',ending_caption_xy=[540,240],release='BLOCK')
+          (p/'edit-plan.json').write_text(json.dumps(m,indent=2))
+          PY
+          cp previous/script.txt previous/captions.srt previous/voice-model-card.txt output/
+          ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy visual.mp4
+          ffmpeg -v error -y -i visual.mp4 -i previous/candidate.mp4 -map 0:v:0 -map 1:a:0 -vf "ass=output/captions.ass,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='NASA / Sophia Roberts and Scott Wiessinger':fontsize=25:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=8:x=(w-tw)/2:y=105,fade=t=out:st=29:d=1" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart -t 30 output/candidate.mp4
+      - name: Verify decoded audio equality, frame count and actual pacing
+        run: |
+          ffmpeg -v error -xerror -i output/candidate.mp4 -f null -
+          ffprobe -v error -count_frames -show_streams -show_format -of json output/candidate.mp4 > output/probe.json
+          python3 realism_qc/pacing_audit.py output/candidate.mp4 output/edit-plan.json output/pacing.json
+          python3 - <<'PY'
+          import json,subprocess,hashlib
+          from pathlib import Path
+          p=Path('output');v=p/'candidate.mp4'
+          def digest(path):
+              return hashlib.sha256(subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-vn','-ac','1','-ar','16000','-f','f32le','-'])).hexdigest()
+          a=digest('previous/candidate.mp4');b=digest(v)
+          q=json.loads((p/'probe.json').read_text());s=next(x for x in q['streams'] if x['codec_type']=='video')
+          assert (s['width'],s['height'],s['avg_frame_rate'],int(s['nb_read_frames']))==(1080,1920,'24/1',720)
+          assert a==b,(a,b)
+          assert json.loads((p/'pacing.json').read_text())['diagnostic']=='PASS'
+          assert v.stat().st_size<=30_000_000
+          r=dict(video_sha256=hashlib.sha256(v.read_bytes()).hexdigest(),decoded_audio_sha256=b,exact_previous_audio=True,prior_audio_audit=json.loads(Path('previous/audit.json').read_text()),frames=720,duration=30,technical='PASS',release='BLOCK',scope='audio equality proves previous audited waveform reused; current visual and caption layout require review; no approval or upload')
+          (p/'audit.json').write_text(json.dumps(r,indent=2));print(json.dumps(r,indent=2))
+          for i,t in enumerate([1,7,13,19,24,25,27,28.5,29.5],1):
+              subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-i',str(v),'-frames:v','1',str(p/f'review-{i}.jpg')],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v60-exact-audio-explicit-caption
+          path: output/
+          retention-days: 3
+          if-no-files-found: error
