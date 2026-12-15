@@ -36,7 +36,7 @@ jobs:
           from faster_whisper import WhisperModel
           p=Path('speech');o=Path('output');sha=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
           assert sha(p/'narration.wav')=='b55ea24cbfe890f8e7337cbb9b843aad94dc44b98e188452ac77620223f2c4c7'
-          hashes=['d0ecf67d3a3c4b3b7539998a0ba03606444a248e2986d5db03519ade69c48bc3','c16ea57115e3d11191e97317e67ef11e6dfe68ebf4d7c4d6eeeb6f2246660f','8d03768274eb583a338f645fbec659cc3afc73533504f00aa9a18058596721e8','2af5ec6ed396e9f14a357ce8719e2f9b3d9a01bca47742d888873de1ef1d82f3','1a18144633df5cb23dcbab49c3b7f5dc3ec9b72aa7b991b91fee6f6a97fe9677','935e46338d6f7ca6091c940e886605482c72bf51f3e5f1fa132eb441cfa95040']
+          hashes=['d0ecf67d3a3c4b3b7539998a0ba03606444a248e2986d5db03519ade69c48bc3','c16ea57115e3d11191e97317e67ef11e6dfe68ebf4d7c7d4d6eeeb6f2246660f','8d03768274eb583a338f645fbec659cc3afc73533504f00aa9a18058596721e8','2af5ec6ed396e9f14a357ce8719e2f9b3d9a01bca47742d888873de1ef1d82f3','1a18144633df5cb23dcbab49c3b7f5dc3ec9b72aa7b991b91fee6f6a97fe9677','935e46338d6f7ca6091c940e886605482c72bf51f3e5f1fa132eb441cfa95040']
           rate=48000;N=34*rate;voice=np.zeros(N);mask=np.zeros(N,dtype=bool);cues=[];captions=[]
           texts=[x for x in (p/'script.txt').read_text().splitlines() if x.strip()]
           assert len(texts)==6
