@@ -202,7 +202,7 @@ jobs:
           python - <<'PY'
           import hashlib,json
           from pathlib import Path
-          p=json.loads(Path('plan/plan.json').read_text());rows=[];models=set();files=[];checks=[]
+          p=json.loads(Path('plan/plan.json').read_text());rows=[];models=set();files=[];checks=[];all_checks=[]
           for c in p['chunks']:
               d=Path('segments')/f"v50-segment-{c['index']}"
               m=json.loads((d/'manifest.json').read_text());v=d/'clip.mp4'
@@ -210,15 +210,29 @@ jobs:
               assert [r['frame'] for r in m['frames']]==list(range(c['start'],c['end']+1))
               assert [x['frame'] for x in m['all_frame_encoding_ssim']]==list(range(c['start'],c['end']+1))
               assert all(x['ssim']>=.95 for x in m['all_frame_encoding_ssim'])
-              models.add(m['model_sha256']);rows.extend(m['frames']);checks.extend(m['sampled_encoding_ssim']);files.append("file '"+str(v.resolve())+"'")
+              models.add(m['model_sha256']);rows.extend(m['frames']);checks.extend(m['sampled_encoding_ssim']);all_checks.extend(m['all_frame_encoding_ssim']);files.append("file '"+str(v.resolve())+"'")
           assert len(models)==1 and len(rows)==p['frame_count'] and len({r['sha256'] for r in rows})==len(rows)
           assert all(r['camera_id']==next(s['camera_id'] for s in p['shots'] if s['start_frame']<=r['frame']<=s['end_frame']) for r in rows)
           assert hashlib.sha256(Path('speech/narration.wav').read_bytes()).hexdigest()==p['audio_sha256']
           Path('concat.txt').write_text('\n'.join(files)+'\n')
-          Path('output/frame-manifest.json').write_text(json.dumps(dict(plan=p,model_sha256=next(iter(models)),frames=rows,sampled_segment_ssim=checks,raw_frames_retained=False,release='BLOCK'),indent=2))
+          Path('output/frame-manifest.json').write_text(json.dumps(dict(plan=p,model_sha256=next(iter(models)),frames=rows,sampled_segment_ssim=checks,all_frame_segment_ssim=all_checks,raw_frames_retained=False,release='BLOCK'),indent=2))
           PY
           ffmpeg -v error -y -f concat -safe 0 -i concat.txt -c copy visual.mp4
           ffmpeg -v error -y -i visual.mp4 -i speech/narration.wav -vf "subtitles=speech/captions.srt:force_style='FontName=DejaVu Sans,FontSize=13,Alignment=2,MarginV=74,MarginL=18,MarginR=34,Outline=2,Shadow=0'" -c:v libx264 -preset fast -crf 18 -maxrate 16M -bufsize 24M -pix_fmt yuv420p -c:a aac -b:a 160k -ar 48000 -af apad -t "$(python -c 'import json;print(json.load(open("plan/plan.json"))["duration_seconds"])')" -movflags +faststart output/candidate.mp4
+          # Compare the final encode against identically captioned source at each frame.
+          # A failure blocks the candidate instead of pretending captions preserve quality.
+          ffmpeg -hide_banner -i visual.mp4 -i output/candidate.mp4 -filter_complex "[0:v]subtitles=speech/captions.srt:force_style='FontName=DejaVu Sans,FontSize=13,Alignment=2,MarginV=74,MarginL=18,MarginR=34,Outline=2,Shadow=0',format=yuv420p[ref];[1:v]format=yuv420p[test];[ref][test]ssim=stats_file=output/final-caption-ssim.txt" -an -f null -
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          p=Path('output');m=json.loads((p/'frame-manifest.json').read_text())
+          scores=[float(x.group(1)) for l in (p/'final-caption-ssim.txt').read_text().splitlines() if (x:=re.search(r'All:([0-9.]+)',l))]
+          assert len(scores)==m['plan']['frame_count']
+          result=dict(frames=len(scores),minimum_ssim=min(scores),mean_ssim=sum(scores)/len(scores),status='PASS' if min(scores)>=.95 else 'BLOCK',scope='relative to captioned intermediate, not original uncompressed 3D frames',release='BLOCK')
+          (p/'final-caption-audit.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          assert result['status']=='PASS'
+          PY
           ffmpeg -v error -xerror -i output/candidate.mp4 -f null -
           ffprobe -v error -count_frames -show_streams -show_format -of json output/candidate.mp4 > output/probe.json
           cp speech/captions.srt speech/script.txt speech/voice-model-card.txt output/
