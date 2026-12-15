@@ -1,0 +1,125 @@
+{
+  "schema": "mf-source-bounded-scene-evidence-v1",
+  "run": 49619095704,
+  "job": 152809118304,
+  "prior_run": 49609452410,
+  "sources": [
+    {
+      "name": "lock",
+      "bytes": 36090377,
+      "sha256": "c006f49145f741c5f5eae4b1015b36c0893fa95a2962969f9186cb5716606bcd",
+      "width": 4096,
+      "height": 2160,
+      "duration_seconds": 203.069,
+      "intervals": [
+        {
+          "start": 0,
+          "end": 12,
+          "cuts_relative": [],
+          "cuts_source": [],
+          "diagnostic": "NO_DETECTED_CUT"
+        },
+        {
+          "start": 43,
+          "end": 55,
+          "cuts_relative": [],
+          "cuts_source": [],
+          "diagnostic": "NO_DETECTED_CUT"
+        },
+        {
+          "start": 85,
+          "end": 100,
+          "cuts_relative": [],
+          "cuts_source": [],
+          "diagnostic": "NO_DETECTED_CUT"
+        }
+      ]
+    },
+    {
+      "name": "caddy",
+      "bytes": 24864817,
+      "sha256": "5b4fd4d1daa2afb7c61cf8f42fdb2ba9d48819a754daa911b8af358532f7c9fa",
+      "width": 4096,
+      "height": 2160,
+      "duration_seconds": 110.088,
+      "intervals": [
+        {
+          "start": 0,
+          "end": 12,
+          "cuts_relative": [
+            6.406
+          ],
+          "cuts_source": [
+            6.406
+          ],
+          "diagnostic": "REVIEW"
+        },
+        {
+          "start": 21,
+          "end": 32,
+          "cuts_relative": [
+            0.767
+          ],
+          "cuts_source": [
+            21.767
+          ],
+          "diagnostic": "REVIEW"
+        },
+        {
+          "start": 70,
+          "end": 78,
+          "cuts_relative": [],
+          "cuts_source": [],
+          "diagnostic": "NO_DETECTED_CUT"
+        }
+      ]
+    }
+  ],
+  "scope": "bounded filter timeline and exact source hash verification; no semantic frame review or rights clearance; no retained media",
+  "release": "BLOCK",
+  "accepted_no_detected_cut_intervals": 4,
+  "review_intervals": 2,
+  "semantic_reference": "https://svs.gsfc.nasa.gov/14603",
+  "semantic_notes": [
+    {
+      "source": "lock",
+      "start": 0,
+      "end": 12,
+      "description": "studio demonstration of unlocking retaining tab"
+    },
+    {
+      "source": "lock",
+      "start": 43,
+      "end": 55,
+      "description": "tool engages patch; source segment starts at 43 seconds, exact sampled content pending frame inspection"
+    },
+    {
+      "source": "lock",
+      "start": 85,
+      "end": 100,
+      "description": "candidate portion of insertion and locking sequence; exact action still needs visual check"
+    },
+    {
+      "source": "caddy",
+      "start": 70,
+      "end": 78,
+      "description": "top-down view of caddy; NASA describes 12 transport patches"
+    }
+  ],
+  "review_proposals": [
+    {
+      "source": "caddy",
+      "start": 7,
+      "end": 12,
+      "status": "PROPOSED_SUBINTERVAL_NOT_RETESTED"
+    },
+    {
+      "source": "caddy",
+      "start": 22,
+      "end": 32,
+      "status": "PROPOSED_SUBINTERVAL_NOT_RETESTED"
+    }
+  ],
+  "rights": "Individual asset credits NASA/Sophia Roberts and Scott Wiessinger; visual review and third-party/endorsement checks pending",
+  "retained_media": false
+}
