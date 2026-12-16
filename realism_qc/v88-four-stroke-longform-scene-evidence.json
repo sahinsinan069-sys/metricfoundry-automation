@@ -1,0 +1,102 @@
+{
+  "schema": "mf-v88-four-stroke-scene-evidence-v1",
+  "revision": "V8.8",
+  "scope": "New landscape long-form scene, idealized four-stroke spark ignition engine; not finished long-form video or real combustion simulation",
+  "market_priority": [
+    "US",
+    "CA",
+    "GB",
+    "AU"
+  ],
+  "language": "en-US",
+  "new_native_frames": 360,
+  "decoded_unique_frames": 360,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "duration_seconds": 12,
+  "engine": "VTK 9.6.2 EGL PBR/SSAO raster",
+  "new_parts": [
+    "sectioned head with port apertures",
+    "intake and exhaust poppet valves",
+    "valve guides and retainers",
+    "spark plug"
+  ],
+  "motion": {
+    "degrees": 720,
+    "independent_pose_samples": 1441,
+    "rod_length_max_error": 8.881784197001252e-16,
+    "min_valve_piston_axial_clearance": 0.18296082735061603,
+    "min_spark_piston_axial_clearance": 0.15296082735061622,
+    "min_retainer_guide_axial_clearance": 0.0675,
+    "deliberate_interference_detected": true,
+    "scope": "model units and analytic bounds; not full triangle collision or manufacturing"
+  },
+  "video": {
+    "sha256": "5eb166e6f38b29ba2766a4a15058f8750e85e9d3533f273bd7df0ee5cb6cadfc",
+    "bytes": 2465540,
+    "black_intervals": [],
+    "whole_frame_low_motion_warnings": [
+      2.733333,
+      3,
+      3.266667,
+      8.7,
+      9,
+      9.266667
+    ],
+    "mechanism_crop_freeze_warnings": 0,
+    "mechanism_crop": [
+      600,
+      1040,
+      420,
+      20
+    ],
+    "last_second_min_luma": 104.752,
+    "pts_max_interval_error_seconds": 6.666666667529131e-7,
+    "audio_streams": 0
+  },
+  "glb": {
+    "sha256": "40ba6f3a8f51e8f60b3fc1fb93163ebf4354f0d136433fd584353202ec8d2aa0",
+    "bytes": 2239840,
+    "meshes": 57,
+    "channels": 24,
+    "keys_per_channel": 361,
+    "independent_accessor_validation": true,
+    "scope": "source meshes and motion; no symbolic gas or render ORM; external playback not tested"
+  },
+  "script": {
+    "chapters": 11,
+    "words": 1447,
+    "target_seconds": 600,
+    "nominal_wpm": 144.7,
+    "sha256": "81be0717dd4c5d760087ab0e4b11b74c8e4d3392b0566e71670c79044921ab53",
+    "status": "English draft and per-chapter visual/source plan; no final voice"
+  },
+  "archive": {
+    "sha256": "b05373dd7c7074ec38b4b73ef16061566084ebb9f1e5c5ac6f375ce0ec9bd547",
+    "bytes": 13687387,
+    "files": 27,
+    "zip_integrity": true,
+    "storage": "local"
+  },
+  "sources": [
+    "https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics",
+    "https://afdc.energy.gov/vehicles/how-do-gasoline-cars-work",
+    "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-mechanical-operation/",
+    "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/",
+    "https://www.grc.nasa.gov/WWW/K-12/BGP/timing.html"
+  ],
+  "remaining": [
+    "new full 10-minute visual coverage",
+    "licensed natural voice and exact independent transcription",
+    "full new-part triangle collision test",
+    "Cycles realism",
+    "human audiovisual review",
+    "automatic publication integration"
+  ],
+  "release": "BLOCK",
+  "publication": "NONE",
+  "paid_services_used": false
+}
