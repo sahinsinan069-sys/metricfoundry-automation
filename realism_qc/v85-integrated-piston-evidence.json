@@ -1,0 +1,64 @@
+{
+  "schema": "mf-v85-integrated-piston-evidence-v1",
+  "revision": "V8.5",
+  "source": "https://patents.google.com/patent/US9494106B2/en",
+  "renderer": "VTK EGL PBR and SSAO",
+  "sample": {
+    "seconds": 3,
+    "source_timeline": [
+      16.5,
+      19.5
+    ],
+    "resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "frames": 90,
+    "unique_raw": 90,
+    "unique_decoded": 90,
+    "black_intervals": [],
+    "freeze_intervals": [],
+    "mean_luma": 121.21834567901234,
+    "min_frame_mean": 119.92748263888889,
+    "sha256": "ffd20ee7917dc8bc336b4270a283be580cdd5df230b38175322df0cdcc1ae138"
+  },
+  "piston": {
+    "original_triangles": 565928,
+    "optimized_triangles": 90548,
+    "watertight": true,
+    "connected_components": 1,
+    "volume_relative_error": 0.00011684047033133638,
+    "min_section_pin_gap_model_units": 0.014821475133653533,
+    "sections": 10
+  },
+  "motion": {
+    "positions": 900,
+    "endpoint_max_error": 4.577566798522237e-16,
+    "min_ring_clearance_model_units": 0.0320000195503235,
+    "nominal_envelope": "PASS"
+  },
+  "duplicate_reproduction": {
+    "zero_based_indices": [
+      110,
+      740
+    ],
+    "old_raw_hash_equal": true,
+    "new_raw_hash_equal": false,
+    "scope": "historical raw individual hashes were not retained; independently reproduced predicted old repeat and differentiated new pair, full new 900-frame uniqueness not tested"
+  },
+  "model": {
+    "meshes": 42,
+    "animated_channels": 16,
+    "sha256": "d451ab6a840dfcbef68522499a01f0b895f4e967b584b645bb7fb1edc356def1"
+  },
+  "prior_full_master": {
+    "sha256": "d73dcfb923be871a71687e90749d7f092e6e82877c05c7ece89efbc7993a1a87",
+    "exact_pcm_samples": 1440000,
+    "decoded_pcm_sha256": "f140ec2b338cf7ec3e1e5c35506d76a074a36179528da9da5a677c3778b86a9e",
+    "raw_asr_run": 49686178144,
+    "wer": 0
+  },
+  "scope": "New local silent 3s validation sample only; remaining 810 frames not rendered for V8.5. Full V8.4 master retained unchanged. Illustrative model, no actual engine dimensions, complete collision or manufacturing validation, Cycles or publication approval. No artifact uploads.",
+  "release": "BLOCK"
+}
