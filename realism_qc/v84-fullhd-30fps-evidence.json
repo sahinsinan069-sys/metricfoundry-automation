@@ -1,0 +1,74 @@
+{
+  "schema": "mf-local-native-fullhd-30fps-evidence-v1",
+  "revision": "V8.4",
+  "renderer": "VTK 9.6.2 EGL PBR raster, SSAO kernel 8",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration_seconds": 30,
+  "frames": 900,
+  "unique_decoded_frames": 900,
+  "raw_repeat_count_within_chunks": 1,
+  "strict_raw_unique_gate": "REVIEW",
+  "black_intervals": [],
+  "freeze_intervals": [],
+  "mean_luma": 117.89479793595679,
+  "last_second_min_luma": 116.32875,
+  "visual_changes": [
+    "one-piece forged crank cheek shapes",
+    "machined bevels",
+    "hollow piston skirt with three ring grooves",
+    "separate bearing inserts",
+    "procedural roughness maps",
+    "screen-space contact occlusion"
+  ],
+  "geometry": {
+    "frames": 900,
+    "actors": 44,
+    "matrix_endpoint_max_error": 4.577566798522237e-16,
+    "nominal_radial_ring_clearance": 0.0320000195503235,
+    "selected_envelope_pass": true,
+    "scope": "nominal bounds and radii only"
+  },
+  "mobile": {
+    "file": "METRICFOUNDRY-V84-FullHD-30FPS-3D.mp4",
+    "sha256": "9ef5f0d17e917b85dfa9fc7e17e5e18c59591841e3a9f297b09acfb497b88202",
+    "bytes": 13228225,
+    "prior_aac_packets_match": 1408,
+    "lufs": -16.58,
+    "true_peak": -1.98,
+    "exact_independent_aac_asr": false
+  },
+  "master": {
+    "file": "METRICFOUNDRY-V84-30FPS-kayipsiz-master.mkv",
+    "sha256": "d73dcfb923be871a71687e90749d7f092e6e82877c05c7ece89efbc7993a1a87",
+    "bytes": 13427045,
+    "exact_pcm_samples": 1440000,
+    "decoded_pcm_sha256": "f140ec2b338cf7ec3e1e5c35506d76a074a36179528da9da5a677c3778b86a9e",
+    "prior_exact_raw_asr_run": 49686178144,
+    "prior_raw_wer": 0,
+    "lufs": -19.14,
+    "true_peak": -1.44
+  },
+  "model": {
+    "sha256": "348d5810b0a054fe17f5b9c349b4d21d5078740e2eb9e1e47ea9210c33b9179b",
+    "meshes": 43,
+    "textured_meshes": 33,
+    "animation_channels": 17,
+    "keys": 91,
+    "cycle_seconds": 3
+  },
+  "render_source_sha256": "d3924ac4a7421b22c5c44993134133ed5e7ba721c06219b092fabec1eb03e30e",
+  "storage": "local files only; account billing access unavailable",
+  "scope": "actual full native 30 fps output; not Cycles or certified photorealism, one raw hash repeat pending review, human listening and exact AAC ASR not done, long-form and automation incomplete",
+  "release": "BLOCK",
+  "publication": "NONE",
+  "latest_publish_readback": {
+    "run": 49689467570,
+    "public_verified": 18,
+    "legacy_candidates_held": 8,
+    "new_uploads": 0
+  }
+}
