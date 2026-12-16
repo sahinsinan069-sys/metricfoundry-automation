@@ -40,5 +40,93 @@
     "Do not infer stayed-to-watch from engaged views divided by views",
     "Require audiovisual review before publication"
   ],
-  "status": "editorial_plan_not_rendered"
+  "status": "editorial_strategy_updated_runtime_not_changed",
+  "revised_at": "2026-12-16",
+  "audience_strategy": {
+    "primary_market": "US",
+    "secondary_markets": [
+      "CA",
+      "GB",
+      "AU"
+    ],
+    "language": "en-US",
+    "narration": "Clear natural American English; original technical explanation",
+    "metadata": "English titles, descriptions, captions and thumbnails; use US terminology and SI/US customary equivalents when useful",
+    "location_policy": "Keep actual account country and tax residency accurate; no VPN, fake engagement or location manipulation",
+    "goal": "Earn eligible long-form watch hours and subscribers before optimizing actual monetized revenue",
+    "format_priority": {
+      "long": {
+        "minutes": [
+          8,
+          12
+        ],
+        "initial_target_per_week": 1,
+        "priority": "primary"
+      },
+      "short": {
+        "seconds": [
+          25,
+          45
+        ],
+        "initial_target_per_week": 3,
+        "priority": "discovery",
+        "related_video": "Link to the relevant published long-form video where available"
+      }
+    },
+    "schedule_test": {
+      "timezone": "America/New_York",
+      "long_local_time": "18:00",
+      "short_local_times": [
+        "12:00",
+        "18:00"
+      ],
+      "status": "editorial experiment only; no scheduler change or automatic publication",
+      "compare": "Test against existing slots using audience geography and same-age performance"
+    },
+    "topic_pillars": [
+      "Automotive engineering and failure analysis",
+      "Aviation and jet propulsion",
+      "Robotics and industrial automation",
+      "Manufacturing and semiconductor engineering",
+      "Energy systems"
+    ],
+    "first_long_form_candidates": [
+      {
+        "title": "Inside a Modern Jet Engine: From Air to Thrust",
+        "status": "existing candidate; resolve audio terminology and visual quality hold first"
+      },
+      {
+        "title": "How a Car Engine Turns Fuel Into Motion",
+        "status": "candidate; build an original 3D long-form explanation, do not simply loop existing short"
+      },
+      {
+        "title": "How Industrial Robots Move With Precision",
+        "status": "candidate; validate demand and sources before production"
+      }
+    ],
+    "quality_gates": [
+      "Preserve V8.7 3D realism transition hold and all existing release gates",
+      "Original research, visuals, source attribution and accurate technical narration",
+      "No repetitive mass-produced filler or recycled footage",
+      "No paid tools or publication without approval"
+    ],
+    "measurement": {
+      "review_after_days": [
+        7,
+        28
+      ],
+      "metrics": [
+        "US share of views and watch time",
+        "CA/GB/AU share of views and watch time",
+        "long-form watch hours",
+        "subscribers gained",
+        "thumbnail CTR",
+        "average view duration",
+        "Shorts engaged views",
+        "RPM when monetized"
+      ],
+      "missing_data": "Leave unknown; no fabricated figures; use actual YouTube Studio data",
+      "success_rule": "Prioritize sustained growth in long-form watch time and subscribers from target markets; adjust based on observed performance, not assumed RPM"
+    }
+  }
 }
