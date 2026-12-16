@@ -1,0 +1,27 @@
+{
+  "revision": "V8.3",
+  "master_sha256": "7f6813d117a8e7804359bb6da2c83df43df2eead5e0df04cd3fe630bc3c64426",
+  "source_mp4_sha256": "71a9c0ef85c9fabdb0420a067fb80774a89eea93dfedb1297da59c3ef6bf10ef",
+  "raw_wav_sha256": "2f958df59e782391fbb172a3822c0de351948622010342c5eac40c7365576546",
+  "decoded_pcm_sha256": "f140ec2b338cf7ec3e1e5c35506d76a074a36179528da9da5a677c3778b86a9e",
+  "audio_samples": 1440000,
+  "exact_audio_sample_match": true,
+  "exact_video_decoded_frame_match": true,
+  "unique_frames": 720,
+  "frames": 720,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "duration_seconds": 30,
+  "black_intervals": [],
+  "freeze_intervals": [],
+  "audio_codec": "FLAC",
+  "lufs": -19.14,
+  "true_peak": -1.44,
+  "asr_evidence_run": 49686178144,
+  "asr_scope": "V8.2 exact raw WAV hash match; 10/10 raw cue VAD tests and full raw WER zero; 30/30 includes separately reproduced WAV/AAC, not exact local AAC",
+  "scope": "lossless master from byte-verified raw audio and unchanged V8.1 video; no new render; local files only; human review, photorealism, final publication remain pending",
+  "release": "BLOCK"
+}
