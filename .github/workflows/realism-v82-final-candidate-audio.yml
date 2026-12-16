@@ -1,0 +1,87 @@
+name: V8.2 five cue final candidate audio audit
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-v82-final-candidate-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834828467'
+          run-id: 49443915970
+          github-token: ${{ github.token }}
+          path: speech
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          pip install 'numpy==2.3.5' 'scipy==1.17.0' 'faster-whisper==1.2.1'
+          ffmpeg -version | head -n 1
+      - name: Compare exact local audio reference and independently recognize all cues
+        run: |
+          python - <<'PY'
+          import hashlib,json,math,re,subprocess,wave
+          from pathlib import Path
+          import numpy as np
+          from scipy.signal import resample_poly
+          from faster_whisper import WhisperModel
+          p=Path('speech');o=Path('output');o.mkdir()
+          sha=lambda f:hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          hashes=['d0ecf67d3a3c4b3b7539998a0ba03606444a248e2986d5db03519ade69c48bc3','c16ea57115e3d11191e97317e67ef11e6dfe68ebf4d7c7d4d6eeeb6f2246660f','8d03768274eb583a338f645fbec659cc3afc73533504f00aa9a18058596721e8','2af5ec6ed396e9f14a357ce8719e2f9b3d9a01bca47742d888873de1ef1d82f3','1a18144633df5cb23dcbab49c3b7f5dc3ec9b72aa7b991b91fee6f6a97fe9677','935e46338d6f7ca6091c940e886605482c72bf51f3e5f1fa132eb441cfa95040']
+          assert sha(p/'narration.wav')=='b55ea24cbfe890f8e7337cbb9b843aad94dc44b98e188452ac77620223f2c4c7'
+          texts=(p/'script.txt').read_text().splitlines()
+          assert len(texts)==6
+          rate=48000;audio=np.zeros(34*rate);cues=[]
+          def rms(x):
+              y=x[:len(x)//960*960].reshape(-1,960);a=y[np.sqrt(np.mean(y*y,axis=1))>.01];return float(20*np.log10(np.sqrt(np.mean(a*a))))
+          for i,start in enumerate([.35,5.85,11.35,16.85,22.35,27.85],1):
+              f=p/f'cue-{i}.wav';assert sha(f)==hashes[i-1]
+              with wave.open(str(f)) as w:x=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768;old=w.getframerate()
+              x=resample_poly(x,rate//math.gcd(rate,old),old//math.gcd(rate,old));gain=-19-rms(x);y=x*10**(gain/20);a=round(start*rate);b=a+len(y);y[:240]*=np.linspace(0,1,240);y[-480:]*=np.linspace(1,0,480);assert b<=len(audio) and np.all(audio[a:b]==0);audio[a:b]=y;cues.append(dict(index=i,start=a/rate,end=b/rate,text=texts[i-1]))
+          raw=o/'balanced-raw.wav'
+          with wave.open(str(raw),'wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(rate);w.writeframes(np.rint(np.clip(audio,-1,32767/32768)*32768).astype('<i2').tobytes())
+          assert sha(raw)=='da135c2631e80a6176de702691193860ecb80a017dbb7d38c8ed6d888bb20351'
+          with wave.open(str(raw)) as w:original=np.frombuffer(w.readframes(w.getnframes()),'<i2').copy()
+          final=np.zeros(30*rate,dtype='<i2');new_cues=[]
+          for j,(idx,start) in enumerate(zip([5,2,3,4,6],[.35,5.85,11.35,16.85,24.0]),1):
+              q=cues[idx-1];x=original[round(q['start']*rate):round(q['end']*rate)];a=round(start*rate);b=a+len(x);final[a:b]=x
+              new_cues.append(dict(index=j,start=a/rate,end=b/rate,text=q['text']))
+          cues=new_cues;texts=[q['text'] for q in cues]
+          raw=o/'candidate-raw.wav'
+          with wave.open(str(raw),'wb') as w:w.setparams((1,2,rate,0,'NONE','not compressed'));w.writeframes(final.tobytes())
+          assert sha(raw)=='2f958df59e782391fbb172a3822c0de351948622010342c5eac40c7365576546'
+          voice=o/'voice.wav';aac=o/'voice.m4a'
+          subprocess.run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','loudnorm=I=-16:TP=-2:LRA=7','-ar','48000','-ac','1','-c:a','pcm_s16le',str(voice)],check=True)
+          subprocess.run(['ffmpeg','-v','error','-y','-i',str(voice),'-c:a','aac','-b:a','192k',str(aac)],check=True)
+          pcm=subprocess.check_output(['ffmpeg','-v','error','-i',str(aac),'-ar','48000','-ac','1','-f','f32le','-'])
+          pcmhash=hashlib.sha256(pcm).hexdigest()
+          matches=dict(raw=sha(raw)=='2f958df59e782391fbb172a3822c0de351948622010342c5eac40c7365576546',wav=sha(voice)=='d952909dd6fbcc39528f2619e535388a1047d2fcab5266d24a44f564e92e64df',decoded_aac=pcmhash=='7484845dc55255582bdd08b1c2858fd29604ef46d564682caec830323165840c')
+          model=WhisperModel('base.en',device='cpu',compute_type='int8')
+          def audit(data,expected,vad):
+              seg,_=model.transcribe(data,beam_size=5,language='en',vad_filter=vad,condition_on_previous_text=False)
+              heard=' '.join(s.text.strip() for s in seg);tok=lambda s:re.findall('[a-z0-9]+',s.lower());a,b=tok(expected),tok(heard);dp=list(range(len(b)+1))
+              for i,x in enumerate(a,1):
+                  nxt=[i]
+                  for j,y in enumerate(b,1):nxt.append(min(dp[j]+1,nxt[j-1]+1,dp[j-1]+(x!=y)))
+                  dp=nxt
+              return dict(wer=dp[-1]/len(a),heard=heard)
+          checks=[];full=[]
+          for f in [raw,voice,aac]:
+              samples=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(f),'-ar','16000','-ac','1','-f','f32le','-']),dtype='<f4').copy()
+              full.append(dict(file=f.name,**audit(samples,' '.join(texts),True)))
+              for q in cues:
+                  a=round(q['start']*16000);b=round(q['end']*16000)
+                  for vad in (False,True):checks.append(dict(file=f.name,cue=q['index'],vad=vad,expected=q['text'],**audit(samples[a:b],q['text'],vad)))
+          report=dict(reference_match=matches,raw_sha256=sha(raw),wav_sha256=sha(voice),decoded_aac_sha256=pcmhash,full=full,checks=checks,scope='Exact local reference qualifies only where actual relevant bytes match; all mismatched sources are separate reproduction diagnostics. No retention, no human listening, release blocked.',release='BLOCK')
+          print(json.dumps(report,indent=2),flush=True)
+          print('V82_FINAL_CANDIDATE_DIAGNOSTICS_COMPLETE; inspect exact-match and WER separately; no artifact upload')
+          PY
