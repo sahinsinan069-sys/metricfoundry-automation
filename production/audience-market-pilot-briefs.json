@@ -1,0 +1,127 @@
+{
+  "schema": "metricfoundry-organic-audience-pilot-briefs-v1",
+  "status": "editorial_candidates_only",
+  "market_priority": [
+    "US",
+    "CA",
+    "GB",
+    "AU"
+  ],
+  "language": "en-US",
+  "cadence": {
+    "pilot_long_per_week": 1,
+    "pilot_shorts_per_week": 3,
+    "capacity_long_per_week": 3,
+    "capacity_shorts_per_day": 3
+  },
+  "first_series": {
+    "id": "inside-car-engine",
+    "long": {
+      "title": "How a Car Engine Turns Fuel Into Motion",
+      "target_minutes": [
+        8,
+        10
+      ],
+      "status": "new production required",
+      "chapters": [
+        {
+          "start": "00:00",
+          "subject": "What moves your car? Visible motion and a simple energy question"
+        },
+        {
+          "start": "00:40",
+          "subject": "Piston, connecting rod and crankshaft; reuse original model assets but create new explanatory shots"
+        },
+        {
+          "start": "01:50",
+          "subject": "Intake, compression, power and exhaust; new valve and cylinder head geometry required"
+        },
+        {
+          "start": "03:40",
+          "subject": "Crankshaft torque, flywheel and timing; new comparison shots"
+        },
+        {
+          "start": "05:10",
+          "subject": "Oil film, friction and heat; new evidence-backed visualization"
+        },
+        {
+          "start": "06:40",
+          "subject": "Cooling and practical engineering tradeoffs; no repair advice"
+        },
+        {
+          "start": "08:00",
+          "subject": "Recap and real-world limitations; close without abrupt cut"
+        }
+      ],
+      "required_new_assets": [
+        "cylinder head and correctly timed valves",
+        "4-stroke thermodynamic illustration",
+        "flywheel and timing drive",
+        "lubrication and cooling shots"
+      ],
+      "source_research_status": "technical claims require independent source review before script lock",
+      "thumbnail_concept": "Original 3D engine cutaway, visible piston and crank; simple words FUEL TO MOTION; no false claims"
+    },
+    "shorts": [
+      {
+        "id": "crank-slider-v87",
+        "title": "How a Piston Turns a Crankshaft | 3D Animation",
+        "market": "US_CA",
+        "duration_seconds": 30,
+        "asset_reference": "V8.7 local Full HD 30fps original video",
+        "status": "existing candidate; exact AAC ASR and human review pending",
+        "description": "See how a piston, connecting rod and crankshaft convert reciprocating motion into rotation in this original educational 3D animation. Illustrative mechanism, not a specific production engine. Synthetic English narration. #Engineering #Engine #Shorts",
+        "source_reference": "realism_qc/v87-single-model-fullhd-evidence.json on experiment/v42-realistic-3d-pilot"
+      },
+      {
+        "id": "four-stroke-valve-timing",
+        "title": "Why Engine Valves Open at Different Times",
+        "market": "GB",
+        "duration_seconds": [
+          25,
+          45
+        ],
+        "status": "new assets and fact check required"
+      },
+      {
+        "id": "piston-ring-sealing",
+        "title": "Why a Piston Needs Rings",
+        "market": "AU",
+        "duration_seconds": [
+          25,
+          45
+        ],
+        "status": "new distinct shots and source-backed script required"
+      }
+    ]
+  },
+  "other_long_candidates": [
+    {
+      "id": "jet-engine-long",
+      "status": "existing candidate on hold; audio terminology and 3D visual upgrade required"
+    },
+    {
+      "id": "nicer-repair",
+      "status": "previous research and source footage candidate; rights and final long render pending"
+    },
+    {
+      "id": "industrial-robots",
+      "status": "new research candidate; demand not yet verified"
+    }
+  ],
+  "controls": {
+    "publication_authorized": false,
+    "paid_services_authorized": false,
+    "realism_hold": true,
+    "account_country_change": false,
+    "related_video_link": "only to actually published relevant long video after release approval",
+    "topic_conflicts": "check full queue and public titles before production",
+    "schedule": "use audience_market_plan.py candidates; no actual upload"
+  },
+  "sources": [
+    "https://support.google.com/youtube/answer/141805",
+    "https://developers.google.com/youtube/analytics/channel_reports",
+    "https://support.google.com/youtube/answer/11914225"
+  ],
+  "private_metrics": "not retained in public repository"
+}
