@@ -1,0 +1,50 @@
+{
+  "schema": "mf-local-release-candidate-v1",
+  "revision": "V8.1",
+  "file": "METRICFOUNDRY-V81-FullHD-3D-son-aday.mp4",
+  "video_sha256": "71a9c0ef85c9fabdb0420a067fb80774a89eea93dfedb1297da59c3ef6bf10ef",
+  "bytes": 17362064,
+  "source_video_sha256": "57f0ed2771f99e4f18e6667e69cf57b01acb8c3e9ddcda3925cd8b56848a3847",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "duration_seconds": 30,
+  "decoded_frames": 720,
+  "unique_decoded_frames": 720,
+  "black_intervals": [],
+  "freeze_intervals": [],
+  "mean_luma": 117.34349594907407,
+  "last_second_min_luma": 114.71871527777778,
+  "tail_seconds": 1.8497500000000002,
+  "audio": {
+    "prior_run": 49684050681,
+    "prior_job": 153040632971,
+    "prior_raw_exact_match": true,
+    "prior_wav_exact_match": false,
+    "prior_aac_exact_match": false,
+    "prior_retained_cues": [
+      5,
+      2,
+      3,
+      4,
+      6
+    ],
+    "prior_retained_raw_cue_tests_zero_wer": 10,
+    "prior_retained_raw_cue_tests_total": 10,
+    "removed_source_cue": 1,
+    "source_raw_sha256": "da135c2631e80a6176de702691193860ecb80a017dbb7d38c8ed6d888bb20351",
+    "new_assembled_raw_sha256": "2f958df59e782391fbb172a3822c0de351948622010342c5eac40c7365576546",
+    "new_wav_sha256": "d952909dd6fbcc39528f2619e535388a1047d2fcab5266d24a44f564e92e64df",
+    "new_decoded_audio_sha256": "7484845dc55255582bdd08b1c2858fd29604ef46d564682caec830323165840c",
+    "exact_source_pcm_slices": 5,
+    "min_encoded_waveform_correlation": 0.9999600750441275,
+    "lufs": -16.58,
+    "true_peak": -1.98,
+    "final_aac_asr": false
+  },
+  "scope": "Actual locally retained recut of native V7.9 3D render; not new geometry or photorealism. Source cue 1 removed, remaining 5 source waveforms reordered and rebalanced; burned two-line captions and non-fading closing. Independent prior ASR only qualifies matching raw cues, not new final AAC. Human listening, photorealistic Cycles, longform and autonomous release remain open.",
+  "publication": "NONE",
+  "release": "BLOCK"
+}
