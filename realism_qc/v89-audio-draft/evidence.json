@@ -1,0 +1,201 @@
+{
+  "source_text_sha256": "53d71be489fbdd170c9caac593e9e312f337c3e64ab570d1cf32f269f98bc86c",
+  "voice_model_sha256": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+  "raw_pcm_sha256": "09e6c06cc24eb674edf163ebb5bb6d33ae41044e04f5c5322f23957357368a83",
+  "aac_sha256": "9a9a4f2bf61a4e348ea0b3faeadd35382943f0d9b11f2f145dfb30ff5b4c17db",
+  "aac_bytes": 7421902,
+  "duration_seconds": 578.9866875,
+  "chapter_count": 11,
+  "measured_timeline": [
+    {
+      "chapter": 1,
+      "start_sample": 6615,
+      "end_sample": 944343,
+      "start_seconds": 0.3,
+      "end_seconds": 42.82734693877551,
+      "source_text": "Your car's engine has a strange problem to solve. Fuel releases energy, but the wheels need rotation. Between those two events is a machine that changes direction thousands of times a minute. Look at this piston. It moves straight up and down, yet the shaft underneath keeps turning in the same direction. The trick is not a single part. It is a carefully coordinated sequence of moving parts, changing gas pressure, and precisely timed events. We'll follow one cylinder through that sequence, then look at how engineers turn separate pushes into useful, continuous motion. The model is an educational cutaway, not a blueprint of a particular engine.",
+      "pcm_sha256": "7f2ba332d8ad843ed17c4ba0df6e3ef04a1f7d63e754ad3a837edaeb6d51b32d"
+    },
+    {
+      "chapter": 2,
+      "start_sample": 958675,
+      "end_sample": 1969107,
+      "start_seconds": 43.47732426303855,
+      "end_seconds": 89.30190476190477,
+      "source_text": "Start with the three most important moving parts. The piston slides inside a cylindrical bore. A pin connects it to the upper end of the connecting rod. The other end of that rod surrounds an offset journal on the crankshaft. Because the journal is not at the center of the shaft, it travels around a circle as the shaft rotates. The rod is free to pivot at both ends. As the offset journal moves around, the rod changes angle, while the cylinder keeps the piston on a straight path. At the highest point we call the piston position top dead center. At the lowest point we call it bottom dead center. Those two positions define the stroke. Watch the offset journal and the piston together: neither has to move in the same direction as the other.",
+      "pcm_sha256": "a080fa95c38ad970c61672bc619b08c05e67d25bfd456b750834b532b5448f97"
+    },
+    {
+      "chapter": 3,
+      "start_sample": 1983439,
+      "end_sample": 2986447,
+      "start_seconds": 89.9518820861678,
+      "end_seconds": 135.4397732426304,
+      "source_text": "A four-stroke engine uses four piston movements for each complete cycle. That means two full revolutions of the crankshaft. At the top of our cutaway are two valves and a spark plug. One valve admits a fresh charge. The other provides a path out for exhaust. The spark plug starts the combustion process at the appropriate time. Our demonstration shows one simplified timing arrangement so that each event is easy to distinguish. A real engine can open and close its valves earlier or later, and the exact spark timing changes with operating conditions. Keep an eye on the valves: the piston travels down twice per cycle, but those two downward movements have very different jobs.",
+      "pcm_sha256": "8fc8db5fa5447774db0791cf898f98771326727ef18354ff4ff7a8fdf122796c"
+    },
+    {
+      "chapter": 4,
+      "start_sample": 3000779,
+      "end_sample": 4119755,
+      "start_seconds": 136.08975056689343,
+      "end_seconds": 186.83696145124716,
+      "source_text": "The cycle begins near the top of the cylinder. As the intake valve opens, the piston travels downward and increases the space above it. A pressure difference allows fresh air to enter through the intake passage. In a port-injected gasoline engine, fuel can join the air before it enters the cylinder. In a direct-injected engine, fuel is delivered inside the chamber instead. Both designs ultimately need a suitable mixture for the spark-ignition process. The open valve provides the passage; the descending piston makes room for the charge. Notice that the exhaust valve stays closed in our idealized sequence. By the time the piston reaches its lower turning point, the chamber has filled with a fresh charge. The next stroke will reduce that space dramatically.",
+      "pcm_sha256": "1c99fd6911a0dc9f021ae60afdb80cb76c1842c42673266656d7103194e81595"
+    },
+    {
+      "chapter": 5,
+      "start_sample": 4134087,
+      "end_sample": 5200583,
+      "start_seconds": 187.4869387755102,
+      "end_seconds": 235.85410430839002,
+      "source_text": "Now the intake valve closes, and the crankshaft keeps turning. The piston climbs back toward the top. With both valves closed in our simplified model, the gas is trapped in a shrinking volume. Compressing the charge takes work, and its temperature and pressure rise. The compression ratio compares the largest chamber volume with the smallest, rather than comparing the piston heights themselves. For example, if the total space is ten times larger at the bottom than at the top, the geometric compression ratio is ten to one. That is an example, not a measurement of this cutaway. Near the end of compression, the engine control system commands the spark. Timing matters because the gas must build useful pressure at the right point in the crankshaft's rotation.",
+      "pcm_sha256": "33c931fe99589c0d1c889249c85f76bfd4813f6629a549b977842c8debda60ea"
+    },
+    {
+      "chapter": 6,
+      "start_sample": 5214915,
+      "end_sample": 6509507,
+      "start_seconds": 236.50408163265305,
+      "end_seconds": 295.2157369614512,
+      "source_text": "This is where the fuel's chemical energy becomes useful motion. The spark initiates combustion in the compressed mixture. As the gases heat up, the pressure can rise substantially. That pressure acts on the surface of the piston and pushes it toward the bottom of the cylinder. The connecting rod transmits force to the offset crank journal. Because the force acts through a moving linkage, part of it produces a turning effect on the shaft. That turning effect is torque. At an exact dead-center position the line of force has very little leverage about the shaft axis, which is one reason the timing of the pressure rise matters. As the crank turns away from that position, the mechanical leverage changes. Our orange chamber color indicates the power phase only; it does not represent an actual flame temperature or computed pressure. During expansion, the gases do work on the piston as the available chamber volume increases.",
+      "pcm_sha256": "e99609da1a21de685148289067a1a4affe857644473e1e67b095ccbbedba1a8a"
+    },
+    {
+      "chapter": 7,
+      "start_sample": 6523839,
+      "end_sample": 7583679,
+      "start_seconds": 295.86571428571426,
+      "end_seconds": 343.93102040816325,
+      "source_text": "After the power stroke, the cylinder contains combustion products. The exhaust valve opens and the piston travels upward again. As the chamber volume decreases, the moving piston helps push the spent gases into the exhaust passage. In a real engine, exhaust flow can begin before the piston finishes the power stroke because the valve may open early. Valve overlap can also occur around the transition to intake. Our model deliberately separates these events so that the basic cycle is easy to follow. At the end of the exhaust stroke, the crankshaft has completed two turns since the beginning of intake. The piston is ready to move down again. The cycle is now complete, but the shaft does not have to stop or change direction.",
+      "pcm_sha256": "5a2303e68f147c757541db640ab5a1ae7c7c0c4378484a52dd9952eb9fef8143"
+    },
+    {
+      "chapter": 8,
+      "start_sample": 7598011,
+      "end_sample": 8832443,
+      "start_seconds": 344.5809977324263,
+      "end_seconds": 400.5643083900227,
+      "source_text": "One cylinder gives the crankshaft a useful push during only one of its four strokes. The other strokes still require motion. A flywheel stores kinetic energy as it rotates, helping smooth changes in speed between power events. An engine with several cylinders can also arrange those events at different points around the cycle. While one cylinder is compressing its charge, another may be producing power. Here is a simple way to count it. At twenty-four hundred revolutions per minute, a four-stroke cylinder completes twelve hundred cycles per minute, because each cycle takes two revolutions. In a four-cylinder engine, that is forty-eight hundred power events per minute if all cylinders fire normally. These are counting relationships, not predictions of torque or horsepower. Actual output depends on the pressure developed, engine geometry, losses, and operating conditions.",
+      "pcm_sha256": "67a61b37d62fd10d2ac44886b493af648bbb757b0afdc503b7ee1f9643eaf1ce"
+    },
+    {
+      "chapter": 9,
+      "start_sample": 8846775,
+      "end_sample": 9996983,
+      "start_seconds": 401.2142857142857,
+      "end_seconds": 453.37791383219957,
+      "source_text": "The valves cannot simply open whenever the piston approaches the top. Remember that the piston reaches the top twice during a single cycle. Once it is finishing compression; once it is finishing exhaust. The engine needs a way to tell those positions apart. In a typical four-stroke engine with a mechanical camshaft, the camshaft turns at half the crankshaft speed. Its lobes determine when valves move, through a mechanism that varies with engine design. A timing belt, chain, or gear arrangement can keep the two shafts synchronized. Modern engines may alter valve timing to suit different operating conditions. The important principle is the two-to-one speed relationship: the crankshaft completes two revolutions while the camshaft completes one. That is how the engine can coordinate the correct valve events over the full cycle.",
+      "pcm_sha256": "2a070c0b1d1435fe72b393c9bafb5218a021baa3d45f5eaa00536bfc8001b1d1"
+    },
+    {
+      "chapter": 10,
+      "start_sample": 10011315,
+      "end_sample": 11185075,
+      "start_seconds": 454.0278911564626,
+      "end_seconds": 507.2596371882086,
+      "source_text": "Even with perfect timing, the engine cannot turn all the fuel energy into output at the shaft. Hot exhaust carries energy away. Heat is transferred into engine components and the cooling system. Moving surfaces generate friction, and pumping gases through the engine also consumes work. Oil helps separate moving surfaces and reduce wear. Cooling helps keep the components within an acceptable operating temperature range. These systems do not create power; they help the engine operate reliably. The exact share of energy that reaches the wheels changes with the vehicle, engine design, speed, load and driving conditions. That is why a single efficiency number cannot describe every car or every trip. Engineering is a balance between useful work, heat, friction, durability and emissions.",
+      "pcm_sha256": "b682c6bdcf4282e7d98b51a9d94b21a2242c2ab92bf83ed11866439954f5aa20"
+    },
+    {
+      "chapter": 11,
+      "start_sample": 11199407,
+      "end_sample": 12741039,
+      "start_seconds": 507.90961451247165,
+      "end_seconds": 577.8248979591837,
+      "source_text": "The rotating crankshaft is not the final destination. A transmission and the rest of the drivetrain transfer power toward the driven wheels, with gearing that changes the relationship between rotational speed and torque. The engine can operate at a different rotational speed from the wheels. To understand why that is possible, think about a bicycle: changing the gear changes how far the wheel turns for each turn of the pedals. A car's drivetrain solves a more complicated version of that mechanical problem. But the source of the rotation in this gasoline-engine example remains the same four-stroke sequence. Intake introduces a fresh charge. Compression prepares it. Combustion and expansion produce useful work. Exhaust clears the cylinder for the next cycle. Two turns, four strokes, one power event per cylinder. And through all of those events, the connecting rod links straight-line motion to the crankshaft's rotation. Next time you hear an engine running, remember that a smooth sound and a turning wheel hide a remarkable sequence of separate events. That is the engineering behind the motion.",
+      "pcm_sha256": "c0f8146493b6f03374ba1c3fa52fdbb63a34b171158e9b7b36f48b4c129104d5"
+    }
+  ],
+  "chapter_asr": [
+    {
+      "chapter": 1,
+      "errors": 3,
+      "reference_words": 109,
+      "wer": 0.027522935779816515,
+      "heard": "Your car's engine has a strange problem to solve, fuel releases energy, but the wheels need rotation. Between those two events is a machine that changes direction thousands of times a minute. Look at this piston. It moves straight up and down, yet the shaft underneath keeps turning in the same direction. The trick is not a single part. It is a carefully coordinated sequence of moving parts, changing gas pressure, and precisely timed events. You'll follow one cylinder through that sequence, then look at how engineers turn separate pushes into useful. Continuous motion, the model is an educational cut-away, not a blueprint of a particular engine."
+    },
+    {
+      "chapter": 2,
+      "errors": 2,
+      "reference_words": 136,
+      "wer": 0.014705882352941176,
+      "heard": "start with the three most important moving parts. The piston slides inside a cylindrical bore, a pin connected to the upper end of the connecting rod. The other end of that rod surrounds an offset journal on the crankshaft. Because the journal is not at the center of the shaft, it travels around a circle. As the shaft rotates, the rod is free to pivot at both ends. As the offset journal moves around, the rod changes angle while the cylinder keeps the piston on a straight path. At the highest point, we call the piston position top dead center. At the lowest point, we call it bottom dead center. Those two positions define the stroke, watch the offset journal, and the piston together. Neither has to move in the same direction as the other."
+    },
+    {
+      "chapter": 3,
+      "errors": 2,
+      "reference_words": 116,
+      "wer": 0.017241379310344827,
+      "heard": "A four-stroke engine uses four piston movements for each complete cycle. That means two full revolutions of the crankshaft. At the top of our cutterware, two valves and a spark plug, one valve admits a fresh charge. The other provides a path out for exhaust. The spark plug starts the combustion process at the appropriate time. Our demonstration shows one simplified timing arrangement so that each event is easy to distinguish. A real engine can open and close its valves earlier or later, and the exact spark timing changes with operating conditions. Keep an eye on the valves. The piston travels down twice per cycle, but those two downward movements have very different jobs."
+    },
+    {
+      "chapter": 4,
+      "errors": 0,
+      "reference_words": 127,
+      "wer": 0.0,
+      "heard": "The cycle begins near the top of the cylinder. As the intake valve opens, the piston travels downward and increases the space above it. A pressure difference allows fresh air to enter through the intake passage in a port injected gasoline engine. Fuel can join the air before it enters the cylinder. In a direct injected engine, fuel is delivered inside the chamber instead. Both designs ultimately need a suitable mixture for the spark ignition process. The open valve provides the passage. The descending piston makes room for the charge. Notice that the exhaust valve stays closed in our idealized sequence. By the time the piston reaches its lower turning point, the chamber has filled with a fresh charge. The next stroke will reduce that space dramatically."
+    },
+    {
+      "chapter": 5,
+      "errors": 4,
+      "reference_words": 127,
+      "wer": 0.031496062992125984,
+      "heard": "Now the intake valve closes, and the crankshaft keeps turning. The piston climbs back toward the top, with both valves closed in our simplified model. The gas is trapped in a shrinking volume, compressing the charge takes work, and its temperature and pressure rise. The compression ratio compares the largest chamber volume with the smallest, rather than comparing the piston heights themselves. For example, if the total space is ten times larger at the bottom than at the top, the geometric compression ratio is ten to one. That is an example, not a measurement of this cut-away. Near the end of compression, the engine control system commands the spark. Timing matters because the gas must build useful pressure at the right point in the crankshafts Rotation"
+    },
+    {
+      "chapter": 6,
+      "errors": 4,
+      "reference_words": 156,
+      "wer": 0.02564102564102564,
+      "heard": "This is where the fuel's chemical energy becomes useful motion. The spark initiates combustion in the compressed mixture. As the gas is heat up, the pressure can rise substantially. The pressure acts on the surface of the piston and pushes it toward the bottom of the cylinder. The connecting rod transmits force to the offset crank journal. Because the force acts through a moving linkage, part of it produces a turning effect on the shaft. That turning effect is torque. At an exact dead center position, the line of force has very little leverage about the shaft axis, which is one reason the timing of the pressure rise matters. As the crank turns away from that position, the mechanical leverage changes. Our orange chamber color indicates the power phase only. It does not represent an actual flame temperature or computed pressure. During expansion, the gases do work on the piston. the available chamber volume increases."
+    },
+    {
+      "chapter": 7,
+      "errors": 1,
+      "reference_words": 124,
+      "wer": 0.008064516129032258,
+      "heard": "After the power stroke, the cylinder contains combustion products. The exhaust valve opens and the piston travels upward again as the chamber volume decreases. The moving piston helps push the spent gases into the exhaust passage. In a real engine, exhaust flow can begin before the piston finishes the power stroke because the valve may open early. Valve overlap can also occur around the transition to intake. model deliberately separates these events so that the basic cycle is easy to follow. At the end of the exhaust stroke, the crankshaft has completed two turns since the beginning of intake. The piston is ready to move down again. The cycle is now complete, but the shaft does not have to stop or change direction."
+    },
+    {
+      "chapter": 8,
+      "errors": 10,
+      "reference_words": 138,
+      "wer": 0.07246376811594203,
+      "heard": "One cylinder gives the crankshaft a useful push during only one of its four strokes. The other strokes still require motion. A flywheel stores kinetic energy as it rotates, helping smooth changes in speed between power events. An engine with several cylinders can also arrange those events at different points around the cycle. While one cylinder is compressing its charge, another may be producing power. Ear is a simple way to count it. At 2,400 revolutions per minute, a four-stroke cylinder completes 1,200 cycles per minute because each cycle takes two revolutions. In a four-cylinder engine, that is 4,800 power events per minute if all cylinders fire normally. These are counting relationships, not predictions of torque or horsepower. Actual output depends on the pressure developed engine genometry, losses and operating conditions."
+    },
+    {
+      "chapter": 9,
+      "errors": 4,
+      "reference_words": 134,
+      "wer": 0.029850746268656716,
+      "heard": "The valves cannot simply open whenever the piston approaches the top. Remember that the piston reaches the top twice during a single cycle. Once it is finishing compression. Once it is finishing exhaust, the engine needs a way to tell those positions apart. In a typical four-stroke engine with a mechanical campsheft, the campsheft turns a half the cranksheft speed. Its lobes determine when valves move through a mechanism that varies with engine design. A timing belt, chain, or gear arrangement can keep the two shafts synchronized. Modern engines may alter valve timing to suit different operating conditions. The important principle is the two-to-one speed relationship. The crankshaft completes two revolutions while the camshaft completes one. That is how the engine can coordinate the correct valve events over the full cycle."
+    },
+    {
+      "chapter": 10,
+      "errors": 2,
+      "reference_words": 122,
+      "wer": 0.01639344262295082,
+      "heard": "Even with perfect timing, the engine cannot turn all the fuel energy into output at the shaft. Hot exhaust carries energy away. Eat is transferred into engine components and the cooling system. Moving surfaces generate friction and pumping gases through the engine also consumes work. Oil helps separate moving surfaces and reduce wear. Cooling helps keep the components within an acceptable operating temperature range. These systems do not create power. help the engine operate reliably. The exact share of energy that reaches the wheels changes with the vehicle, engine design, speed, load and driving conditions. That is why a single efficiency number cannot describe every car or every trip. Engineering is a balance between useful work, heat, friction, durability and emissions."
+    },
+    {
+      "chapter": 11,
+      "errors": 6,
+      "reference_words": 179,
+      "wer": 0.0335195530726257,
+      "heard": "The rotating crankshaft is not the final destination. A transmission and the rest of the driven train transfer power toward the driven wheels with gearing that changes the relationship between rotational speed and talk. The engine can operate at a different rotational speed from the wheels. To understand why that is possible, think about a bicycle. Changing the gear changes how far the wheel turns for each turn of the pedals. A car's driven train solves a more complicated version of that mechanical problem, but the source of the rotation in this gasoline engine example remains the same four-stroke sequence. Intake introduces a fresh charge. Compression prepares it. Combustion and expansion produce useful work. Exhaust clears the cylinder for the next cycle. Two terms. Four strokes. One power event per cylinder. And through all of those events. The connecting rod links straight line motion to the crankshaft's rotation next time you hear an engine running. Remember that a smooth sound and a turning wheel hide a remarkable sequence of separate events, that is the engineering behind the motion."
+    }
+  ],
+  "concatenated_chapter_asr": {
+    "errors": 38,
+    "reference_words": 1468,
+    "wer": 0.025885558583106268,
+    "heard": "Your car's engine has a strange problem to solve, fuel releases energy, but the wheels need rotation. Between those two events is a machine that changes direction thousands of times a minute. Look at this piston. It moves straight up and down, yet the shaft underneath keeps turning in the same direction. The trick is not a single part. It is a carefully coordinated sequence of moving parts, changing gas pressure, and precisely timed events. You'll follow one cylinder through that sequence, then look at how engineers turn separate pushes into useful. Continuous motion, the model is an educational cut-away, not a blueprint of a particular engine. start with the three most important moving parts. The piston slides inside a cylindrical bore, a pin connected to the upper end of the connecting rod. The other end of that rod surrounds an offset journal on the crankshaft. Because the journal is not at the center of the shaft, it travels around a circle. As the shaft rotates, the rod is free to pivot at both ends. As the offset journal moves around, the rod changes angle while the cylinder keeps the piston on a straight path. At the highest point, we call the piston position top dead center. At the lowest point, we call it bottom dead center. Those two positions define the stroke, watch the offset journal, and the piston together. Neither has to move in the same direction as the other. A four-stroke engine uses four piston movements for each complete cycle. That means two full revolutions of the crankshaft. At the top of our cutterware, two valves and a spark plug, one valve admits a fresh charge. The other provides a path out for exhaust. The spark plug starts the combustion process at the appropriate time. Our demonstration shows one simplified timing arrangement so that each event is easy to distinguish. A real engine can open and close its valves earlier or later, and the exact spark timing changes with operating conditions. Keep an eye on the valves. The piston travels down twice per cycle, but those two downward movements have very different jobs. The cycle begins near the top of the cylinder. As the intake valve opens, the piston travels downward and increases the space above it. A pressure difference allows fresh air to enter through the intake passage in a port injected gasoline engine. Fuel can join the air before it enters the cylinder. In a direct injected engine, fuel is delivered inside the chamber instead. Both designs ultimately need a suitable mixture for the spark ignition process. The open valve provides the passage. The descending piston makes room for the charge. Notice that the exhaust valve stays closed in our idealized sequence. By the time the piston reaches its lower turning point, the chamber has filled with a fresh charge. The next stroke will reduce that space dramatically. Now the intake valve closes, and the crankshaft keeps turning. The piston climbs back toward the top, with both valves closed in our simplified model. The gas is trapped in a shrinking volume, compressing the charge takes work, and its temperature and pressure rise. The compression ratio compares the largest chamber volume with the smallest, rather than comparing the piston heights themselves. For example, if the total space is ten times larger at the bottom than at the top, the geometric compression ratio is ten to one. That is an example, not a measurement of this cut-away. Near the end of compression, the engine control system commands the spark. Timing matters because the gas must build useful pressure at the right point in the crankshafts Rotation This is where the fuel's chemical energy becomes useful motion. The spark initiates combustion in the compressed mixture. As the gas is heat up, the pressure can rise substantially. The pressure acts on the surface of the piston and pushes it toward the bottom of the cylinder. The connecting rod transmits force to the offset crank journal. Because the force acts through a moving linkage, part of it produces a turning effect on the shaft. That turning effect is torque. At an exact dead center position, the line of force has very little leverage about the shaft axis, which is one reason the timing of the pressure rise matters. As the crank turns away from that position, the mechanical leverage changes. Our orange chamber color indicates the power phase only. It does not represent an actual flame temperature or computed pressure. During expansion, the gases do work on the piston. the available chamber volume increases. After the power stroke, the cylinder contains combustion products. The exhaust valve opens and the piston travels upward again as the chamber volume decreases. The moving piston helps push the spent gases into the exhaust passage. In a real engine, exhaust flow can begin before the piston finishes the power stroke because the valve may open early. Valve overlap can also occur around the transition to intake. model deliberately separates these events so that the basic cycle is easy to follow. At the end of the exhaust stroke, the crankshaft has completed two turns since the beginning of intake. The piston is ready to move down again. The cycle is now complete, but the shaft does not have to stop or change direction. One cylinder gives the crankshaft a useful push during only one of its four strokes. The other strokes still require motion. A flywheel stores kinetic energy as it rotates, helping smooth changes in speed between power events. An engine with several cylinders can also arrange those events at different points around the cycle. While one cylinder is compressing its charge, another may be producing power. Ear is a simple way to count it. At 2,400 revolutions per minute, a four-stroke cylinder completes 1,200 cycles per minute because each cycle takes two revolutions. In a four-cylinder engine, that is 4,800 power events per minute if all cylinders fire normally. These are counting relationships, not predictions of torque or horsepower. Actual output depends on the pressure developed engine genometry, losses and operating conditions. The valves cannot simply open whenever the piston approaches the top. Remember that the piston reaches the top twice during a single cycle. Once it is finishing compression. Once it is finishing exhaust, the engine needs a way to tell those positions apart. In a typical four-stroke engine with a mechanical campsheft, the campsheft turns a half the cranksheft speed. Its lobes determine when valves move through a mechanism that varies with engine design. A timing belt, chain, or gear arrangement can keep the two shafts synchronized. Modern engines may alter valve timing to suit different operating conditions. The important principle is the two-to-one speed relationship. The crankshaft completes two revolutions while the camshaft completes one. That is how the engine can coordinate the correct valve events over the full cycle. Even with perfect timing, the engine cannot turn all the fuel energy into output at the shaft. Hot exhaust carries energy away. Eat is transferred into engine components and the cooling system. Moving surfaces generate friction and pumping gases through the engine also consumes work. Oil helps separate moving surfaces and reduce wear. Cooling helps keep the components within an acceptable operating temperature range. These systems do not create power. help the engine operate reliably. The exact share of energy that reaches the wheels changes with the vehicle, engine design, speed, load and driving conditions. That is why a single efficiency number cannot describe every car or every trip. Engineering is a balance between useful work, heat, friction, durability and emissions. The rotating crankshaft is not the final destination. A transmission and the rest of the driven train transfer power toward the driven wheels with gearing that changes the relationship between rotational speed and talk. The engine can operate at a different rotational speed from the wheels. To understand why that is possible, think about a bicycle. Changing the gear changes how far the wheel turns for each turn of the pedals. A car's driven train solves a more complicated version of that mechanical problem, but the source of the rotation in this gasoline engine example remains the same four-stroke sequence. Intake introduces a fresh charge. Compression prepares it. Combustion and expansion produce useful work. Exhaust clears the cylinder for the next cycle. Two terms. Four strokes. One power event per cylinder. And through all of those events. The connecting rod links straight line motion to the crankshaft's rotation next time you hear an engine running. Remember that a smooth sound and a turning wheel hide a remarkable sequence of separate events, that is the engineering behind the motion."
+  },
+  "lufs": -16.79,
+  "true_peak": -1.27,
+  "release": "BLOCK",
+  "human_listening": false,
+  "scope": "Actual original en-US synthetic narration draft; independent ASR of exact encoded AAC chapter ranges; no full continuous ASR, no word-level caption timings, no final video, no approved publication. Raw source PCM hash retained, raw bytes not retained.",
+  "run_id": "49897196962"
+}
