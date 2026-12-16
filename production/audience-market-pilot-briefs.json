@@ -22,7 +22,7 @@
         8,
         10
       ],
-      "status": "new production required",
+      "status": "V8.8 source-backed 10-minute English draft and 12-second native landscape scene produced; full production still required",
       "chapters": [
         {
           "start": "00:00",
@@ -60,7 +60,18 @@
         "lubrication and cooling shots"
       ],
       "source_research_status": "technical claims require independent source review before script lock",
-      "thumbnail_concept": "Original 3D engine cutaway, visible piston and crank; simple words FUEL TO MOTION; no false claims"
+      "thumbnail_concept": "Original 3D engine cutaway, visible piston and crank; simple words FUEL TO MOTION; no false claims",
+      "production_evidence": {
+        "revision": "V8.8",
+        "commit": "5f4f81b0663940f71be34887b99adccfc6bfbfad",
+        "path": "realism_qc/v88-four-stroke-longform-scene-evidence.json",
+        "branch": "experiment/v42-realistic-3d-pilot",
+        "script_words": 1447,
+        "target_seconds": 600,
+        "scene_seconds": 12,
+        "native_frames": 360,
+        "release": "BLOCK"
+      }
     },
     "shorts": [
       {
