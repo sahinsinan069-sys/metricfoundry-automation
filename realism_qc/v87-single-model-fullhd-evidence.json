@@ -1,0 +1,96 @@
+{
+  "schema": "mf-v87-single-model-fullhd-evidence-v1",
+  "revision": "V8.7",
+  "scope": "All 900 native frames from the same V8.5 integrated piston geometry and camera plan. Exact retained 165 previously produced frames, 735 newly produced, no legacy V8.4 model frames. PBR VTK EGL raster plus SSAO, not Cycles. Source clips encoded intermediates; full raw RGB bytes not retained.",
+  "renderer_sha256": "824cf98d0debf33877985eca1031158b6f1101a78d793afe6b6f8fb3a68c51c7",
+  "mesh_sha256": "ac608ded382930176ad2b2cd420889dabb083d17a2ec75a8790aaeb982b028e5",
+  "optimization": {
+    "change": "vtkWindowToImageFilter.ShouldRerenderOff",
+    "before_seconds": 14.7,
+    "after_seconds": 6.2,
+    "exact_raw_frame_matches": 10
+  },
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration_seconds": 30,
+  "frames": 900,
+  "native_unique": 900,
+  "decoded_unique": 900,
+  "new_native_frames": 735,
+  "reused_same_model_frames": 165,
+  "black_intervals": [],
+  "freeze_intervals": [],
+  "mean_luma": 117.58834031635801,
+  "last_second_min_luma": 115.84694444444445,
+  "pts_max_interval_error_seconds": 6.666666701946045e-7,
+  "collision": {
+    "poses": 90,
+    "selected_pairs": 20,
+    "total_pair_tests": 1800,
+    "contacts": 0,
+    "deliberate_interference_detected": true,
+    "restored_clear": true,
+    "scope": "triangle surface intersection only, sampled positions and selected pairs, not full collision or stress certification"
+  },
+  "audio": {
+    "exact_pcm_samples": 1440000,
+    "pcm_sha256": "f140ec2b338cf7ec3e1e5c35506d76a074a36179528da9da5a677c3778b86a9e",
+    "prior_exact_asr_run": 49686178144,
+    "prior_wer": 0,
+    "lossless_mkv_flac_and_mp4_alac_match": true,
+    "aac_exact_prior_packets": 1408,
+    "aac_independent_exact_asr": false,
+    "aac_cue_lags_ms": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aac_cue_correlations": [
+      0.993007724926138,
+      0.9947720265915945,
+      0.9744496595039134,
+      0.9967126104219521,
+      0.9927857011595402
+    ],
+    "human_listening": false
+  },
+  "deliverables": {
+    "mobile": {
+      "file": "METRICFOUNDRY-V87-FullHD-30FPS.mp4",
+      "sha256": "1e811553cf09f51349095be4a1a231ebf1a1590c73ba649361820d08e4ddc6b0",
+      "bytes": 13997041
+    },
+    "master": {
+      "file": "METRICFOUNDRY-V87-kayipsiz-master.mkv",
+      "sha256": "3eaad5a9f8bbc4670b5b715d71b3d46a727518008eb2b96d9c8a23d9ab0e4a0e",
+      "bytes": 14195711
+    },
+    "lossless_mp4": {
+      "file": "METRICFOUNDRY-V87-tam-model-kayipsiz.mp4",
+      "sha256": "b905c12d84c6de931b7367ebd998aa3485c738f1a1c9c443297a9ecf634d126b",
+      "bytes": 14282569
+    },
+    "source_archive": {
+      "file": "METRICFOUNDRY-V87-kaynak-ve-denetim.zip",
+      "sha256": "cdf85e930ee2a2e24b5443e221065d49f23375b28cae88cc2c1b7a57316e98d5",
+      "bytes": 55090969,
+      "source_files": 59
+    }
+  },
+  "remaining": [
+    "Cycles and full photorealistic visual review",
+    "independent exact mobile AAC ASR",
+    "human audiovisual approval",
+    "long-form final production",
+    "automated publication integration",
+    "account storage billing unknown"
+  ],
+  "storage": "local only, no new cloud artifact uploaded",
+  "release": "BLOCK",
+  "publication": "NONE"
+}
