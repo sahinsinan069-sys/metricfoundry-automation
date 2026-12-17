@@ -1,0 +1,64 @@
+{
+  "schema": "mf-authentic-editorial-review-v1",
+  "date": "2026-12-15",
+  "candidate": {
+    "run": 49462779340,
+    "artifact": 16843172329,
+    "sha256": "13e5e48450983b8393431db2133c854660669219837c16ae177e4c268555681d",
+    "bytes": 10984511,
+    "frames": 377,
+    "fps": 24,
+    "duration": 15.708333333333334,
+    "source_sha256": "b09ef1980911ed060328b99425e5498d16e398ba2dac24e3ad6fa067180f2180"
+  },
+  "independent_local": {
+    "hash_matches": true,
+    "decode_complete": true,
+    "black_intervals": 0,
+    "freeze_intervals": 0,
+    "loudness_lufs": -17.2,
+    "true_peak_dbtp": -1.9,
+    "wer_from_ci": 0.025,
+    "critical_terms_passed": 8,
+    "critical_terms_total": 8,
+    "visual_review_scope": "four extracted actual frames only; not exhaustive playback",
+    "visible_incidental_brand": "TE-CO workholding in shot 1; no claim of sponsorship",
+    "source_credit_visible": true,
+    "synthetic_narration_disclosure_on_video": false,
+    "technical_pass": true
+  },
+  "sources": [
+    {
+      "url": "https://svs.gsfc.nasa.gov/14610",
+      "released": "2024-07-30",
+      "credit": "NASA/Sophia Roberts and Scott Wiessinger",
+      "finding": "selected four intervals correspond to documented machine operations; NASA source does not identify this video as third-party copyrighted"
+    },
+    {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "finding": "editorial factual use generally allowed; third-party rights, endorsement and identifiable-person restrictions remain; source attribution and independent AI-generated contribution disclosure required; no claim of NASA approval"
+    },
+    {
+      "url": "https://support.google.com/youtube/answer/1311392",
+      "finding": "rights permission does not establish originality or monetization eligibility; material educational value required"
+    },
+    {
+      "url": "https://support.google.com/youtube/answer/14328491",
+      "finding": "conservative disclosure of synthetic narration and actual footage provenance"
+    }
+  ],
+  "publication": {
+    "release": "BLOCK",
+    "human_review": false,
+    "platform_approval": false,
+    "replayable_source_package": false,
+    "rights_scope": "preliminary editorial use; no formal legal clearance",
+    "open_issues": [
+      "all-shot review of incidental marks and recognizable persons",
+      "independent original explanation beyond descriptive captions",
+      "explicit synthetic narration and no-endorsement statement",
+      "exact asset approval and signed evidence"
+    ],
+    "recommended_description": "Independent educational edit by METRICFOUNDRY. Actual machining footage: NASA / Sophia Roberts and Scott Wiessinger, https://svs.gsfc.nasa.gov/14610. English narration is synthetic and independently produced; NASA has not reviewed or endorsed this edit."
+  }
+}

@@ -1,0 +1,65 @@
+name: V5.6 independent narration timing preflight
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/real-footage-timing-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng
+          pip install 'piper-tts==1.3.0'
+          mkdir -p voice evidence
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/9f967d15e9ccdf43078586d1476ee70f314401bd/en/en_US/ljspeech/high
+          for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json MODEL_CARD; do
+            curl -fsSL --retry 2 "$base/$f" -o "voice/$f"
+          done
+          grep -qi 'License: public domain' voice/MODEL_CARD
+          grep -qi 'Trained from scratch' voice/MODEL_CARD
+      - name: Measure actual voice independently of NASA media availability
+        run: |
+          python - <<'PY'
+          import ast,hashlib,json,math,subprocess,wave
+          from pathlib import Path
+          from piper import PiperVoice
+          path=Path('.github/workflows/real-footage-machining-v56.yml')
+          lines=path.read_text().splitlines()
+          start=lines.index("          cat > produce.py <<'PY'")+1
+          stop=lines.index("          PY",start)
+          script='\n'.join(x[10:] for x in lines[start:stop])
+          tree=ast.parse(script)
+          node=next(x for x in tree.body if isinstance(x,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='scenes' for t in x.targets))
+          scenes=ast.literal_eval(node.value)
+          assert len(scenes)==5
+          voice=PiperVoice.load('voice/en_US-ljspeech-high.onnx');rows=[]
+          for i,(source,available,minimum,line) in enumerate(scenes,1):
+              raw=Path(f'raw{i}.wav');wav=Path(f'cue{i}.wav')
+              with wave.open(str(raw),'wb') as w:voice.synthesize_wav(line,w)
+              subprocess.run(['ffmpeg','-v','error','-y','-i',str(raw),'-af','atempo=0.87','-ar','48000','-ac','1','-c:a','pcm_s16le',str(wav)],check=True)
+              with wave.open(str(wav),'rb') as w:d=w.getnframes()/w.getframerate()
+              tail=1.75 if i==len(scenes) else .65
+              frames=math.ceil(max(minimum,.35+d+tail)*24);duration=frames/24
+              rows.append(dict(scene=i,source_start=source,speech_seconds=d,scene_seconds=duration,available_seconds=available,tail_seconds=duration-.35-d,caption_cps=len(line)/d,pass_check=duration<=available and len(line)/d<=20))
+          total=sum(x['scene_seconds'] for x in rows)
+          result=dict(workflow_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),voice_sha256=hashlib.sha256(Path('voice/en_US-ljspeech-high.onnx').read_bytes()).hexdigest(),scenes=rows,duration=total,status='PASS' if all(x['pass_check'] for x in rows) and 25<=total<=40 else 'BLOCK',scope='actual synthesized audio only, not final media; source availability and visual pacing remain unverified',release='BLOCK')
+          Path('evidence/timing.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+          assert result['status']=='PASS',result
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v56-independent-timing-evidence
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: warn

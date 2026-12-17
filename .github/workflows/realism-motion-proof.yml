@@ -1,0 +1,123 @@
+name: V4.5 corrected native 1080p motion proof
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-motion-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: realism-motion-proof
+  cancel-in-progress: false
+jobs:
+  frames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16830203146'
+          run-id: 49432909349
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - name: Verify audited geometry input
+        run: |
+          python3 - <<'PY'
+          import json
+          r=json.load(open('input/geometry-summary.json'))
+          assert r['selected_surface_check']=='PASS' and r['corrected_intersection_pair_count']==0 and r['frames']==72
+          assert r['release']=='BLOCK'
+          PY
+          sha256sum input/crank-slider-v44.blend
+      - name: Render six native resolution frames
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y blender
+          mkdir -p frames
+          cat > render_motion.py <<'PY'
+          import bpy,os,json,hashlib,time
+          from pathlib import Path
+          from mathutils import Vector
+          s=bpy.context.scene
+          s.render.engine='CYCLES';s.cycles.device='CPU'
+          s.cycles.samples=24;s.cycles.use_denoising=False
+          s.cycles.use_adaptive_sampling=True;s.cycles.adaptive_threshold=.035
+          s.render.resolution_x=1080;s.render.resolution_y=1920;s.render.resolution_percentage=100
+          s.render.image_settings.file_format='PNG'
+          s.render.fps=12
+          cam=s.camera;cam.location=(5.,-10.5,3.7)
+          cam.rotation_euler=(Vector((0,0,1.55))-cam.location).to_track_quat('-Z','Y').to_euler()
+          cam.data.ortho_scale=6.8
+          shard=int(os.environ['SHARD']);rows=[]
+          for f in range(1+6*shard,7+6*shard):
+              s.frame_set(f)
+              p=Path(f'frames/frame_{f:04d}.png')
+              s.render.filepath=str(p.resolve())
+              t=time.perf_counter();bpy.ops.render.render(write_still=True)
+              rows.append({'frame':f,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'seconds':time.perf_counter()-t})
+          Path(f'frames/shard_{shard}.json').write_text(json.dumps({'source_sha256':hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest(),'blender':bpy.app.version_string,'width':1080,'height':1920,'samples':24,'frames':rows},indent=2))
+          PY
+          blender -b input/crank-slider-v44.blend --python-exit-code 1 --python render_motion.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-frames-${{ matrix.shard }}
+          path: frames/
+          if-no-files-found: error
+          retention-days: 14
+  assemble:
+    needs: frames
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: motion-frames-*
+          path: frames
+          merge-multiple: true
+      - name: Validate all original frames, assemble and decode
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg python3-pil
+          mkdir -p proof
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          from PIL import Image
+          manifests=[json.loads(p.read_text()) for p in sorted(Path('frames').glob('shard_*.json'))]
+          assert len(manifests)==6
+          assert len({m['source_sha256'] for m in manifests})==1
+          rows=sorted([r for m in manifests for r in m['frames']],key=lambda r:r['frame'])
+          assert [r['frame'] for r in rows]==list(range(1,37))
+          assert len(list(Path('frames').glob('frame_*.png')))==36
+          assert len({r['sha256'] for r in rows})==36
+          for r in rows:
+              p=Path(f"frames/frame_{r['frame']:04d}.png")
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
+              with Image.open(p) as im: assert im.size==(1080,1920);im.verify()
+          Path('proof/frame-manifest.json').write_text(json.dumps({'source_sha256':manifests[0]['source_sha256'],'frames':rows,'render_seconds_total':sum(r['seconds'] for r in rows),'scope':'36 distinct native frames, no upscaling or frame interpolation; one modeled rotation; visual/audio release review pending','release':'BLOCK'},indent=2))
+          PY
+          ffmpeg -v error -y -framerate 12 -i frames/frame_%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart proof/crank-slider-v45-preview.mp4
+          ffmpeg -v error -xerror -i proof/crank-slider-v45-preview.mp4 -f null -
+          ffprobe -v error -show_streams -show_format -of json proof/crank-slider-v45-preview.mp4 > proof/probe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open('proof/probe.json'))
+          s=next(x for x in p['streams'] if x['codec_type']=='video')
+          assert (s['width'],s['height'])==(1080,1920)
+          assert int(s['nb_frames'])==36
+          assert abs(float(p['format']['duration'])-3)<.1
+          PY
+          sha256sum proof/crank-slider-v45-preview.mp4 > proof/media.sha256
+          cp frames/frame_0001.png frames/frame_0018.png frames/frame_0036.png proof/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v45-native-motion-proof
+          path: proof/
+          retention-days: 30
+          if-no-files-found: error

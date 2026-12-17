@@ -1,0 +1,46 @@
+name: V6.4 native production preflight
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-native-preflight.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834357830'
+          run-id: 49443699280
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - name: Verify actual model and versioned plan without rendering
+        run: |
+          python3 realism_qc/native_preflight.py --model input/crank-slider-v47.blend
+          python3 - <<'PY'
+          import copy,json,sys
+          from pathlib import Path
+          sys.path.insert(0,'realism_qc')
+          from native_preflight import inspect
+          p=json.loads(Path('realism_qc/v63-native-story-evidence.json').read_text())
+          b=json.loads(Path('production/studio-budget.json').read_text())
+          r=inspect(p,b,'input/crank-slider-v47.blend')
+          assert r['plan_diagnostic']=='PASS' and r['model_bytes_verified'] and not r['audio_bytes_verified'] and r['render']==r['release']=='BLOCK',r
+          mutations=[('duplicate cue test',lambda x:x['per_cue_results'].__setitem__(0,x['per_cue_results'][1])),('missing frame',lambda x:x['chunks'][0].__setitem__('end',35)),('bad ending',lambda x:x['cues'][-1].__setitem__('end',33.5)),('unexpected authorization',lambda x:x.__setitem__('render_authorized',True)),('understated storage',lambda x:x.__setitem__('maximum_candidate_artifact_bytes',1)),('bad audio WER',lambda x:x['audio_results']['mix.wav'].__setitem__('wer',.2))]
+          for name,mutate in mutations:
+              q=copy.deepcopy(p);mutate(q);t=inspect(q,b)
+              assert t['plan_diagnostic']=='BLOCK' and t['render']=='BLOCK',name
+              print('REJECTED',name)
+          q=copy.deepcopy(b);q['allow_unknown_cost']=True
+          assert inspect(p,q)['plan_diagnostic']=='BLOCK'
+          print('REJECTED unknown cost')
+          print('V64_PREFLIGHT_PASS; actual model verified; render and release BLOCK; no artifact upload')
+          PY

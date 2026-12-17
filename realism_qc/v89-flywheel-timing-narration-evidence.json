@@ -1,0 +1,104 @@
+{
+  "revision": "V8.9",
+  "market_priority": [
+    "US",
+    "CA",
+    "GB",
+    "AU"
+  ],
+  "locale": "en-US",
+  "scope": "Actual two silent new native scene candidates, expanded V8.8 sampled triangle audit, exact retained encoded narration draft. No final synchronized long video.",
+  "v88_triangle_audit": {
+    "meshes": 57,
+    "new_parts": 15,
+    "pairs": 735,
+    "animation_keys": 361,
+    "triangle_tests": 5612,
+    "classified_contact_pairs": 15,
+    "unclassified_or_open_valve_contacts": 0,
+    "positive_control_detected": true,
+    "scope": "sampled triangle surface intersections; no full continuous collision, containment, strength or toleranced joint certification"
+  },
+  "flywheel": {
+    "sha256": "3695093c9460ec8040f9b1c2829f0df75853f7a570ced03f8b15b74ff73a2e80",
+    "bytes": 1446698,
+    "seconds": 8,
+    "native_unique_frames": 240,
+    "decoded_unique_frames": 240,
+    "black_intervals": 0,
+    "whole_frame_low_motion_warnings": 6,
+    "mechanism_crop_freeze_warnings": 0,
+    "last_second_min_luma": 114.125,
+    "scope": "rotating index mark and bolts, axisymmetric body rendered as static shape; not actual inertia simulation"
+  },
+  "timing_gear": {
+    "sha256": "cc0379f995ec4667a9e28d98d2e0f993e33206bf4296d3525df868034367f810",
+    "bytes": 674071,
+    "seconds": 4,
+    "native_unique_frames": 120,
+    "decoded_unique_frames": 120,
+    "black_intervals": 0,
+    "freeze_warnings": 0,
+    "last_second_min_luma": 116.202,
+    "teeth": [
+      20,
+      40
+    ],
+    "ratio": 2,
+    "pose_count": 721,
+    "overlap_poses": 0,
+    "deliberate_wrong_center_overlap_area": 0.002351873970969915,
+    "scope": "sampled cross-section checks; independent illustrative external gear drive, not integrated valve actuation"
+  },
+  "voice": {
+    "commit": "0f2803005c19f05ed3493c977afa1000abeb8adf",
+    "run": 49897196962,
+    "path": "realism_qc/v89-audio-draft/narration.m4a",
+    "sha256": "9a9a4f2bf61a4e348ea0b3faeadd35382943f0d9b11f2f145dfb30ff5b4c17db",
+    "bytes": 7421902,
+    "duration_seconds": 578.9866875,
+    "chapters": 11,
+    "encoded_chapter_asr_errors": 38,
+    "reference_tokens": 1468,
+    "wer": 0.025885558583106268,
+    "number_normalized_errors": 30,
+    "number_normalized_wer": 0.020435967302452316,
+    "lufs": -16.79,
+    "true_peak": -1.27,
+    "technical_review_pending": [
+      "camshaft",
+      "crankshaft",
+      "torque",
+      "drivetrain",
+      "cutaway",
+      "geometry",
+      "heat"
+    ],
+    "continuous_full_asr": false,
+    "word_level_captions": false,
+    "human_listening": false,
+    "local_transfer": false,
+    "storage": "original audio retained as ordinary Git file on existing public experimental branch, not Actions artifact"
+  },
+  "distinct_silent_scene_seconds": 24,
+  "new_scene_seconds": 12,
+  "visual_coverage_scope": "24 seconds distinct candidate scenes including V8.8, not synchronized coverage",
+  "archive": {
+    "bytes": 17779878,
+    "sha256": "d0c3fe6925a9ee6d1812aa39673a30093ea7544e331f091cf42d374debbf2f50",
+    "files": 52,
+    "zip_integrity": true,
+    "audio_not_in_local_archive": true
+  },
+  "release": "BLOCK",
+  "publication": "NONE",
+  "paid_services_used": false,
+  "remaining": [
+    "technical narration corrections and human listening",
+    "full long-form scene coverage and exact synchronization",
+    "word-level captions",
+    "actual cam linkage and further mechanical qualification",
+    "Cycles photorealism",
+    "publish integration"
+  ]
+}

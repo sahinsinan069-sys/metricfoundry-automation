@@ -1,0 +1,159 @@
+{
+  "schema": "mf-storage-inventory-v1",
+  "date": "2026-12-15",
+  "repository": "sahinsinan069-sys/metricfoundry-automation",
+  "inventory_count": 305,
+  "inventory_bytes": 786551349,
+  "by_expiry_utc": [
+    {
+      "date": "2026-12-15",
+      "count": 21,
+      "bytes": 2940847
+    },
+    {
+      "date": "2026-12-16",
+      "count": 15,
+      "bytes": 22674070
+    },
+    {
+      "date": "2026-12-17",
+      "count": 5,
+      "bytes": 48773174
+    },
+    {
+      "date": "2026-12-18",
+      "count": 16,
+      "bytes": 164439109
+    },
+    {
+      "date": "2026-12-22",
+      "count": 5,
+      "bytes": 24512242
+    },
+    {
+      "date": "2026-12-29",
+      "count": 14,
+      "bytes": 180913431
+    },
+    {
+      "date": "2027-01-08",
+      "count": 1,
+      "bytes": 1934718
+    },
+    {
+      "date": "2027-01-09",
+      "count": 4,
+      "bytes": 10158156
+    },
+    {
+      "date": "2027-01-10",
+      "count": 5,
+      "bytes": 1802900
+    },
+    {
+      "date": "2027-01-13",
+      "count": 52,
+      "bytes": 306930721
+    },
+    {
+      "date": "2027-01-14",
+      "count": 11,
+      "bytes": 20417891
+    },
+    {
+      "date": "2027-03-07",
+      "count": 1,
+      "bytes": 366
+    },
+    {
+      "date": "2027-03-08",
+      "count": 2,
+      "bytes": 735
+    },
+    {
+      "date": "2027-03-09",
+      "count": 6,
+      "bytes": 721408
+    },
+    {
+      "date": "2027-03-10",
+      "count": 7,
+      "bytes": 3378
+    },
+    {
+      "date": "2027-03-11",
+      "count": 21,
+      "bytes": 57170
+    },
+    {
+      "date": "2027-03-12",
+      "count": 11,
+      "bytes": 33218
+    },
+    {
+      "date": "2027-03-14",
+      "count": 99,
+      "bytes": 210846
+    },
+    {
+      "date": "2027-03-15",
+      "count": 9,
+      "bytes": 26969
+    }
+  ],
+  "protected_evidence": [
+    {
+      "id": 16855592050,
+      "name": "v57-oidn-piston-motion-evidence",
+      "bytes": 11058888,
+      "expires_at": "2026-12-18T07:50:24Z"
+    },
+    {
+      "id": 16855329707,
+      "name": "v60-exact-audio-explicit-caption",
+      "bytes": 18941736,
+      "expires_at": "2026-12-18T07:56:45Z"
+    },
+    {
+      "id": 16855217464,
+      "name": "v58-reframed-complete-story",
+      "bytes": 18611793,
+      "expires_at": "2026-12-18T07:42:37Z"
+    },
+    {
+      "id": 16848106180,
+      "name": "v54-oidn-full-segment-evidence",
+      "bytes": 13807239,
+      "expires_at": "2026-12-18T05:38:16Z"
+    },
+    {
+      "id": 16847468628,
+      "name": "v57-source-shot-scout",
+      "bytes": 1178798,
+      "expires_at": "2026-12-18T05:41:36Z"
+    },
+    {
+      "id": 16834828467,
+      "name": "v47-narration-and-shot-plan",
+      "bytes": 2606930,
+      "expires_at": "2026-12-29T02:06:59Z"
+    },
+    {
+      "id": 16834357830,
+      "name": "v47-exact-24fps-geometry",
+      "bytes": 177572,
+      "expires_at": "2027-01-14T02:05:48Z"
+    },
+    {
+      "id": 16801299037,
+      "name": "jet-engine-long-candidate-v3",
+      "bytes": 65620250,
+      "expires_at": "2027-01-13T19:53:11Z"
+    }
+  ],
+  "billing_source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+  "billing_scope": "Repository active artifact bytes only, not accrued GB-hours, shared packages, account plan or actual bill. No account billing access.",
+  "decision": "NO_NEW_LARGE_ARTIFACTS_UNTIL_BUDGET_VERIFIED",
+  "allowed": "read-only evidence and log-only tests; no deletes, no quota increases",
+  "release": "BLOCK"
+}

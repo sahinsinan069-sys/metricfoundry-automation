@@ -1,0 +1,35 @@
+{
+  "schema": "mf-local-native-fullhd-preview-v1",
+  "revision": "V7.9",
+  "video": "METRICFOUNDRY-V79-FullHD-3D-sesli.mp4",
+  "video_sha256": "57f0ed2771f99e4f18e6667e69cf57b01acb8c3e9ddcda3925cd8b56848a3847",
+  "video_bytes": 5486175,
+  "renderer_sha256": "34f565106ce4ebcb7a491c7cf1188cbd6434509a6ff11b19aaf94c1895a7977f",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "frames": 816,
+  "unique_decoded_frames": 816,
+  "duration_seconds": 34,
+  "render_chunks": 9,
+  "mean_luma": 116.84629199857027,
+  "last_second_min_mean_luma": 114.56972222222223,
+  "dark_fraction_below_48_downscaled_proxy": 0,
+  "black_intervals": [],
+  "freeze_intervals": [],
+  "audio": {
+    "source_video": "V7.8",
+    "source_wav_sha256": "03bcd3d4a417ef0bbf7cd1c63d0a9e3dbb7f36024c679b69fd012e757b76732a",
+    "aac_packet_count": 1595,
+    "aac_packets_exact_match": true,
+    "decoded_pcm_exact_match": true,
+    "decoded_pcm_sha256": "d317d81ad157b92bc5edda234cb8737f46ee9d6e15f1e6fff916ed1346b2a30a",
+    "lufs": -16.67,
+    "true_peak": -1.97,
+    "fresh_asr": false
+  },
+  "scope": "Native VTK EGL rendering, separate procedural geometry from original Blender project. Flange inner radius changed 0.89 to 1.0495 to remove coplanar visible wall; SSAO disabled for resource limit, post-grade applied, photorealism and full collision validation not established. Files retained locally only.",
+  "release": "BLOCK"
+}

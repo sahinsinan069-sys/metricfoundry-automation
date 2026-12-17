@@ -1,0 +1,38 @@
+name: V5.5 independent old video pacing regression
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/real-footage-pacing-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  old-video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16843172329'
+          run-id: 49462779340
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: |
+          echo '13e5e48450983b8393431db2133c854660669219837c16ae177e4c268555681d  input/candidate.mp4' | sha256sum -c -
+          python3 realism_qc/pacing_audit.py input/candidate.mp4 input/edit-plan.json pacing.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('pacing.json'))
+          assert r['diagnostic']=='BLOCK' and r['measured_tail_silence']<.65 and min(r['planned_scene_seconds'])<5.5
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v55-old-video-pacing-regression
+          path: pacing.json
+          retention-days: 7

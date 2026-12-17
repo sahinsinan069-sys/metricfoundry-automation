@@ -1,0 +1,47 @@
+name: V8.9 engine narration draft and encoded ASR
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-v89-engine-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mf-v89-engine-audio
+  cancel-in-progress: false
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/experiment/v42-realistic-3d-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify budget and licensed model
+        run: |
+          python -c 'import json; b=json.load(open("production/studio-budget.json")); assert b["monthly_budget_minor"]==0 and b["allow_paid"] is False and b["allow_unknown_cost"] is False'
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng
+          pip install 'piper-tts==1.3.0' 'faster-whisper==1.2.1' numpy
+          mkdir -p voice work
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/9f967d15e9ccdf43078586d1476ee70f314401bd/en/en_US/ljspeech/high
+          for f in en_US-ljspeech-high.onnx en_US-ljspeech-high.onnx.json MODEL_CARD; do
+            curl -fsSL --retry 3 --max-time 120 "$base/$f" -o "voice/$f"
+          done
+          echo '5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a  voice/en_US-ljspeech-high.onnx' | sha256sum -c -
+          grep -qi 'License: public domain' voice/MODEL_CARD
+          grep -qi 'Trained from scratch' voice/MODEL_CARD
+      - name: Synthesize and independently audit exact encoded draft
+        env:
+          OMP_NUM_THREADS: '4'
+          OPENBLAS_NUM_THREADS: '1'
+        run: python -u realism_qc/v89_engine_audio.py
+      - name: Retain only original draft and report in the experimental Git source branch
+        run: |
+          test "$(stat -c %s realism_qc/v89-audio-draft/narration.m4a)" -lt 10485760
+          git config user.name metricfoundry-voice-audit
+          git config user.email metricfoundry-voice-audit@users.noreply.github.com
+          git add -f realism_qc/v89-audio-draft/narration.m4a realism_qc/v89-audio-draft/evidence.json
+          git diff --cached --quiet || git commit -m 'Retain V8.9 original encoded narration draft and exact ASR evidence; BLOCK release'
+          git push origin HEAD:refs/heads/experiment/v42-realistic-3d-pilot

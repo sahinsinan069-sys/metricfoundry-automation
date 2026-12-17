@@ -1,0 +1,121 @@
+{
+  "revision": "V8.15",
+  "video_sha256": "7ae50aca78008c0774d6a060ae91fc8bdbcfd94a6ccb196639b9758af2b02976",
+  "aac_packet_sha256": "703b9123ed151fd2f46af278349a8ac9d22539d12564571bb3c2977ad2dcd168",
+  "run_id": 50142821961,
+  "job_id": 154619428375,
+  "run_conclusion": "failure",
+  "workflow_commit": "80a3ca362a38afa9783ccc4af7a135ce4ebb5855",
+  "model": "small.en",
+  "ffmpeg": "7.1.5-0+deb13u1",
+  "asr_gate": "BLOCK",
+  "report": {
+    "reference_match": {
+      "raw": true,
+      "wav": true,
+      "decoded_aac": true,
+      "aac_packets": true
+    },
+    "raw_sha256": "2f958df59e782391fbb172a3822c0de351948622010342c5eac40c7365576546",
+    "wav_sha256": "d952909dd6fbcc39528f2619e535388a1047d2fcab5266d24a44f564e92e64df",
+    "decoded_aac_sha256": "7484845dc55255582bdd08b1c2858fd29604ef46d564682caec830323165840c",
+    "full": [
+      {
+        "file": "voice.m4a",
+        "vad": false,
+        "wer": 0.021739130434782608,
+        "heard": "Each rotation moves the piston up and then down. The crank pin travels around the center of the shaft. The rod connects the crank pin to the piston. The cylinder guides the piston along a straight path. This is a motion demonstration, not a combustion simulation. You"
+      },
+      {
+        "file": "voice.m4a",
+        "vad": true,
+        "wer": 0,
+        "heard": "Each rotation moves the piston up and then down. The crank pin travels around the center of the shaft. The rod connects the crank pin to the piston. The cylinder guides the piston along a straight path. This is a motion demonstration, not a combustion simulation."
+      }
+    ],
+    "checks": [
+      {
+        "file": "voice.m4a",
+        "cue": 1,
+        "vad": false,
+        "expected": "Each rotation moves the piston up and then down.",
+        "wer": 0,
+        "heard": "Each rotation moves the piston up and then down."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 1,
+        "vad": true,
+        "expected": "Each rotation moves the piston up and then down.",
+        "wer": 0,
+        "heard": "Each rotation moves the piston up and then down."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 2,
+        "vad": false,
+        "expected": "The crank pin travels around the center of the shaft.",
+        "wer": 0,
+        "heard": "The crank pin travels around the center of the shaft."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 2,
+        "vad": true,
+        "expected": "The crank pin travels around the center of the shaft.",
+        "wer": 0,
+        "heard": "The crank pin travels around the center of the shaft."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 3,
+        "vad": false,
+        "expected": "The rod connects the crank pin to the piston.",
+        "wer": 0,
+        "heard": "The rod connects the crank pin to the piston."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 3,
+        "vad": true,
+        "expected": "The rod connects the crank pin to the piston.",
+        "wer": 0,
+        "heard": "The rod connects the crank pin to the piston."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 4,
+        "vad": false,
+        "expected": "The cylinder guides the piston along a straight path.",
+        "wer": 0,
+        "heard": "The cylinder guides the piston along a straight path."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 4,
+        "vad": true,
+        "expected": "The cylinder guides the piston along a straight path.",
+        "wer": 0,
+        "heard": "The cylinder guides the piston along a straight path."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 5,
+        "vad": false,
+        "expected": "This is a motion demonstration, not a combustion simulation.",
+        "wer": 0,
+        "heard": "This is a motion demonstration, not a combustion simulation."
+      },
+      {
+        "file": "voice.m4a",
+        "cue": 5,
+        "vad": true,
+        "expected": "This is a motion demonstration, not a combustion simulation.",
+        "wer": 0,
+        "heard": "This is a motion demonstration, not a combustion simulation."
+      }
+    ],
+    "scope": "Exact local reference qualifies only where actual relevant bytes match; all mismatched sources are separate reproduction diagnostics. No retention, no human listening, release blocked.",
+    "release": "BLOCK"
+  }
+}

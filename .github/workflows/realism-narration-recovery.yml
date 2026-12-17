@@ -1,0 +1,67 @@
+name: V4.6 exact narration ASR recovery
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-narration-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16833224876'
+          run-id: 49442723469
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          pip install 'faster-whisper==1.2.1' numpy
+      - name: Decode exact audio through FFmpeg, bypass incompatible PyAV file reader
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          import numpy as np
+          from faster_whisper import WhisperModel
+          p=Path('input');a=p/'narration.wav'
+          digest=hashlib.sha256(a.read_bytes()).hexdigest()
+          raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(a),'-f','f32le','-ac','1','-ar','16000','-'])
+          samples=np.frombuffer(raw,dtype='<f4').copy()
+          assert len(samples)>16000 and np.isfinite(samples).all()
+          model=WhisperModel('base.en',device='cpu',compute_type='int8')
+          seg,info=model.transcribe(samples,beam_size=5,language='en',vad_filter=False)
+          heard=' '.join(s.text.strip() for s in seg)
+          def tok(s):return re.findall(r"[a-z]+",s.lower())
+          ref=tok((p/'script.txt').read_text());hyp=tok(heard)
+          dp=list(range(len(hyp)+1))
+          for i,x in enumerate(ref,1):
+              nxt=[i]
+              for j,y in enumerate(hyp,1):nxt.append(min(dp[j]+1,nxt[j-1]+1,dp[j-1]+(x!=y)))
+              dp=nxt
+          wer=dp[-1]/len(ref)
+          critical={x:x in hyp for x in ('shaft','piston','crank','rod','cylinder','combustion')}
+          plan=json.loads((p/'shot-plan.json').read_text());findings=[]
+          if wer>.10:findings.append('WER exceeds .10')
+          if not all(critical.values()):findings.append('critical term absent')
+          if any(s['characters_per_second']>20 for s in plan['scenes']):findings.append('caption exceeds 20 CPS')
+          if abs(len(samples)/16000-plan['duration_seconds'])>.2:findings.append('audio and cue duration mismatch')
+          result=dict(audio_sha256=digest,reference_words=len(ref),transcript=heard,word_error_rate=wer,critical_terms=critical,max_caption_cps=max(s['characters_per_second'] for s in plan['scenes']),duration_seconds=len(samples)/16000,findings=findings,audio_diagnostic='BLOCK' if findings else 'PASS',release='BLOCK',scope='actual exact WAV via FFmpeg PCM; no final MP4 or human listening')
+          Path('evidence/audio-audit.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v46-exact-audio-recovery
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14

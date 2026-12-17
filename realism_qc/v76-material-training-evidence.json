@@ -1,0 +1,121 @@
+{
+  "schema": "mf-source-bounded-scene-evidence-v1",
+  "run": 49633122608,
+  "job": 152859367319,
+  "sources": [
+    {
+      "name": "anodize",
+      "source": "https://svs.gsfc.nasa.gov/14609/",
+      "credit": "NASA/Sophia Roberts and Scott Wiessinger",
+      "bytes": 103923335,
+      "sha256": "fc45bf2e89a229c32b191b444d0cd958bb95d87a5068a35ad2dd861c058370b1",
+      "width": 3840,
+      "height": 2160,
+      "duration_seconds": 281.224,
+      "intervals": [
+        {
+          "start": 84,
+          "end": 88,
+          "cuts_relative": [
+            3.27
+          ],
+          "cuts_source": [
+            87.27
+          ],
+          "diagnostic": "REVIEW"
+        },
+        {
+          "start": 94,
+          "end": 104,
+          "cuts_relative": [],
+          "cuts_source": [],
+          "diagnostic": "NO_DETECTED_CUT"
+        },
+        {
+          "start": 142,
+          "end": 152,
+          "cuts_relative": [],
+          "cuts_source": [],
+          "diagnostic": "NO_DETECTED_CUT"
+        },
+        {
+          "start": 222,
+          "end": 232,
+          "cuts_relative": [
+            3.437
+          ],
+          "cuts_source": [
+            225.437
+          ],
+          "diagnostic": "REVIEW"
+        }
+      ]
+    },
+    {
+      "name": "training",
+      "source": "https://svs.gsfc.nasa.gov/14678/",
+      "credit": "NASA/NBL Dive Team",
+      "bytes": 32651368,
+      "sha256": "23fbcd482b0e71a658cdb4a80d6bc3e3d4862dccc1ad7ad7531601fe0f5012c9",
+      "width": 1920,
+      "height": 1080,
+      "duration_seconds": 239.56,
+      "intervals": [
+        {
+          "start": 43,
+          "end": 53,
+          "cuts_relative": [
+            0.3
+          ],
+          "cuts_source": [
+            43.3
+          ],
+          "diagnostic": "REVIEW"
+        },
+        {
+          "start": 53,
+          "end": 63,
+          "cuts_relative": [],
+          "cuts_source": [],
+          "diagnostic": "NO_DETECTED_CUT"
+        },
+        {
+          "start": 186,
+          "end": 198,
+          "cuts_relative": [
+            4.638
+          ],
+          "cuts_source": [
+            190.638
+          ],
+          "diagnostic": "REVIEW"
+        }
+      ]
+    }
+  ],
+  "scope": "actual bytes and bounded scene timing only; original audio not cleared; training is Earth rehearsal, not orbital repair; asset-level rights and visual inspection pending; no retained media",
+  "render": "BLOCK",
+  "release": "BLOCK",
+  "proposed_retest": [
+    {
+      "source": "anodize",
+      "start": 84,
+      "end": 87
+    },
+    {
+      "source": "anodize",
+      "start": 226,
+      "end": 232
+    },
+    {
+      "source": "training",
+      "start": 44,
+      "end": 53
+    },
+    {
+      "source": "training",
+      "start": 191,
+      "end": 198
+    }
+  ]
+}

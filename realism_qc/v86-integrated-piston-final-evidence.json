@@ -1,0 +1,49 @@
+{
+  "schema": "mf-v86-integrated-piston-final-evidence-v1",
+  "revision": "V8.6",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "seconds": 30,
+  "frames": 900,
+  "unique_decoded_frames": 900,
+  "source_frame_preservation": 735,
+  "updated_piston_frames": 165,
+  "prior_v85_sample_frames": 90,
+  "new_rendered_frames": 75,
+  "new_opening_test_frames_not_used": 10,
+  "updated_piston_raw_unique": 165,
+  "updated_piston_window": [
+    16.5,
+    22
+  ],
+  "black_intervals": [],
+  "freeze_intervals": [],
+  "mean_luma": 117.84382266589505,
+  "last_second_min_luma": 116.32875,
+  "pts_max_interval_error_seconds": 6.666666701946045e-7,
+  "within_shot_stitch": {
+    "seconds": 19.5,
+    "mean_absolute_luma_change": 0.4397916666666667,
+    "nearby_median": 0.8135763888888888
+  },
+  "mobile": {
+    "sha256": "122657a303b44d9f3fb877ea7d088adfa2aa5a848ebd5e48aefb025f877520fe",
+    "bytes": 12969388,
+    "exact_prior_aac_packets": 1408,
+    "independent_exact_aac_asr": false
+  },
+  "master": {
+    "sha256": "484c473bce2287a7e40226b47ae3c759f98ffff30123364c77829d7af853d758",
+    "bytes": 13168152,
+    "exact_pcm_samples": 1440000,
+    "decoded_pcm_sha256": "f140ec2b338cf7ec3e1e5c35506d76a074a36179528da9da5a677c3778b86a9e",
+    "prior_exact_raw_asr_run": 49686178144,
+    "prior_wer": 0
+  },
+  "renderer_sha256": "824cf98d0debf33877985eca1031158b6f1101a78d793afe6b6f8fb3a68c51c7",
+  "scope": "Mixed V8.4/V8.5 revision, exact preservation of 735 decoded frames, new piston entire shot, 735 frames still not re-rendered with V8.5. Historical V8.4 native hash repeat outside replacement unresolved; no Cycles, full collision/photorealism validation, human listening, or automatic publication. Local files only.",
+  "release": "BLOCK"
+}

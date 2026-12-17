@@ -1,0 +1,47 @@
+name: V7.5 anodizing and training source qualification
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-v75-material-training.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          mkdir -p sources
+      - name: Fetch two official WebM files within explicit size bounds
+        run: |
+          curl -fsSL --retry 2 --max-time 180 --max-filesize 115000000 'https://svs.gsfc.nasa.gov/vis/a010000/a014600/a014609/Anondizing_Patches_at_4k.webm' -o sources/anodize.webm
+          curl -fsSL --retry 2 --max-time 150 --max-filesize 38000000 'https://svs.gsfc.nasa.gov/vis/a010000/a014600/a014678/4_-_EV1-PETTIT_In_NBL_Pool_Single_View.webm' -o sources/training.webm
+      - name: Inspect exact bytes and bounded scene intervals
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,re,subprocess
+          from pathlib import Path
+          specs=[
+            ('anodize',115000000,(3840,2160),[(84,88),(94,104),(142,152),(222,232)],'https://svs.gsfc.nasa.gov/14609/','NASA/Sophia Roberts and Scott Wiessinger'),
+            ('training',38000000,(1920,1080),[(43,53),(53,63),(186,198)],'https://svs.gsfc.nasa.gov/14678/','NASA/NBL Dive Team')]
+          rows=[]
+          for name,cap,size,windows,source,credit in specs:
+              f=Path('sources')/(name+'.webm')
+              assert 0<f.stat().st_size<=cap
+              info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(f)]))
+              v=next(x for x in info['streams'] if x['codec_type']=='video')
+              duration=float(info['format']['duration'])
+              assert (v['width'],v['height'])==size and duration>=max(b for a,b in windows)
+              results=[]
+              for a,b in windows:
+                  vf=f'trim=start={a}:end={b},setpts=PTS-STARTPTS,scale=480:-2,select=gt(scene\\,0.3),showinfo'
+                  log=subprocess.run(['ffmpeg','-hide_banner','-i',str(f),'-an','-vf',vf,'-f','null','-'],capture_output=True,text=True,check=True).stderr
+                  cuts=[float(x) for x in re.findall(r'pts_time:([0-9.]+)',log)]
+                  assert all(0<=t<b-a+.05 for t in cuts)
+                  results.append(dict(start=a,end=b,cuts_relative=cuts,cuts_source=[a+t for t in cuts],diagnostic='NO_DETECTED_CUT' if not cuts else 'REVIEW'))
+              rows.append(dict(name=name,source=source,credit=credit,bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest(),width=v['width'],height=v['height'],duration_seconds=duration,intervals=results))
+          print(json.dumps(dict(sources=rows,scope='actual bytes and bounded scene timing only; original audio not cleared; training is Earth rehearsal, not orbital repair; asset-level rights and visual inspection pending; no retained media',render='BLOCK',release='BLOCK'),indent=2))
+          print('V75_SOURCE_QUALIFICATION_COMPLETE; no artifact upload')
+          PY

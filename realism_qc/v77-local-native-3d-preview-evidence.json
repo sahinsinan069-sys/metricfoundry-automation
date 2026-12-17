@@ -1,0 +1,45 @@
+{
+  "schema": "mf-local-native-3d-preview-v1",
+  "revision": "V7.7",
+  "engine": "VTK 9.6.2 / EGL",
+  "duration_seconds": 34,
+  "resolution": [
+    720,
+    1280
+  ],
+  "fps": 24,
+  "frames": 816,
+  "unique_native_frames": 816,
+  "unique_decoded_frames": 816,
+  "black_intervals": [],
+  "freeze_intervals": [],
+  "video_unchanged_after_audio_mux": true,
+  "actor_count": 46,
+  "matrix_endpoint_max_error": 4.577566798522237e-16,
+  "min_nominal_ring_radial_clearance_model_units": 0.0320000195503235,
+  "glb": {
+    "meshes": 45,
+    "animation_channels": 21,
+    "keys_per_channel": 73,
+    "cycle_seconds": 3,
+    "sha256": "f74281d1154bf1223bd2f9dbf3b02b36723e91bd1a7fbc38bfbe8603899b1af1",
+    "file": "METRICFOUNDRY-V77-hareketli-3D-model.glb"
+  },
+  "preview": {
+    "file": "METRICFOUNDRY-V77-3D-sesli-onizleme.mp4",
+    "sha256": "eb9ee36066d27b5619ba32f2db0fa6904b4aad4bcf2848a47ef7187a85545081",
+    "bytes": 7849816
+  },
+  "audio": {
+    "source": "V6.1 local older narration",
+    "sha256": "6408adac310430a127e90fec6e17dc57215769a2efae24bdb88f9020aba1fb18",
+    "duration": 34,
+    "lufs": -16.86,
+    "true_peak": -1.9,
+    "fresh_asr": false
+  },
+  "renderer_source_sha256": "54e5934dafb393b0c2526aec61a0049fffc5de8185e5d89475529b223c27a468",
+  "scope": "Full locally retained motion preview, independent procedural mesh, no full collision/stress validation; not the original Blender Cycles model, not photorealistic, 1080 render stopped for resource constraints. Local artifacts not stored in GitHub.",
+  "release": "BLOCK",
+  "publication": "NONE"
+}

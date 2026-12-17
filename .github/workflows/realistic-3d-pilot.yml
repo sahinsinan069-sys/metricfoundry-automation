@@ -1,0 +1,35 @@
+name: V4.2.1 compatible Cycles realistic pilot
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realistic-3d-pilot.yml','realism_v42/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender ffmpeg
+          blender --version
+      - name: Original procedural 3D render
+        run: blender -b --python-exit-code 1 --python realism_v42/crank_slider.py
+      - name: Encode preview and verify media
+        run: |
+          ffmpeg -v error -y -framerate 12 -i realism-output/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart realism-output/crank-slider-preview.mp4
+          ffmpeg -v error -xerror -i realism-output/crank-slider-preview.mp4 -f null -
+          ffprobe -v error -show_streams -show_format -of json realism-output/crank-slider-preview.mp4 > realism-output/probe.json
+          sha256sum realism-output/crank-slider-preview.mp4 > realism-output/media.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v421-realistic-3d-pilot
+          path: realism-output/
+          retention-days: 14
+          if-no-files-found: error

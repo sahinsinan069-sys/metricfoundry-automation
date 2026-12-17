@@ -1,0 +1,453 @@
+{
+  "schema": "mf-native-story-plan-v2",
+  "source_workflow": {
+    "run": 49503144889,
+    "job": 152398423609,
+    "commit": "e1223b8a13db3ff8347f0d852364976af8370775",
+    "storage": "log-only, final V6.3 WAV bytes not retained"
+  },
+  "duration_seconds": 34,
+  "fps": 24,
+  "frame_count": 816,
+  "cues": [
+    {
+      "cue": 1,
+      "start": 0.35,
+      "end": 3.8413541666666666,
+      "scene_end": 5.5,
+      "tail": 1.6586458333333334,
+      "sha256": "f653b64035017c906c59451e0c50683453bdfb7daff03834b99b0cb819d437eb"
+    },
+    {
+      "cue": 2,
+      "start": 5.85,
+      "end": 9.181354166666667,
+      "scene_end": 11,
+      "tail": 1.818645833333333,
+      "sha256": "c16ea57115e3d11191e97317e67ef11e6dfe68ebf4d7c7d4d6eeeb6f2246660f"
+    },
+    {
+      "cue": 3,
+      "start": 11.35,
+      "end": 14.017583333333333,
+      "scene_end": 16.5,
+      "tail": 2.4824166666666674,
+      "sha256": "8d03768274eb583a338f645fbec659cc3afc73533504f00aa9a18058596721e8"
+    },
+    {
+      "cue": 4,
+      "start": 16.85,
+      "end": 20.17310416666667,
+      "scene_end": 22,
+      "tail": 1.8268958333333316,
+      "sha256": "2af5ec6ed396e9f14a357ce8719e2f9b3d9a01bca47742d888873de1ef1d82f3"
+    },
+    {
+      "cue": 5,
+      "start": 22.35,
+      "end": 25.826604166666666,
+      "scene_end": 27.5,
+      "tail": 1.673395833333334,
+      "sha256": "1a18144633df5cb23dcbab49c3b7f5dc3ec9b72aa7b991b91fee6f6a97fe9677"
+    },
+    {
+      "cue": 6,
+      "start": 27.85,
+      "end": 32.00025,
+      "scene_end": 34,
+      "tail": 1.9997499999999988,
+      "sha256": "935e46338d6f7ca6091c940e886605482c72bf51f3e5f1fa132eb441cfa95040"
+    }
+  ],
+  "audio_results": {
+    "narration.wav": {
+      "sha256": "e98d844555094f3e2ec62240a0d23f1cb9dbd08a04ab92154278e1e499727112",
+      "wer": 0,
+      "terms": {
+        "shaft": true,
+        "piston": true,
+        "crank": true,
+        "rod": true,
+        "cylinder": true,
+        "combustion": true
+      },
+      "transcript": "A rotating shaft moves the piston up and down. The crank pin travels around the center of the shaft. The rod connects the crank pin to the piston. The cylinder guides the piston along a straight path. Each rotation moves the piston up and then down. This is a motion demonstration, not a combustion simulation.",
+      "lufs": -16.87,
+      "true_peak": -1.98,
+      "status": "PASS"
+    },
+    "mix.wav": {
+      "sha256": "d995bff0c1511d8d0e40c0f2ac5eb35c1345774fcc403c92a365d59bd7b23500",
+      "wer": 0,
+      "terms": {
+        "shaft": true,
+        "piston": true,
+        "crank": true,
+        "rod": true,
+        "cylinder": true,
+        "combustion": true
+      },
+      "transcript": "A rotating shaft moves the piston up and down. The crank pin travels around the center of the shaft. The rod connects the crank pin to the piston. The cylinder guides the piston along a straight path. Each rotation moves the piston up and then down. This is a motion demonstration, not a combustion simulation.",
+      "lufs": -16.93,
+      "true_peak": -1.98,
+      "status": "PASS"
+    }
+  },
+  "per_cue_results": [
+    {
+      "cue": 1,
+      "file": "narration.wav",
+      "vad": false,
+      "expected": "A rotating shaft moves the piston up and down.",
+      "heard": "A rotating shaft moves the piston up and down.",
+      "wer": 0
+    },
+    {
+      "cue": 1,
+      "file": "narration.wav",
+      "vad": true,
+      "expected": "A rotating shaft moves the piston up and down.",
+      "heard": "A rotating shaft moves the piston up and down.",
+      "wer": 0
+    },
+    {
+      "cue": 1,
+      "file": "mix.wav",
+      "vad": false,
+      "expected": "A rotating shaft moves the piston up and down.",
+      "heard": "A rotating shaft moves the piston up and down.",
+      "wer": 0
+    },
+    {
+      "cue": 1,
+      "file": "mix.wav",
+      "vad": true,
+      "expected": "A rotating shaft moves the piston up and down.",
+      "heard": "A rotating shaft moves the piston up and down.",
+      "wer": 0
+    },
+    {
+      "cue": 2,
+      "file": "narration.wav",
+      "vad": false,
+      "expected": "The crank pin travels around the center of the shaft.",
+      "heard": "The crank pin travels around the center of the shaft.",
+      "wer": 0
+    },
+    {
+      "cue": 2,
+      "file": "narration.wav",
+      "vad": true,
+      "expected": "The crank pin travels around the center of the shaft.",
+      "heard": "The crank pin travels around the center of the shaft.",
+      "wer": 0
+    },
+    {
+      "cue": 2,
+      "file": "mix.wav",
+      "vad": false,
+      "expected": "The crank pin travels around the center of the shaft.",
+      "heard": "The crank pin travels around the center of the shaft.",
+      "wer": 0
+    },
+    {
+      "cue": 2,
+      "file": "mix.wav",
+      "vad": true,
+      "expected": "The crank pin travels around the center of the shaft.",
+      "heard": "The crank pin travels around the center of the shaft.",
+      "wer": 0
+    },
+    {
+      "cue": 3,
+      "file": "narration.wav",
+      "vad": false,
+      "expected": "The rod connects the crank pin to the piston.",
+      "heard": "The rod connects the crank pin to the piston.",
+      "wer": 0
+    },
+    {
+      "cue": 3,
+      "file": "narration.wav",
+      "vad": true,
+      "expected": "The rod connects the crank pin to the piston.",
+      "heard": "The rod connects the crank pin to the piston.",
+      "wer": 0
+    },
+    {
+      "cue": 3,
+      "file": "mix.wav",
+      "vad": false,
+      "expected": "The rod connects the crank pin to the piston.",
+      "heard": "The rod connects the crank pin to the piston.",
+      "wer": 0
+    },
+    {
+      "cue": 3,
+      "file": "mix.wav",
+      "vad": true,
+      "expected": "The rod connects the crank pin to the piston.",
+      "heard": "The rod connects the crank pin to the piston.",
+      "wer": 0
+    },
+    {
+      "cue": 4,
+      "file": "narration.wav",
+      "vad": false,
+      "expected": "The cylinder guides the piston along a straight path.",
+      "heard": "The cylinder guides the piston along a straight path.",
+      "wer": 0
+    },
+    {
+      "cue": 4,
+      "file": "narration.wav",
+      "vad": true,
+      "expected": "The cylinder guides the piston along a straight path.",
+      "heard": "The cylinder guides the piston along a straight path.",
+      "wer": 0
+    },
+    {
+      "cue": 4,
+      "file": "mix.wav",
+      "vad": false,
+      "expected": "The cylinder guides the piston along a straight path.",
+      "heard": "The cylinder guides the piston along a straight path.",
+      "wer": 0
+    },
+    {
+      "cue": 4,
+      "file": "mix.wav",
+      "vad": true,
+      "expected": "The cylinder guides the piston along a straight path.",
+      "heard": "The cylinder guides the piston along a straight path.",
+      "wer": 0
+    },
+    {
+      "cue": 5,
+      "file": "narration.wav",
+      "vad": false,
+      "expected": "Each rotation moves the piston up and then down.",
+      "heard": "Each rotation moves the piston up and then down.",
+      "wer": 0
+    },
+    {
+      "cue": 5,
+      "file": "narration.wav",
+      "vad": true,
+      "expected": "Each rotation moves the piston up and then down.",
+      "heard": "Each rotation moves the piston up and then down.",
+      "wer": 0
+    },
+    {
+      "cue": 5,
+      "file": "mix.wav",
+      "vad": false,
+      "expected": "Each rotation moves the piston up and then down.",
+      "heard": "Each rotation moves the piston up and then down.",
+      "wer": 0
+    },
+    {
+      "cue": 5,
+      "file": "mix.wav",
+      "vad": true,
+      "expected": "Each rotation moves the piston up and then down.",
+      "heard": "Each rotation moves the piston up and then down.",
+      "wer": 0
+    },
+    {
+      "cue": 6,
+      "file": "narration.wav",
+      "vad": false,
+      "expected": "This is a motion demonstration, not a combustion simulation.",
+      "heard": "This is a motion demonstration, not a combustion simulation.",
+      "wer": 0
+    },
+    {
+      "cue": 6,
+      "file": "narration.wav",
+      "vad": true,
+      "expected": "This is a motion demonstration, not a combustion simulation.",
+      "heard": "This is a motion demonstration, not a combustion simulation.",
+      "wer": 0
+    },
+    {
+      "cue": 6,
+      "file": "mix.wav",
+      "vad": false,
+      "expected": "This is a motion demonstration, not a combustion simulation.",
+      "heard": "This is a motion demonstration, not a combustion simulation.",
+      "wer": 0
+    },
+    {
+      "cue": 6,
+      "file": "mix.wav",
+      "vad": true,
+      "expected": "This is a motion demonstration, not a combustion simulation.",
+      "heard": "This is a motion demonstration, not a combustion simulation.",
+      "wer": 0
+    }
+  ],
+  "geometry": {
+    "artifact": 16834357830,
+    "sha256": "f0c2e0b6367317d0e2ce03069c39ad5af930d4fab9e41433d22a158ae7c9eafa",
+    "samples": 8,
+    "denoiser": "OPENIMAGEDENOISE",
+    "renderer": "Blender 4.2.16",
+    "qualified_runs": [
+      49469000517,
+      49490198754
+    ]
+  },
+  "shots": [
+    {
+      "camera_id": "overview",
+      "start_frame": 1,
+      "end_frame": 132
+    },
+    {
+      "camera_id": "crank_detail",
+      "start_frame": 133,
+      "end_frame": 396
+    },
+    {
+      "camera_id": "piston_detail",
+      "start_frame": 397,
+      "end_frame": 528
+    },
+    {
+      "camera_id": "overview",
+      "start_frame": 529,
+      "end_frame": 816
+    }
+  ],
+  "chunks": [
+    {
+      "index": 0,
+      "start": 1,
+      "end": 36
+    },
+    {
+      "index": 1,
+      "start": 37,
+      "end": 72
+    },
+    {
+      "index": 2,
+      "start": 73,
+      "end": 108
+    },
+    {
+      "index": 3,
+      "start": 109,
+      "end": 144
+    },
+    {
+      "index": 4,
+      "start": 145,
+      "end": 180
+    },
+    {
+      "index": 5,
+      "start": 181,
+      "end": 216
+    },
+    {
+      "index": 6,
+      "start": 217,
+      "end": 252
+    },
+    {
+      "index": 7,
+      "start": 253,
+      "end": 288
+    },
+    {
+      "index": 8,
+      "start": 289,
+      "end": 324
+    },
+    {
+      "index": 9,
+      "start": 325,
+      "end": 360
+    },
+    {
+      "index": 10,
+      "start": 361,
+      "end": 396
+    },
+    {
+      "index": 11,
+      "start": 397,
+      "end": 432
+    },
+    {
+      "index": 12,
+      "start": 433,
+      "end": 468
+    },
+    {
+      "index": 13,
+      "start": 469,
+      "end": 504
+    },
+    {
+      "index": 14,
+      "start": 505,
+      "end": 540
+    },
+    {
+      "index": 15,
+      "start": 541,
+      "end": 576
+    },
+    {
+      "index": 16,
+      "start": 577,
+      "end": 612
+    },
+    {
+      "index": 17,
+      "start": 613,
+      "end": 648
+    },
+    {
+      "index": 18,
+      "start": 649,
+      "end": 684
+    },
+    {
+      "index": 19,
+      "start": 685,
+      "end": 720
+    },
+    {
+      "index": 20,
+      "start": 721,
+      "end": 756
+    },
+    {
+      "index": 21,
+      "start": 757,
+      "end": 792
+    },
+    {
+      "index": 22,
+      "start": 793,
+      "end": 816
+    }
+  ],
+  "estimated_cpu_hours": 8.359069635035185,
+  "proposed_segment_cap_bytes": 6000000,
+  "proposed_final_cap_bytes": 60000000,
+  "maximum_candidate_artifact_bytes": 198000000,
+  "blockers": [
+    "exact final audio WAV bytes must be recovered or regenerated and re-audited; cannot reuse previous revision",
+    "account billing and artifact budget unverified",
+    "changed camera timing not yet motion-qualified",
+    "full render not performed",
+    "human review, signed release and platform approval pending"
+  ],
+  "render_authorized": false,
+  "release": "BLOCK"
+}

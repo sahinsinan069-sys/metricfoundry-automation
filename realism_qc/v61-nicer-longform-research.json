@@ -1,0 +1,72 @@
+{
+  "schema": "mf-longform-research-v1",
+  "date": "2026-12-15",
+  "title": "From a Machine Shop to Orbit: Repairing an X-Ray Telescope",
+  "target_duration_seconds": 360,
+  "format": "1920x1080 educational original commentary; candidate only",
+  "chapters": [
+    {
+      "start": 0,
+      "end": 35,
+      "topic": "Why sunlight interferes with X-ray detectors",
+      "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/analysis_threads/light-leak-overview/",
+      "visual": "original explanatory ray diagram; avoid literal scale claims"
+    },
+    {
+      "start": 35,
+      "end": 100,
+      "topic": "Machining the aluminum patch and manufacturing sequence",
+      "source": "https://svs.gsfc.nasa.gov/14610",
+      "visual": "verified footage intervals; show raw block, cutting, finished part; original annotation of each step"
+    },
+    {
+      "start": 100,
+      "end": 150,
+      "topic": "Surface treatment and why a dark surface matters",
+      "source": "https://svs.gsfc.nasa.gov/14609",
+      "visual": "anodizing footage candidate; exact rights, bytes and explanatory detail require verification"
+    },
+    {
+      "start": 150,
+      "end": 205,
+      "topic": "Mechanical locking and packing",
+      "source": "https://svs.gsfc.nasa.gov/14603",
+      "visual": "hardware demonstrations; exact shot verification pending"
+    },
+    {
+      "start": 205,
+      "end": 255,
+      "topic": "Ground rehearsal before installation",
+      "source": "https://svs.gsfc.nasa.gov/14678/",
+      "visual": "training footage clearly labeled training, not actual spacewalk"
+    },
+    {
+      "start": 255,
+      "end": 305,
+      "topic": "January 16, 2025 installation",
+      "source": "https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20250116.html",
+      "visual": "NASA confirms nine patches installed; actual repair imagery requires separate source verification; original timeline can substitute"
+    },
+    {
+      "start": 305,
+      "end": 360,
+      "topic": "Measured recovery and remaining limits",
+      "source": "https://www.nasa.gov/missions/station/nicer-status-updates/",
+      "visual": "original before/after explanation; daytime capability improved, do not claim complete recovery; distinguish later pointing problem"
+    }
+  ],
+  "additional_sources": [
+    "https://www.nasa.gov/blogs/spacestation/2025/01/16/spacewalkers-wrap-up-x-ray-telescope-repair-job-and-more/",
+    "https://heasarc.gsfc.nasa.gov/docs/nicer/news/releases/patching_nicer_2025.html",
+    "https://svs.gsfc.nasa.gov/14679/"
+  ],
+  "policy": "https://support.google.com/youtube/answer/1311392",
+  "requirements": [
+    "Materially original technical commentary and explanatory diagrams, not a stitched compilation",
+    "Exact asset-level rights and credits, no endorsement, synthetic narration disclosure",
+    "Verified final duration, chapters, ASR, visual pacing, final result and platform-specific approval",
+    "No new external paid service; no unverified storage spend"
+  ],
+  "status": "RESEARCH_ONLY",
+  "release": "BLOCK"
+}

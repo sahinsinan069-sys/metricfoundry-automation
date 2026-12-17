@@ -1,0 +1,66 @@
+name: V4.9 final subtitle encode fidelity proof
+on:
+  push:
+    branches: [experiment/v42-realistic-3d-pilot]
+    paths: ['.github/workflows/realism-caption-fidelity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834006902'
+          run-id: 49441777415
+          github-token: ${{ github.token }}
+          path: input
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16834828467'
+          run-id: 49443915970
+          github-token: ${{ github.token }}
+          path: speech
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Compare second encode with a single compositing pass and preserve the original
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import json,hashlib,subprocess,re
+          from pathlib import Path
+          v=Path('input/crank-slider-v45-preview.mp4')
+          assert hashlib.sha256(v.read_bytes()).hexdigest()==Path('input/media.sha256').read_text().split()[0]
+          a=Path('speech/narration.wav')
+          assert hashlib.sha256(a.read_bytes()).hexdigest()=='b55ea24cbfe890f8e7337cbb9b843aad94dc44b98e188452ac77620223f2c4c7'
+          # 3-second prior native video; intentionally not a full 24fps candidate.
+          style="subtitles=speech/captions.srt:force_style='FontName=DejaVu Sans,FontSize=13,Alignment=2,MarginV=74,MarginL=18,MarginR=34,Outline=2,Shadow=0'"
+          rows=[]
+          for name,opts in [('legacy18',['-crf','18','-maxrate','16M','-bufsize','24M']),('crf12',['-crf','12']),('crf8',['-crf','8'])]:
+              out=Path('evidence')/(name+'.mp4')
+              subprocess.run(['ffmpeg','-v','error','-y','-i',str(v),'-i',str(a),'-vf',style,'-c:v','libx264','-preset','fast',*opts,'-pix_fmt','yuv420p','-c:a','aac','-ar','48000','-t','3',str(out)],check=True)
+              # Compare to identically captioned lossless-in-filter reference,
+              # not to uncaptioned source pixels which legitimately changed.
+              graph=f'[0:v]{style},format=yuv420p[ref];[1:v]format=yuv420p[test];[ref][test]ssim=stats_file=evidence/{name}.txt'
+              x=subprocess.run(['ffmpeg','-hide_banner','-i',str(v),'-i',str(out),'-filter_complex',graph,'-an','-f','null','-'],capture_output=True,text=True,check=True)
+              scores=[float(m.group(1)) for l in Path('evidence',name+'.txt').read_text().splitlines() if (m:=re.search(r'All:([0-9.]+)',l))]
+              assert len(scores)==36
+              p=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(out)]))
+              assert len(p['streams'])==2
+              s=p['streams'][0];assert (s['width'],s['height'],s['avg_frame_rate'],int(s['nb_read_frames']))==(1080,1920,'12/1',36)
+              rows.append(dict(profile=name,minimum_ssim=min(scores),mean_ssim=sum(scores)/len(scores),frames=len(scores),bytes=out.stat().st_size,sampled_pass=min(scores)>=.95))
+          result=dict(profiles=rows,scope='actual 3-second 12fps native video and beginning of verified narration; exact identical caption filter reference; no full clip, no 24fps or human safe-area approval',release='BLOCK')
+          Path('evidence/result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+          for f in Path('evidence').glob('*.mp4'):f.unlink()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v49-caption-encode-evidence
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
